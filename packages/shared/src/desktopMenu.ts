@@ -58,6 +58,8 @@ export type DesktopMenuMessageId =
 
 type DesktopMenuLocaleMessages = Record<DesktopMenuMessageId, string>;
 
+import { PRODUCT_DISPLAY_NAME_EN, PRODUCT_DISPLAY_NAME_ZH } from "./product.js";
+
 /**
  * 原生菜单只内置中英两套；ja-JP/ru-RU/ko-KR 等其它语言可按需补到这里，缺失时回退英文。
  * 以前缺失回退 DEFAULT_LOCALE（中文），日/俄/韩用户会看到中文菜单。
@@ -92,13 +94,13 @@ export const desktopMenuMessages: Record<"zh-CN" | "en-US", DesktopMenuLocaleMes
     "titleBar.menu.app.hideOthers": "隐藏其他",
     "titleBar.menu.app.showAll": "全部显示",
     "titleBar.menu.app.quit": "退出 {appName}",
-    "titleBar.menu.help.about": "关于桥通智能体",
+    "titleBar.menu.help.about": `关于${PRODUCT_DISPLAY_NAME_ZH}`,
     "titleBar.menu.help.whatsNew": "更新日志",
     "titleBar.menu.help.checkForUpdates": "检查更新",
     "titleBar.menu.help.toggleDevTools": "切换开发者工具",
     "titleBar.menu.help.resourceManager": "资源管理器",
     "titleBar.menu.help.toggleZCodeStdioTap": "抓取 Agent stdio 通信",
-    "titleBar.menu.help.zcodeEndpoint": "QTA Endpoint",
+    "titleBar.menu.help.zcodeEndpoint": `${PRODUCT_DISPLAY_NAME_EN} Endpoint`,
     "titleBar.menu.help.zcodeEndpoint.production": "Production（默认）",
     "titleBar.menu.help.zcodeEndpoint.test": "Test",
     "titleBar.menu.help.zcodeEndpoint.custom": "自定义...",
@@ -112,8 +114,8 @@ export const desktopMenuMessages: Record<"zh-CN" | "en-US", DesktopMenuLocaleMes
     "desktopMenu.help.downloadingUpdateProgress": "正在下载更新... {progress}",
     "desktopMenu.help.restartToUpdate": "重启以更新（{version}）",
     "dock.menu.showCurrentWindow": "显示当前窗口",
-    "tray.tooltip": "桥通智能体",
-    "tray.menu.openZCode": "打开桥通智能体",
+    "tray.tooltip": PRODUCT_DISPLAY_NAME_ZH,
+    "tray.menu.openZCode": `打开${PRODUCT_DISPLAY_NAME_ZH}`,
     "tray.menu.quit": "退出",
   },
   "en-US": {
@@ -144,13 +146,13 @@ export const desktopMenuMessages: Record<"zh-CN" | "en-US", DesktopMenuLocaleMes
     "titleBar.menu.app.hideOthers": "Hide others",
     "titleBar.menu.app.showAll": "Show all",
     "titleBar.menu.app.quit": "Quit {appName}",
-    "titleBar.menu.help.about": "About QTA",
+    "titleBar.menu.help.about": `About ${PRODUCT_DISPLAY_NAME_EN}`,
     "titleBar.menu.help.whatsNew": "What's new",
     "titleBar.menu.help.checkForUpdates": "Check for updates",
     "titleBar.menu.help.toggleDevTools": "Toggle developer tools",
     "titleBar.menu.help.resourceManager": "Resource manager",
     "titleBar.menu.help.toggleZCodeStdioTap": "Capture agent stdio traffic",
-    "titleBar.menu.help.zcodeEndpoint": "QTA Endpoint",
+    "titleBar.menu.help.zcodeEndpoint": `${PRODUCT_DISPLAY_NAME_EN} Endpoint`,
     "titleBar.menu.help.zcodeEndpoint.production": "Production (default)",
     "titleBar.menu.help.zcodeEndpoint.test": "Test",
     "titleBar.menu.help.zcodeEndpoint.custom": "Custom...",
@@ -164,8 +166,8 @@ export const desktopMenuMessages: Record<"zh-CN" | "en-US", DesktopMenuLocaleMes
     "desktopMenu.help.downloadingUpdateProgress": "Downloading update... {progress}",
     "desktopMenu.help.restartToUpdate": "Restart to update ({version})",
     "dock.menu.showCurrentWindow": "Show current window",
-    "tray.tooltip": "QTA",
-    "tray.menu.openZCode": "Open QTA",
+    "tray.tooltip": PRODUCT_DISPLAY_NAME_EN,
+    "tray.menu.openZCode": `Open ${PRODUCT_DISPLAY_NAME_EN}`,
     "tray.menu.quit": "Quit",
   },
 };

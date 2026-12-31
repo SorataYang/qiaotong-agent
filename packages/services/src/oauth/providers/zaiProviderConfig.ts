@@ -1,4 +1,5 @@
 import {
+  PRODUCT_PROTOCOL_SCHEME,
   ZAI_PROVIDER_ID,
   ZAI_CN_PROVIDER_ID,
   buildRuntimeZaiBusinessUrl,
@@ -25,7 +26,7 @@ export const ZAI_OAUTH_PROVIDER_CONFIG: Omit<OAuthProviderRuntimeConfig, "appSec
   businessLoginUrl: "https://api.z.ai/api/auth/z/login",
   // 生产 client_id 不是 secret，但保留 fallback 可以避免未配置 env 的旧构建直接无法登录。
   appId: "client_P8X5CMWmlaRO9gyO-KSqtg",
-  redirectUri: "qta://oauth/callback",
+  redirectUri: `${PRODUCT_PROTOCOL_SCHEME}://oauth/callback`,
 };
 
 export function createZaiProviderRuntimeConfig(env: NodeJS.ProcessEnv): OAuthProviderRuntimeConfig {

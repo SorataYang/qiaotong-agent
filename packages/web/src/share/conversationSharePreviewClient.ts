@@ -1,4 +1,5 @@
 import {
+  PRODUCT_PROTOCOL_SCHEME,
   conversationShareErrorEnvelopeSchema,
   classifyConversationShareError,
   conversationShareRequestIdSchema,
@@ -66,7 +67,7 @@ export function buildShareImportDeepLink(shareCode: string): string {
   if (!isSafeConversationShareCode(shareCode)) {
     throw new TypeError("Invalid conversation share code");
   }
-  return `qta://share/import?code=${encodeURIComponent(shareCode)}`;
+  return `${PRODUCT_PROTOCOL_SCHEME}://share/import?code=${encodeURIComponent(shareCode)}`;
 }
 
 export interface ConversationSharePreviewClientOptions {

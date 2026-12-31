@@ -1,5 +1,10 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import {
+  PRODUCT_DISPLAY_NAME_EN,
+  PRODUCT_IDENTITY_KEY,
+  PRODUCT_PROTOCOL_SCHEME,
+} from "@zcode/shared";
 import { installLinuxAppImageDesktopIconBestEffort } from "./desktopLinuxAppImageIcon.js";
 import {
   runXdgCommand,
@@ -8,10 +13,10 @@ import {
   type LinuxDeepLinkRegistrationLogger,
 } from "./desktopLinuxXdg.js";
 
-const LINUX_DEEP_LINK_DESKTOP_FILE = "qta.desktop";
-const LINUX_DEEP_LINK_MIME_TYPE = "x-scheme-handler/qta";
-// 归属标记：用于识别用户级 qta.desktop 是否由本应用写入。
-const LINUX_DESKTOP_ENTRY_OWNERSHIP_MARKER = "Comment=QTA Desktop App";
+const LINUX_DEEP_LINK_DESKTOP_FILE = `${PRODUCT_IDENTITY_KEY}.desktop`;
+const LINUX_DEEP_LINK_MIME_TYPE = `x-scheme-handler/${PRODUCT_PROTOCOL_SCHEME}`;
+// 归属标记：用于识别用户级 .desktop 是否由本应用写入。
+const LINUX_DESKTOP_ENTRY_OWNERSHIP_MARKER = `Comment=${PRODUCT_DISPLAY_NAME_EN} Desktop App`;
 
 type LinuxDesktopEnv = {
   APPIMAGE?: string;
