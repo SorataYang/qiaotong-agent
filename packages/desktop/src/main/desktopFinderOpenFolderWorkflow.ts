@@ -4,13 +4,13 @@ import { join } from "node:path";
 import { spawn } from "node:child_process";
 import { toZhOrEnLocale, type Locale } from "@zcode/shared";
 
-const WORKFLOW_NAME = "Open in ZCode.workflow";
-const WORKFLOW_BUNDLE_ID = "dev.zcode.app.finder-open-workflow";
+const WORKFLOW_NAME = "Open in QTA.workflow";
+const WORKFLOW_BUNDLE_ID = "com.qiaotong.qta.finder-open-workflow";
 const WORKFLOW_VERSION = "5";
 // Finder 服务菜单只内置中英；其它界面语言用英文。
 const SERVICES_MENU_LABELS: Record<"zh-CN" | "en-US", string> = {
-  "zh-CN": "在ZCode中打开",
-  "en-US": "Open in ZCode",
+  "zh-CN": "在桥通智能体中打开",
+  "en-US": "Open in QTA",
 };
 
 const workflowScript = `first=""
@@ -23,7 +23,7 @@ done
 
 if [ -n "$first" ]; then
   encoded=$(/usr/bin/osascript -l JavaScript -e 'function run(argv) { return encodeURIComponent(argv[0]); }' "$first")
-  /usr/bin/open "zcode://workspace/open?path=\${encoded}"
+  /usr/bin/open "qta://workspace/open?path=\${encoded}"
 fi
 `;
 
