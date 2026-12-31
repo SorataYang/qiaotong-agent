@@ -292,15 +292,8 @@
         width: 18px;
         height: 18px;
         place-items: center;
-        border-radius: 6px;
-        color: white;
-        background: linear-gradient(180deg, #000, #151718);
+        border-radius: 16%;
         box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
-      }
-
-      .brand-mark svg {
-        width: 11px;
-        height: auto;
       }
 
       .plan-name {
@@ -568,13 +561,9 @@
               <div class="ticket-heading">
                 <span class="brand">
                   <span class="brand-mark">
-                    <svg viewBox="0 0 256 218" fill="currentColor" aria-hidden="true">
-                      <path d="M134.4.13 116.48 25.6A15 15 0 0 1 104.06 32H6.4V0Z" />
-                      <path d="M256 .13 102.4 217.73H0L153.6.13Z" />
-                      <path d="m121.6 217.73 18.05-25.6a15 15 0 0 1 12.42-6.4h97.54v32Z" />
-                    </svg>
+                    <img src="data:image/png;base64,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" width="18" height="18" alt="" />
                   </span>
-                  <span>ZCODE</span>
+                  <span>QTA</span>
                 </span>
                 <span id="plan-name" class="plan-name"></span>
               </div>

@@ -5,9 +5,9 @@ import shareCardDarkBackgroundUrl from "@/assets/highspeed/share-card.svg";
 import shareCardLightBackgroundUrl from "@/assets/highspeed/share-card-light.svg";
 import shareDialogNoiseUrl from "@/assets/highspeed/share-dialog-noise.png";
 import shareDialogNoiseLightUrl from "@/assets/highspeed/share-dialog-noise-light.png";
-import zaiLogoUrl from "@/assets/highspeed/zai-logo.png";
+import { ZCodeAppLogo } from "@/components/mobile-ui/ZCodeAppLogo.js";
 import { Button } from "@/components/ui/button.js";
-import { ZCodeWordmarkLogo } from "@/components/ui/ZCodeAboutLogo.js";
+import { PRODUCT_DISPLAY_NAME_EN } from "@zcode/shared";
 import {
   Dialog,
   DialogClose,
@@ -74,8 +74,12 @@ export function HighspeedShareNoticeCard({
             data-highspeed-card-background="dark"
           />
           <div className="highspeed-sidebar-share-card__content">
-            <div className="highspeed-sidebar-share-card__title" role="img" aria-label="ZCode">
-              <ZCodeWordmarkLogo className="highspeed-sidebar-share-card__wordmark" />
+            <div
+              className="highspeed-sidebar-share-card__title"
+              role="img"
+              aria-label={PRODUCT_DISPLAY_NAME_EN}
+            >
+              <ZCodeAppLogo className="size-5" />
             </div>
             <Button
               type="button"
@@ -234,7 +238,7 @@ export function HighspeedShareDialog({
           <div className="highspeed-share-dialog__header">
             <div className="highspeed-share-dialog__brand">
               <span className="highspeed-share-dialog__logo" aria-hidden="true">
-                <img src={zaiLogoUrl} alt="" draggable={false} />
+                <ZCodeAppLogo className="size-full" />
               </span>
               <span className="highspeed-share-dialog__benefit">
                 {intl.formatMessage({ id: "globalNotice.highspeed.badge" })}

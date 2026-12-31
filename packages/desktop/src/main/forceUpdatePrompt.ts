@@ -1,7 +1,7 @@
 /* eslint-disable max-lines -- 强制升级提示窗口包含内联 HTML/CSS 和状态脚本，启动前不能依赖 renderer 包 */
-import { readFileSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { type Locale } from "@zcode/shared";
+import { PRODUCT_DISPLAY_NAME_EN, type Locale } from "@zcode/shared";
 import type { ForceUpdateDialogText, ForceUpdateGuardLogger } from "./forceUpdateGuard.js";
 import type { ForceAutoUpdateState } from "./autoUpdater.js";
 
@@ -28,11 +28,14 @@ function escapeHtml(value: string): string {
     .replaceAll("'", "&#39;");
 }
 
-function readForceUpdatePromptIcon(): string | null {
+async function readForceUpdatePromptIcon(): Promise<string | null> {
+  const { app, nativeImage } = await import("electron");
+  // 安装后工作目录并不指向应用资源，使用和桌面窗口一致的图标路径。
+  const iconPath = app.isPackaged
+    ? resolve(process.resourcesPath, "icon.png")
+    : resolve(import.meta.dirname, "../../build/icon.png");
   try {
-    const iconPath = resolve(process.cwd(), "build/icon.png");
-    const icon = readFileSync(iconPath).toString("base64");
-    return `data:image/png;base64,${icon}`;
+    return nativeImage.createFromBuffer(await readFile(iconPath)).resize({ width: 44 }).toDataURL();
   } catch {
     return null;
   }
@@ -90,8 +93,7 @@ function buildForceUpdatePromptMessages(locale: Locale) {
   };
 }
 
-function renderForceUpdatePromptHtml(text: ForceUpdateDialogText, locale: Locale): string {
-  const icon = readForceUpdatePromptIcon();
+function renderForceUpdatePromptHtml(text: ForceUpdateDialogText, locale: Locale, icon: string | null): string {
   const messages = buildForceUpdatePromptMessages(locale);
   const detailLines = text.detail
     .split("\n")
@@ -156,21 +158,7 @@ function renderForceUpdatePromptHtml(text: ForceUpdateDialogText, locale: Locale
       background: #f0f0f0;
     }
     .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .brand-icon {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      background: #ebf4ff;
-      border: 1px solid rgba(13, 13, 13, 0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex: 0 0 auto;
-      color: #0b7fff;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .brand-icon img { width: 100%; height: 100%; border-radius: 6px; }
+    .brand-icon { width: 22px; height: 22px; flex: 0 0 auto; }
     .brand-title { font-size: 13px; font-weight: 500; color: #0d0d0d; }
     .close {
       position: absolute;
@@ -274,7 +262,6 @@ function renderForceUpdatePromptHtml(text: ForceUpdateDialogText, locale: Locale
       .panel { background: #2b2b2b; border-color: transparent; }
       .titlebar { background: #202020; border-bottom-color: rgba(255, 255, 255, 0.1); }
       .brand-title, h1 { color: #f8f8f8; }
-      .brand-icon { background: #001d3d; border-color: rgba(255, 255, 255, 0.1); color: #80beff; }
       .close { color: rgba(248, 248, 248, 0.64); }
       .close:hover { background: #363636; border-color: rgba(255, 255, 255, 0.15); color: #f8f8f8; }
       .message { color: rgba(248, 248, 248, 0.64); }
@@ -303,8 +290,8 @@ function renderForceUpdatePromptHtml(text: ForceUpdateDialogText, locale: Locale
     <main class="panel" role="dialog" aria-modal="true" aria-labelledby="title">
       <header class="titlebar">
         <div class="brand">
-          <div class="brand-icon">${icon ? `<img src="${icon}" alt="" />` : "Z"}</div>
-          <div class="brand-title">ZCode</div>
+          ${icon ? `<img class="brand-icon" src="${icon}" alt="" />` : ""}
+          <div class="brand-title">${escapeHtml(PRODUCT_DISPLAY_NAME_EN)}</div>
         </div>
         <button class="close" type="button" data-action="quit" aria-label="${escapeHtml(text.quitButton)}">×</button>
       </header>
@@ -489,6 +476,7 @@ export async function showForceUpdatePrompt(
   options: ShowForceUpdatePromptOptions = {},
 ): Promise<ForceUpdatePromptAction> {
   const { BrowserWindow, nativeTheme } = await import("electron");
+  const icon = await readForceUpdatePromptIcon();
   const parentWindow = BrowserWindow.getFocusedWindow() ?? BrowserWindow.getAllWindows()[0] ?? undefined;
   return new Promise<ForceUpdatePromptAction>((resolvePrompt) => {
     let resolved = false;
@@ -629,6 +617,6 @@ export async function showForceUpdatePrompt(
       showPromptWindow("did-fail-load");
     });
     fallbackTimer = setTimeout(() => showPromptWindow("timeout"), 1000);
-    win.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(renderForceUpdatePromptHtml(text, locale))}`);
+    win.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(renderForceUpdatePromptHtml(text, locale, icon))}`);
   });
 }

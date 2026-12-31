@@ -1,5 +1,6 @@
 import type { AboutPanelOptionsOptions, BrowserWindow, MessageBoxReturnValue } from "electron";
 import { existsSync, readFileSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import { arch, hostname, platform, release, type, version as osVersion } from "node:os";
 import { join } from "node:path";
 import {
@@ -76,7 +77,8 @@ const ABOUT_MESSAGES: Record<
     versionLabel: "版本",
     okButtonLabel: "确定",
     optimizedForAppleSilicon: "已针对 Apple Silicon 优化。",
-    copyright: (year) => `版权所有 © ${year} ${PRODUCT_DISPLAY_NAME_ZH}（${PRODUCT_DISPLAY_NAME_EN}）。`,
+    copyright: (year) =>
+      `版权所有 © ${year} ${PRODUCT_DISPLAY_NAME_ZH}（${PRODUCT_DISPLAY_NAME_EN}）。`,
   },
   "en-US": {
     aboutTitle: `About ${PRODUCT_DISPLAY_NAME_EN}`,
@@ -239,7 +241,7 @@ export async function showAboutDialog(
   parentWindow?: BrowserWindow,
   locale: Locale = DEFAULT_LOCALE,
 ): Promise<MessageBoxReturnValue> {
-  const { app, BrowserWindow } = await import("electron");
+  const { app, BrowserWindow, nativeImage } = await import("electron");
   const snapshot = createAboutSnapshot({
     appVersion: app.getVersion(),
     buildMetadata: readBuildMetadata(),
@@ -249,6 +251,7 @@ export async function showAboutDialog(
   // 问题原因：各平台原生消息框的排版、图标和按钮样式差异很大，无法复用 macOS 参考样式。
   // 这里统一使用自绘 modal，保证 About 的品牌展示和多语言文案在三端一致。
   const iconPath = resolveAboutIconPath(app.isPackaged);
+  const icon = nativeImage.createFromBuffer(await readFile(iconPath));
   const aboutWindow = new BrowserWindow({
     width: ABOUT_WINDOW_WIDTH,
     height: ABOUT_WINDOW_HEIGHT,
@@ -262,7 +265,7 @@ export async function showAboutDialog(
     fullscreenable: false,
     show: false,
     title: aboutMessages.aboutTitle,
-    icon: existsSync(iconPath) ? iconPath : undefined,
+    icon,
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,
@@ -276,6 +279,7 @@ export async function showAboutDialog(
   void aboutWindow.loadURL(
     `data:text/html;charset=utf-8,${encodeURIComponent(
       createCustomAboutDialogHtml({
+        iconDataUrl: icon.resize({ width: 104 }).toDataURL(),
         applicationName: ABOUT_APPLICATION_NAME,
         appVersion: snapshot.appVersion,
         copyright: formatAboutCopyright(undefined, locale),

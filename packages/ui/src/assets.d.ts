@@ -1,6 +1,10 @@
 declare module "*.css";
 declare module "*.mp3";
 declare module "*.png";
+declare module "*.png?inline" {
+  const dataUrl: string;
+  export default dataUrl;
+}
 declare module "*.svg";
 declare module "*.webp";
 

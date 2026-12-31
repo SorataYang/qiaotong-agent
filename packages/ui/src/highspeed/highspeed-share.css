@@ -132,13 +132,6 @@
   color: var(--color-highspeed-share-foreground);
 }
 
-.highspeed-sidebar-share-card__wordmark {
-  display: block;
-  width: 52px;
-  height: auto;
-  opacity: 0.6;
-}
-
 .highspeed-sidebar-share-card__model {
   position: absolute;
   display: flex;
@@ -283,7 +276,7 @@
   gap: 12px;
 }
 
-/* 标题行改为品牌组：Z logo 方块 + 权益文案 + HighSpeed 胶囊（Figma 6403:11193）。 */
+/* 标题行改为品牌组：应用图标 + 权益文案 + HighSpeed 胶囊（Figma 6403:11193）。 */
 .highspeed-share-dialog__brand {
   display: inline-flex;
   min-width: 0;
@@ -304,12 +297,6 @@
   border: 0.53px solid var(--color-highspeed-share-dialog-logo-border);
   border-radius: 3.2px;
   background: var(--color-highspeed-share-dialog-logo-surface);
-}
-
-.highspeed-share-dialog__logo img {
-  width: 12.8px;
-  height: 12.8px;
-  object-fit: cover;
 }
 
 .highspeed-share-dialog__benefit {
