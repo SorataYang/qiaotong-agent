@@ -1,0 +1,19 @@
+export type { ProductConfig } from "../product.js";
+export {
+  DEFAULT_PRODUCT_CONFIG,
+  PRODUCT_APP_ID,
+  PRODUCT_CONFIG,
+  PRODUCT_CONFIG_ENV_KEY,
+  PRODUCT_DEV_AUMID,
+  PRODUCT_DISPLAY_NAME_EN,
+  PRODUCT_DISPLAY_NAME_ZH,
+  PRODUCT_IDENTITY_KEY,
+  PRODUCT_NAME,
+  PRODUCT_PREVIEW_APP_ID,
+  PRODUCT_PROJECT_DIRECTORY,
+  PRODUCT_PROTOCOL_SCHEME,
+  PRODUCT_USER_DIRECTORY,
+  getProductDisplayName,
+  parseProductConfig,
+  productKey,
+} from "../product.js";

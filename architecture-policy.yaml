@@ -1877,6 +1877,20 @@ modules:
       adapters: .
     owner: authentication
 
+  # product-config：产品品牌与运行时隔离配置纯域模块
+  - id: product-config
+    roots:
+      - packages/shared/src/product
+      - packages/shared/src/product.ts
+    managed: true
+    requires: []
+    publicEntrypoints:
+      - packages/shared/src/product.ts
+      - packages/shared/src/product/contract.ts
+    layers:
+      domain: .
+    owner: desktop
+
   # preinstalled-tools-contract：由 architecture:adopt 登记
   - id: preinstalled-tools-contract
     roots:
