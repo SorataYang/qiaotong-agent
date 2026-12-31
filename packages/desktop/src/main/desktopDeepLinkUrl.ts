@@ -1,8 +1,9 @@
 import { posix, win32 } from "node:path";
+import { PRODUCT_PROTOCOL_SCHEME } from "@zcode/shared";
 import { hasAttachmentFileAssociationExtension } from "../../scripts/attachment-file-associations.mjs";
 
-const DEEP_LINK_SCHEME = "qta";
-const DEEP_LINK_RE = /\bqta:(?:\/\/|\/)?[^\s"'<>]+/i;
+const DEEP_LINK_SCHEME = PRODUCT_PROTOCOL_SCHEME;
+const DEEP_LINK_RE = new RegExp(`\\b${PRODUCT_PROTOCOL_SCHEME}:(?://|/)?[^\\s"'<>]+`, "i");
 const OAUTH_CALLBACK_HOSTS = new Set(["oauth"]);
 const PAYMENT_CALLBACK_HOST = "payment";
 const WORKSPACE_OPEN_HOST = "workspace";

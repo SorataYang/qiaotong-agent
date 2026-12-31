@@ -8,6 +8,7 @@ import { z } from "zod";
 import { readAssignedCredentialsFile } from "@zcode/shared/credential-security";
 import {
   DATA_BASE_DIR_FORBIDDEN_WINDOWS_INSTALL_DIR_ERROR_CODE,
+  PRODUCT_USER_DIRECTORY,
   ZCODE_AGENT_RUNTIME,
   ZCODE_FILE_LOCK_TIMEOUT_ERROR_CODE,
   classifyDatabaseStartupError,
@@ -86,9 +87,9 @@ export function getDataBaseDir(): string {
   return defaultDataBaseDir;
 }
 
-/** {dataBaseDir}/.zcode */
+/** {dataBaseDir}/{PRODUCT_USER_DIRECTORY} */
 export function getZCodeDataRootDir(): string {
-  return join(getDataBaseDir(), ".qta");
+  return join(getDataBaseDir(), PRODUCT_USER_DIRECTORY);
 }
 
 /** 非项目对话共享的真实工作目录；默认 ~/.zcode/workspace/default。 */
@@ -124,7 +125,7 @@ export function resolveAgentUserInstructionsHomeDir(env: NodeJS.ProcessEnv = pro
 
 /** `{home}/.zcode/AGENTS.md`：用户自定义指令（个性化）的唯一事实源文件。 */
 export function getAgentUserInstructionsFilePath(env: NodeJS.ProcessEnv = process.env): string {
-  return join(resolveAgentUserInstructionsHomeDir(env), ".qta", "AGENTS.md");
+  return join(resolveAgentUserInstructionsHomeDir(env), PRODUCT_USER_DIRECTORY, "AGENTS.md");
 }
 
 function readEnvValue(env: Record<string, string | undefined>, key: string): string | undefined {
@@ -304,7 +305,7 @@ export function getLegacyDeletedTaskSessionSnapshotPath(
 export function getProviderWorkspaceConfigDir(): string {
   return ZCODE_AGENT_RUNTIME.nativeConfigDir
     ? join(getDataBaseDir(), ZCODE_AGENT_RUNTIME.nativeConfigDir)
-    : join(getDataBaseDir(), ".qta", "cli");
+    : join(getDataBaseDir(), PRODUCT_USER_DIRECTORY, "cli");
 }
 
 const MIGRATION_RECEIPT = ".data-directory-migration.jsonl";
@@ -367,7 +368,7 @@ async function canonicalPath(path: string): Promise<string> {
 }
 
 function appConfigPath(base: string): Promise<string> {
-  return canonicalPath(resolve(base, ".qta", "v2"));
+  return canonicalPath(resolve(base, PRODUCT_USER_DIRECTORY, "v2"));
 }
 
 async function readDataDirectorySelection(bootstrap: string) {

@@ -1652,7 +1652,7 @@ modules:
       - packages/shared/src/managed-worktree
     managed: true
     # Trust identity 由远程 identity 的 host 部分与执行目录构造，复用 shared 的统一 identity 工具，不另写解析规则。
-    requires: [shared]
+    requires: [shared, product-config]
     publicEntrypoints:
       - packages/shared/src/managed-worktree/index.ts
       - packages/shared/src/managed-worktree/contract.ts
@@ -1876,6 +1876,20 @@ modules:
     layers:
       adapters: .
     owner: authentication
+
+  # product-config：产品品牌与运行时隔离配置纯域模块
+  - id: product-config
+    roots:
+      - packages/shared/src/product
+      - packages/shared/src/product.ts
+    managed: true
+    requires: []
+    publicEntrypoints:
+      - packages/shared/src/product.ts
+      - packages/shared/src/product/contract.ts
+    layers:
+      domain: .
+    owner: desktop
 
   # preinstalled-tools-contract：由 architecture:adopt 登记
   - id: preinstalled-tools-contract

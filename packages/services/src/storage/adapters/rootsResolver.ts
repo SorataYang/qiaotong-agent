@@ -4,9 +4,9 @@
  */
 import { join, resolve } from "node:path";
 import type { RootsResolverPort } from "../app/ports.js";
-import type { StorageRootSpec } from "@zcode/shared";
+import { PRODUCT_USER_DIRECTORY, type StorageRootSpec } from "@zcode/shared";
 
-export const ZCODE_DATA_DIR_NAME = ".qta";
+export const ZCODE_DATA_DIR_NAME = PRODUCT_USER_DIRECTORY;
 
 export function resolveStorageRoots(params: {
   homeDir: string;

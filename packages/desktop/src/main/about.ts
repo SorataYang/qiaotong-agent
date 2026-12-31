@@ -4,6 +4,8 @@ import { arch, hostname, platform, release, type, version as osVersion } from "n
 import { join } from "node:path";
 import {
   DEFAULT_LOCALE,
+  PRODUCT_DISPLAY_NAME_EN,
+  PRODUCT_DISPLAY_NAME_ZH,
   toZhOrEnLocale,
   type Locale,
   ZCODE_BUILD_TIME,
@@ -53,7 +55,7 @@ interface AboutSnapshotOptions {
   };
 }
 
-const ABOUT_APPLICATION_NAME = "QTA Desktop App";
+const ABOUT_APPLICATION_NAME = `${PRODUCT_DISPLAY_NAME_EN} Desktop App`;
 // 自定义 About 内容本体是 256x280；原生窗口如果同尺寸会让内容贴满透明窗口边界。
 // 这里给 BrowserWindow 额外留出背景呼吸空间，避免正式 About 看起来比 demo 更局促。
 const ABOUT_WINDOW_WIDTH = 256;
@@ -70,18 +72,18 @@ const ABOUT_MESSAGES: Record<
   }
 > = {
   "zh-CN": {
-    aboutTitle: "关于桥通智能体",
+    aboutTitle: `关于${PRODUCT_DISPLAY_NAME_ZH}`,
     versionLabel: "版本",
     okButtonLabel: "确定",
     optimizedForAppleSilicon: "已针对 Apple Silicon 优化。",
-    copyright: (year) => `版权所有 © ${year} 桥通智能体（QTA）。`,
+    copyright: (year) => `版权所有 © ${year} ${PRODUCT_DISPLAY_NAME_ZH}（${PRODUCT_DISPLAY_NAME_EN}）。`,
   },
   "en-US": {
-    aboutTitle: "About QTA",
+    aboutTitle: `About ${PRODUCT_DISPLAY_NAME_EN}`,
     versionLabel: "version",
     okButtonLabel: "OK",
     optimizedForAppleSilicon: "Optimized for Apple Silicon.",
-    copyright: (year) => `Copyright © ${year} QTA.`,
+    copyright: (year) => `Copyright © ${year} ${PRODUCT_DISPLAY_NAME_EN}.`,
   },
 };
 

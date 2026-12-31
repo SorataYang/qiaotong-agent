@@ -1,0 +1,9 @@
+{
+  "name": "QTA",
+  "displayNameZh": "桥通智能体",
+  "displayNameEn": "QTA",
+  "appId": "com.qiaotong.qta",
+  "customizeIdentity": true,
+  "isolateUserData": true,
+  "isolateProjectData": true
+}

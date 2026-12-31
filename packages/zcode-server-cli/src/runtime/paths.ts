@@ -1,6 +1,7 @@
 import { realpath } from "node:fs/promises";
 import { homedir } from "node:os";
 import { basename, dirname, isAbsolute, join, normalize, relative, resolve, sep } from "node:path";
+import { PRODUCT_USER_DIRECTORY } from "@zcode/shared";
 
 export interface ServerLayout {
   readonly dataBaseDir: string;
@@ -31,7 +32,7 @@ export interface ServerLayout {
 
 export function getDefaultServerDataRoot(): string {
   const configured = process.env.ZCODE_DATA_BASE_DIR?.trim();
-  return join(configured || homedir(), ".qta", "server");
+  return join(configured || homedir(), PRODUCT_USER_DIRECTORY, "server");
 }
 
 export function resolveServerLayout(serverRoot = getDefaultServerDataRoot()): ServerLayout {
@@ -61,7 +62,7 @@ export function resolveServerLayout(serverRoot = getDefaultServerDataRoot()): Se
     updateTransactionFile: join(root, "update-transaction.json"),
     updateLockFile: join(runDir, "update.lock"),
     supervisorStartupFailureFile: join(runDir, "supervisor-startup-failure.json"),
-    sharedCredentialsFile: join(dataBaseDir, ".qta", "v2", "credentials.json"),
+    sharedCredentialsFile: join(dataBaseDir, PRODUCT_USER_DIRECTORY, "v2", "credentials.json"),
     serverCredentialsFile: join(root, "credentials", "credentials.json"),
   };
 }
@@ -95,7 +96,7 @@ export async function resolveCanonicalServerLayout(
 
 function inferDataBaseDir(serverRoot: string): string {
   const parent = dirname(serverRoot);
-  if (basename(serverRoot) === "server" && basename(parent) === ".qta") {
+  if (basename(serverRoot) === "server" && basename(parent) === PRODUCT_USER_DIRECTORY) {
     return dirname(parent);
   }
   // 非标准的显式 server root 仍保持隔离，不向其父目录扩散 Agent/SQLite 数据。
@@ -157,5 +158,5 @@ export function assertServerDataRoot(serverRoot: string): string {
 }
 
 export function serverDataRootFromBase(baseDir: string): string {
-  return join(resolve(baseDir), ".qta", "server");
+  return join(resolve(baseDir), PRODUCT_USER_DIRECTORY, "server");
 }
