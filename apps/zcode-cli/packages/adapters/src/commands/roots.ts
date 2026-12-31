@@ -1,13 +1,14 @@
 import { stat } from "node:fs/promises";
 import { homedir } from "node:os";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
+import { PRODUCT_PROJECT_DIRECTORY } from "@zcode/shared";
 import type { CustomCommandRoot, CustomCommandSource } from "@zcode/contracts";
 
 const COMMANDS_DIR = "commands";
 const GIT_MARKER = ".git";
 const HOME_PREFIX = "~/";
 const PRIORITY_STEP = 10;
-const ZCODE_DIR = ".qta";
+const ZCODE_DIR = PRODUCT_PROJECT_DIRECTORY;
 const AGENTS_DIR = ".agents";
 
 export interface CustomCommandRootResolutionOptions {

@@ -1652,7 +1652,7 @@ modules:
       - packages/shared/src/managed-worktree
     managed: true
     # Trust identity 由远程 identity 的 host 部分与执行目录构造，复用 shared 的统一 identity 工具，不另写解析规则。
-    requires: [shared]
+    requires: [shared, product-config]
     publicEntrypoints:
       - packages/shared/src/managed-worktree/index.ts
       - packages/shared/src/managed-worktree/contract.ts
