@@ -291,7 +291,7 @@ const E2E_PACKAGED_APP_BINARY_PATH = process.env.ZCODE_E2E_PACKAGED_APP_PATH?.tr
   ? resolve(process.env.ZCODE_E2E_PACKAGED_APP_PATH)
   : null;
 // 目录隔离已回滚：所有 Desktop E2E 继续使用历史 ~/.zcode 布局。
-const E2E_STORAGE_ROOT = resolve(E2E_HOME_DIR, ".zcode");
+const E2E_STORAGE_ROOT = resolve(E2E_HOME_DIR, ".qta");
 const E2E_APP_CONFIG_DIR = resolve(E2E_STORAGE_ROOT, "v2");
 const E2E_APP_SETTINGS_FILE = resolve(E2E_APP_CONFIG_DIR, "setting.json");
 const E2E_APP_CREDENTIALS_FILE = resolve(E2E_APP_CONFIG_DIR, "credentials.json");
@@ -4237,10 +4237,10 @@ async function seedE2EWorkspacePluginState(specs: string[] = []) {
 
   const workspacePath = resolve(E2E_HOME_DIR, "ZCodeProject");
   const userConfigPath = resolve(E2E_CLI_CONFIG_DIR, "config.json");
-  const workspaceConfigPath = resolve(workspacePath, ".zcode", "config.json");
+  const workspaceConfigPath = resolve(workspacePath, ".qta", "config.json");
   const pluginId = "e2e-plugin-mcp-ping@e2e-fixture";
   const pluginRoot = resolve(DESKTOP_DIR, "test/e2e/fixtures/plugin-mcp-skill/e2e-plugin-mcp-ping");
-  await mkdir(resolve(workspacePath, ".zcode"), { recursive: true });
+  await mkdir(resolve(workspacePath, ".qta"), { recursive: true });
   const userConfig = await readOptionalE2ECliConfig(userConfigPath);
   const userPlugins = (userConfig.plugins as Record<string, unknown> | undefined) ?? {};
   const userEnabledPlugins =
@@ -4320,10 +4320,10 @@ async function seedE2EBuiltinWorkspacePluginDisable(specs: string[] = []) {
   await mkdir(E2E_CLI_CONFIG_DIR, { recursive: true });
   await writeFile(E2E_CLI_CONFIG_FILE, `${JSON.stringify(userConfig, null, 2)}\n`, "utf-8");
 
-  await mkdir(resolve(workspaceA, ".zcode"), { recursive: true });
+  await mkdir(resolve(workspaceA, ".qta"), { recursive: true });
   await mkdir(workspaceB, { recursive: true });
   await writeFile(
-    resolve(workspaceA, ".zcode", "config.json"),
+    resolve(workspaceA, ".qta", "config.json"),
     `${JSON.stringify(
       {
         plugins: {

@@ -71,7 +71,7 @@ function resolveUserHomeDir() {
 }
 
 function bootstrapSettingsFile(): string {
-  return join(resolveUserHomeDir(), ".zcode", "v2", "setting.json");
+  return join(resolveUserHomeDir(), ".qta", "v2", "setting.json");
 }
 
 export function verifyConfiguredDataDirectoryMigrationOnStartup(

@@ -2,8 +2,9 @@
   "name": "@zcode/cli",
   "version": "0.1.0",
   "private": true,
-  "description": "Main CLI application for zcode",
+  "description": "Main CLI application for QTA (桥通智能体)",
   "bin": {
+    "qta": "./dist/zcode.cjs",
     "zcode": "./dist/zcode.cjs"
   },
   "files": [
