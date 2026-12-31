@@ -3,7 +3,7 @@
 > **历史计划，禁止执行**：该计划依赖的 `reasoning-policy.ts`、`default-policy.ts`、按
 > modelId 匹配和 `providerOptionsByLevel` Runtime 投影已在 Provider Refactor Todo 02 中删除。
 > 当前行为必须由 Built-in Model Config Rules 显式配置，详见
-> [Todo 02](../../../../../../docs/working-memory/provider-refactor/steps/todo-02-ai-sdk-execution-registry-retirement.md)。
+> [Todo 02](../../../../../../docs/上游文档/working-memory/provider-refactor/steps/todo-02-ai-sdk-execution-registry-retirement.md)。
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 

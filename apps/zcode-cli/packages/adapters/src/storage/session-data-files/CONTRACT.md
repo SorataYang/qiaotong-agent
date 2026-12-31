@@ -1,6 +1,6 @@
 # cli-session-data-files
 
-CLI 存储根下按会话与目录定位、测量、删除数据文件的 adapter，供 `v4/storage/sessionData/*` 使用。规格见 `docs/superpowers/specs/2026-10-24-project-management.md`「彻底删除数据」。
+CLI 存储根下按会话与目录定位、测量、删除数据文件的 adapter，供 `v4/storage/sessionData/*` 使用。规格见 `docs/上游文档/superpowers/specs/2026-10-24-project-management.md`「彻底删除数据」。
 
 不变量：
 

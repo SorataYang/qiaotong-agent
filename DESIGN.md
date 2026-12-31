@@ -164,7 +164,7 @@ Waiting badges use one green confirmation treatment so identical waiting copy do
 
 ### Workflow timeline colors
 
-The dynamic-workflow timeline (spec: `docs/dynamic-workflow/presentation.md`) draws with a
+The dynamic-workflow timeline (spec: `docs/上游文档/dynamic-workflow/presentation.md`) draws with a
 feature-scoped token family:
 
 - **Rule**: `--color-workflow-rule`
@@ -175,14 +175,14 @@ feature-scoped token family:
   overlays `--color-warning` dashes; there is no third stroke colour.
 - **Fill frame**: a filled hole's frame is drawn in `--color-workflow-trace` (1px), and in
   `--color-warning` (1.5px) only for the two seconds after the fill joins; never a tinted
-  surface (spec: `docs/dynamic-workflow/presentation.md`, "Holes on the timeline").
+  surface (spec: `docs/上游文档/dynamic-workflow/presentation.md`, "Holes on the timeline").
 - Station lamps and agent pills use the semantic status colours (`--color-success`,
   `--color-warning` for running, `--color-destructive`); agent avatars use the fixed nine-color HEX palette defined in the workflow spec,
   assigned by instance index (name hash fallback), and never encode status.
 - A compile-feedback row (a script that did not compile, so nothing ran) uses a hollow lamp:
   `--color-warning` while it is the latest draft, `--color-foreground-subtlest` once a newer
   draft exists. Never `--color-destructive`, which on this feature belongs to a run that errored
-  (spec: `docs/dynamic-workflow/presentation.md`, "Compiler feedback").
+  (spec: `docs/上游文档/dynamic-workflow/presentation.md`, "Compiler feedback").
 
 ### Overlay and utility colors
 
@@ -557,7 +557,7 @@ Overlay rules:
 
 ### Extension slots
 
-Extension slots are shell-owned positions where extensions supply data only (spec: `docs/plugins/extension-host.md` §6, §16). The shell component owns all styling; a plugin never provides HTML, SVG, or CSS for a slot. Slot ids come only from `EXTENSION_SLOTS` in the extension host protocol. Slot items are static manifest declarations (top-level `slots`) and stay visible while the extension host is stopped.
+Extension slots are shell-owned positions where extensions supply data only (spec: `docs/上游文档/plugins/extension-host.md` §6, §16). The shell component owns all styling; a plugin never provides HTML, SVG, or CSS for a slot. Slot ids come only from `EXTENSION_SLOTS` in the extension host protocol. Slot items are static manifest declarations (top-level `slots`) and stay visible while the extension host is stopped.
 
 - **`composer.status`**: sits directly left of the context-usage ring in the composer toolbar. Ghost `Button` at `size="default"` (`h-7`), `rounded-lg`, `px-1.5`, `gap-1`; a `size-3.5` icon plus text in `text-ui-sm text-foreground-subtle tabular-nums`, capped at `max-w-40` with truncation. The hover description uses `ControlHintTooltip`. It renders only when the extension has set `text`. It is the first item to collapse: collapse tier `extension` hides the text and leaves a `size-7` icon button.
 - **Side pane launcher "Extensions" section**: follows the built-in apps and UI plugins in the new-tab launcher, after the same short divider, with a `text-ui-lg font-semibold` heading. Rows reuse `SidePaneLauncherRow`. Problem rows (`failed`, `invalid`, `incompatible`, and a plugin with an unusable slot item, labelled `invalid`) are static rows without a button or capsule, one per plugin: `CircleAlertIcon`, the plugin name, a `bg-tag` state label, and the reason in the hover title (with the field path when there is one). The "Extensions stopped" row uses `OctagonXIcon` and the secondary "Reload" capsule. Rows do not use destructive or warning fills; the state label carries the meaning as text.
@@ -598,7 +598,7 @@ Depth rules:
 
 ## Workspace layout
 
-Desktop and wide Web workspace content uses independent conversation, bottom terminal, and Side Pane frames. The conversation frame contains WorkspaceHeader and conversation; the optional terminal has its own frame below it, and Side Pane owns its tab bar. Frames use their own background and border, with 4px resizable gaps matching the macOS outer inset. Resize handles keep a transparent 4px hit area and show a 2px tertiary foreground (`foreground-subtlest/50`) line on hover, focus or drag. The indicator extends along the panel edge, inset by the panel radius at both ends, with rounded ends and no mask. Layout frames do not count toward content radius levels. Mobile remote control retains its single-column and drawer presentation. See [workspace independent panels](docs/design/workspace-independent-panels.md) for platform chrome and persistence boundaries.
+Desktop and wide Web workspace content uses independent conversation, bottom terminal, and Side Pane frames. The conversation frame contains WorkspaceHeader and conversation; the optional terminal has its own frame below it, and Side Pane owns its tab bar. Frames use their own background and border, with 4px resizable gaps matching the macOS outer inset. Resize handles keep a transparent 4px hit area and show a 2px tertiary foreground (`foreground-subtlest/50`) line on hover, focus or drag. The indicator extends along the panel edge, inset by the panel radius at both ends, with rounded ends and no mask. Layout frames do not count toward content radius levels. Mobile remote control retains its single-column and drawer presentation. See [workspace independent panels](docs/上游文档/design/workspace-independent-panels.md) for platform chrome and persistence boundaries.
 
 ## Responsive Behavior
 
@@ -621,7 +621,7 @@ Rules:
 | `lg:`          | Desktop toolbar visibility and secondary information density                                                                                                                                                                                 |
 | `xl:`          | Chat and complex content arrangements                                                                                                                                                                                                        |
 | `2xl:`         | Wide-screen reading-width caps, not ordinary page behavior                                                                                                                                                                                   |
-| `compact-web:` | Phone and narrow Web (`< 40rem` without a desktop platform class) layout corrections that must not change narrow desktop windows; CSS only, do not copy its condition into JS (see [settings narrow layout](docs/settings-narrow-layout.md)) |
+| `compact-web:` | Phone and narrow Web (`< 40rem` without a desktop platform class) layout corrections that must not change narrow desktop windows; CSS only, do not copy its condition into JS (see [settings narrow layout](docs/上游文档/settings-narrow-layout.md)) |
 
 Start with the unprefixed layout, then add the fewest breakpoints needed. Prefer changing
 layout, `max-width`, and visibility to repeatedly switching fixed dimensions or semantic

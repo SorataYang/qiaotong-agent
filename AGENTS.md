@@ -1,3 +1,9 @@
+## 桥通 Agent：团队文档入口
+
+- 桥通二次开发先读 [桥通 Agent 开发入口](docs/桥通Agent/README.md)和本次任务相关的代码、规范。只有涉及 ZCode 底座行为、已有协议或测试约束时，才按主题查 [上游文档](docs/上游文档/)；不要默认加载整棵文档树。已有的领域规则、子目录说明与下列验证要求仍然适用。
+- 桥通团队的新需求、架构决策与验收记录写在 `docs/桥通Agent/`。上游资料保留其原有层级；不把历史计划当作当前实现。
+- 保持通用 Harness、桥通专业插件、qtmodel 的职责分开。优先在插件内做最小改动；涉及模型的功能用隔离测试模型核对实际读写或计算结果，并说明未验证项。
+
 ## 核心原则
 
 - 新增或修改行为前，先更新对应 spec；目录不存在时按需创建。先明确产品规则、状态所有者、接口和验收场景，再实现代码。
@@ -24,7 +30,7 @@
 | 未使用依赖与导出 | `pnpm knip`                                               |
 | 导出引用查询     | `pnpm dep:refs --list-exports <file>`                     |
 
-App 业务单测已退役，不新增或恢复 App 业务单测 test/spec 或 `contract.test.ts`；保留 CLI、CUA、E2E、浏览器验收和工程门禁测试。工程 Vitest 使用 `pnpm test:engineering <文件>`，push 自动运行 `pnpm test:engineering:affected --scope push`，CLI/CUA 使用各包独立入口，不默认全量。范围见 [测试规格](docs/testing/unit-test-quality.md)，推送合同见 [pre-push 说明](docs/testing/pre-push-hook.md)。
+App 业务单测已退役，不新增或恢复 App 业务单测 test/spec 或 `contract.test.ts`；保留 CLI、CUA、E2E、浏览器验收和工程门禁测试。工程 Vitest 使用 `pnpm test:engineering <文件>`，push 自动运行 `pnpm test:engineering:affected --scope push`，CLI/CUA 使用各包独立入口，不默认全量。范围见 [测试规格](docs/上游文档/testing/unit-test-quality.md)，推送合同见 [pre-push 说明](docs/上游文档/testing/pre-push-hook.md)。
 
 测试入口以目标包当前的 `package.json` 和实际测试文件为准，不假定存在统一的单测或 E2E 命令。
 
@@ -46,7 +52,7 @@ App 业务单测已退役，不新增或恢复 App 业务单测 test/spec 或 `c
 - PR 描述须说明背景、设计意图与修改前后行为；包含 bugfix 时逐项说明触发场景、根因证据、修复机制及回归验证，并尽量关联已有工单链接。未确认的根因或引入提交如实标注，不根据模块或时间接近推断归因。
 - 涉及状态、时序、远端或异步同步的方案，用图展示所有者及事件顺序。
 - 必须执行 `pnpm typecheck` 和 `pnpm lint`，报告真实结果，不将已有失败写成通过。
-- 修改 React 组件或 hooks 后，必须运行 `pnpm lint`（Oxlint），检查 `react/exhaustive-deps` 和 `react/rules-of-hooks`。复核本次改动新增及相关的缺失、多余、不稳定依赖与调用位置诊断，不能因仅告警或退出码为 0 就忽略，也不机械补齐整个对象依赖或禁用规则。被根配置忽略的文件须按 [React Hooks 检查](docs/testing/react-hooks-lint.md) 补做专项扫描；渲染问题仍须运行时验证。
+- 修改 React 组件或 hooks 后，必须运行 `pnpm lint`（Oxlint），检查 `react/exhaustive-deps` 和 `react/rules-of-hooks`。复核本次改动新增及相关的缺失、多余、不稳定依赖与调用位置诊断，不能因仅告警或退出码为 0 就忽略，也不机械补齐整个对象依赖或禁用规则。被根配置忽略的文件须按 [React Hooks 检查](docs/上游文档/testing/react-hooks-lint.md) 补做专项扫描；渲染问题仍须运行时验证。
 - 使用异步文件和网络 IO；跨包导入使用公开入口，遵守现有路径别名。
 - 禁止 UI 直接调用 Repo、Service 引用 Runtime 具体实现、跨域导入实现细节及循环依赖。
 

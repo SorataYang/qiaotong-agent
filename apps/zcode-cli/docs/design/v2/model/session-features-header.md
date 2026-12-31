@@ -148,7 +148,7 @@ BUA/CUA 标签的补充规则：
   facts 的 `isError` 结果；这会改变所有 node_repl 超时时模型看到的内容（现在只有一行错误，超时前的日志也
   会丢失），另开 MR 评估。
 - 不复用现有的 `zcode/browserUse`：它在浏览器后端返回 meta 时就写，命令失败也会写，而且是 Browser Use
-  meta 契约的一部分（`docs/browser-use/2026-07-10-browser-use-spec.md`），含义不随本规则改变。
+  meta 契约的一部分（`docs/上游文档/browser-use/2026-07-10-browser-use-spec.md`），含义不随本规则改变。
 - 到达浏览器代理的调用全部来自模型代码，包括 `browser.finalize()`、`nameSession()` 这类 SDK 方法；
   closeSession、turnEnded 等生命周期命令由宿主经 `browserControlPort` 发出，不经过 Worker 里的 bridge 和
   代理。所以 `list` 和 `execute` 收到请求就打，不设排除列表。

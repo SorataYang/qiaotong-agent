@@ -16,7 +16,7 @@ extends the installation and discovery model, but it is still not a new arbitrar
 extension runtime. High-risk Claude plugin features are recognized and diagnosed
 before ZCode grows a matching runtime.
 
-See also `docs/claude-code-marketplace-plugin-compat.md` for the Marketplace
+See also `docs/上游文档/claude-code-marketplace-plugin-compat.md` for the Marketplace
 implementation plan and phased V1a/V1b/V1c scope.
 
 Official plugins are built as workspace packages, including
@@ -56,11 +56,11 @@ Catalog `componentTypes` may advertise `ui` before installation. Installed UI
 capability comes from validated manifest `ui.surfaces`, including when disabled;
 `plugins/listUiSurfaces` continues to return only enabled entries. Store listing
 `category` remains the independent usage category. See the market interaction
-spec in the root `docs/plugins/` directory for presentation and scope semantics.
+spec in the root `docs/上游文档/plugins/` directory for presentation and scope semantics.
 
 ### Extension summary
 
-Contract: root `docs/plugins/plugin-publishing.md` §4.2–4.3. The CLI passes the
+Contract: root `docs/上游文档/plugins/plugin-publishing.md` §4.2–4.3. The CLI passes the
 data through and never judges compatibility; only the App knows its plugin API
 version.
 
@@ -151,7 +151,7 @@ only when the final installation is removed.
 `plugins/list` reports this directory as the optional `dataPath` of each plugin
 (the same `PluginMetadata.dataPath` that MCP servers and hooks receive as
 `${ZCODE_PLUGIN_DATA}`). The App passes it to the plugin's extension as
-`ctx.extension.dataPath` (docs/plugins/extension-host.md §18.1 H6) and never
+`ctx.extension.dataPath` (docs/上游文档/plugins/extension-host.md §18.1 H6) and never
 derives the path itself. The CLI does not create the directory when listing;
 the extension host creates it before activation.
 
@@ -446,7 +446,7 @@ default to disabled unless `enabledPlugins[id]` is `true`.
 内置 visualize 默认关闭，并在首次插件配置加载时将旧启用值关闭一次。
 迁移完成标记与开关保存在同一配置文件；用户重新开启后不再重置。
 只读配置或锁失败只输出告警，本次加载按该层关闭继续合并，不能阻断插件查询或会话装配。
-用户级与项目级分别迁移，详见 [Visualize 加载边界](../../../../../docs/specs/visualize-cli-loading.md)。
+用户级与项目级分别迁移，详见 [Visualize 加载边界](../../../../../docs/上游文档/specs/visualize-cli-loading.md)。
 
 ## Manifest Discovery
 
@@ -583,7 +583,7 @@ ZCode 枚举默认 `agents/*.md` 与 manifest `agents` 字符串或数组声明�
 子会话取父会话模式与声明模式中更严格的一个（从严到宽为 plan、build、edit、guarded、yolo）。
 `bypassPermissions`、`dontAsk` 因此不会生效；`auto` 尚未实现，不参与比较，按继承处理。
 加载器保留声明值并给 profile 打 `permissionModeRestrictOnly` 标记，派生子会话时由 core 比较。
-规则与威胁边界见 [项目配置信任边界](../../../../../docs/security/deep-link-project-trust-boundary.md)。
+规则与威胁边界见 [项目配置信任边界](../../../../../docs/上游文档/security/deep-link-project-trust-boundary.md)。
 
 ### MCP
 
@@ -629,7 +629,7 @@ A plugin MCP server runs once per session by default. Official plugins
 (`zcode-plugins-official`) may declare `"isolation": "workspace"` to share one
 process among all sessions of a workspace; such a server must keep its own state
 apart per session using the host's `_meta.session_id` (the document viewer
-plugins do, see `docs/plugins/2026-10-15-office-viewer-builtin-panels-spec.md`
+plugins do, see `docs/上游文档/plugins/2026-10-15-office-viewer-builtin-panels-spec.md`
 §8 in the repository root). ZCode ignores `isolation` on other plugins.
 
 If a server has `command` but no `type`, ZCode infers `type: "stdio"`.
@@ -687,7 +687,7 @@ may only be expanded in MCP secret sinks.
 ## Sensitive Option Storage
 
 > 状态：已实现（扩展进程 P2d，用户决策）。总设计见
-> [扩展进程](../../../../../docs/plugins/extension-host.md) §14、§16.7。
+> [扩展进程](../../../../../docs/上游文档/plugins/extension-host.md) §14、§16.7。
 > 代码：`adapters/src/config/plugin-secrets.adapter.ts`（文件 I/O 与 schema）、
 > `bootstrap/src/plugin-secrets.ts`（叠加、保存、清理规则）。
 
@@ -804,7 +804,7 @@ may only be expanded in MCP secret sinks.
 ## Composer Mention Items
 
 > 状态：已实现（扩展进程 P2c）。总设计见
-> [扩展进程](../../../../../docs/plugins/extension-host.md) §16.6。
+> [扩展进程](../../../../../docs/上游文档/plugins/extension-host.md) §16.6。
 > 代码：`bootstrap/src/zcode-protocol/plugin-mention-items.ts`；线格式在
 > `packages/shared/src/zcode-protocol/plugin-host-queries/contract.ts`。
 
@@ -883,7 +883,7 @@ P0 policy:
   internal ZCode/SEA plugin host.
 - Project-discovered plugin dirs (`plugins.dirs` in project config) are pending
   until the user trusts each one in Settings; see
-  `docs/plugins/workspace-plugin-dir-trust.md` in the repository root.
+  `docs/上游文档/plugins/workspace-plugin-dir-trust.md` in the repository root.
 - Hook files from every enabled cache plugin, including non-official
   third-party Marketplace plugins, are injected into the runtime. Per-plugin
   trust is not implemented; see `canRunPluginHooks`.
@@ -994,4 +994,4 @@ Minimum P0 coverage:
 
 ## Plugin Creator local development marketplace
 
-The bundled plugin-creator follows the local development lifecycle in [the creator spec](../../../../../docs/plugin-creator.md#本地-dev-市场闭环). It prepares source files and a dev marketplace catalog in the selected workspace, then guides the user to add the market, install/update the plugin and try it through the existing UI. A global CLI or Node installation is not a prerequisite. Registration and installation remain owned by the existing plugin services and Host User inventory; project scope is not a separate installation namespace. No new plugin tool, protocol or installation registry is introduced.
+The bundled plugin-creator follows the local development lifecycle in [the creator spec](../../../../../docs/上游文档/plugin-creator.md#本地-dev-市场闭环). It prepares source files and a dev marketplace catalog in the selected workspace, then guides the user to add the market, install/update the plugin and try it through the existing UI. A global CLI or Node installation is not a prerequisite. Registration and installation remain owned by the existing plugin services and Host User inventory; project scope is not a separate installation namespace. No new plugin tool, protocol or installation registry is introduced.

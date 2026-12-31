@@ -1,6 +1,6 @@
 # ToolSearch：启用、持久化与冷恢复
 
-动态 MCP：普通 step 固定快照，实时 ToolSearch 有限等待，MCP 状态（pending、needs-auth、failed）并入名称 delta。完整合同见 [动态 MCP spec](../../../../../../docs/mcp-async-tool-catalog-cache.md)。
+动态 MCP：普通 step 固定快照，实时 ToolSearch 有限等待，MCP 状态（pending、needs-auth、failed）并入名称 delta。完整合同见 [动态 MCP spec](../../../../../../docs/上游文档/mcp-async-tool-catalog-cache.md)。
 
 ## 模块边界
 
@@ -143,7 +143,7 @@ Tool not available in this request: <name>
 Call <name> directly using its normal tool call; DeferredToolCall only accepts deferred tools.
 ```
 
-包装入参本身不是合法 JSON 时，先返回无法解析的 JSON 错误（根目录 `docs/model-tool-call-validation.md`），名称是
+包装入参本身不是合法 JSON 时，先返回无法解析的 JSON 错误（根目录 `docs/上游文档/model-tool-call-validation.md`），名称是
 `DeferredToolCall`；入参缺字段时返回 InputValidationError，二者都在上面四句之前判定（第一句除外：本请求不提供
 DeferredToolCall 时先返回第一句）。
 请求渲染在已有遍历中恢复包装调用及结果名，剥离内部标记；不新增历史扫描或 callID 缓存。
@@ -710,7 +710,7 @@ Adapters 与根目录 typecheck、根目录 lint、架构和改动文件格式�
 - 根仓 typecheck、Agent contracts/core/adapters/bootstrap/cli typecheck、根仓 lint 和架构检查通过（0 架构违规）。
   根 lint 原本排除 CLI；额外移除排除后当前和 HEAD 均为 13 项已有 max-lines 错误、6 项已有 warning，无新增违规类别/文件。
   `pnpm --dir apps/zcode-cli` 的 turbo 包装脚本因本地无 turbo 不可用，改为逐包执行以上检查。
-- 全仓 fmt:check 因已有未格式化内容及 docs/electron 示例 HTML 语法错误未通过；本次全部改动文件格式检查通过，git diff --check 通过。
+- 全仓 fmt:check 因已有未格式化内容及 docs/上游文档/electron 示例 HTML 语法错误未通过；本次全部改动文件格式检查通过，git diff --check 通过。
   affected runner 只比较提交，HEAD..HEAD 会跳过未提交内容，因此使用显式 changed source 的 Vitest related，未将跳过算作测试通过。
 
 复跑 Desktop：
@@ -737,7 +737,7 @@ ZCODE_E2E_MANUAL_REVIEW=1 pnpm --filter @zcode/desktop test:e2e -- --spec test/e
 
 ### E2E 补齐边界（2026-09-18）
 
-补充真实 CLI process 与 Desktop 请求级验收，场景以根目录 `docs/testing/conversation-session-e2e-coverage-matrix.md` 的 TS 子场景为准。冷恢复检查第一条请求；provider 降级请求也必须被捕获，不能用“包含 ToolSearch schema”筛选而漏掉关闭分支。测试 provider 只编排响应，不注入 Runtime 历史或已发现集合。新增候选保持 pending，运行结果不与既有单测混计。
+补充真实 CLI process 与 Desktop 请求级验收，场景以根目录 `docs/上游文档/testing/conversation-session-e2e-coverage-matrix.md` 的 TS 子场景为准。冷恢复检查第一条请求；provider 降级请求也必须被捕获，不能用“包含 ToolSearch schema”筛选而漏掉关闭分支。测试 provider 只编排响应，不注入 Runtime 历史或已发现集合。新增候选保持 pending，运行结果不与既有单测混计。
 
 本轮最终完整批次 6 个 spec、20/20 通过（新增 19 个场景），报告 `packages/desktop/.e2e-artifacts/desktop-e2e-20260917170825511-p87277-d34516349bddc10a/summary.md`。受控 provider，不代表所有平台/入口已覆盖；当前缺口以根目录 coverage matrix 为准。
 

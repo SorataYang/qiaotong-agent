@@ -1,6 +1,6 @@
 # zcode-site-panel
 
-zcode-site 插件自带的 Sites 面板（UI plugin）：插件 MCP server（`server/`）把 zcode-server 的 `/api/v1/sites/*` 包装成面板可读的资源和两个写工具，面板页面（`ui/`）用官方 `@modelcontextprotocol/ext-apps` 渲染。规格见 [docs/site/sites-panel.md](../../../../../docs/site/sites-panel.md)。
+zcode-site 插件自带的 Sites 面板（UI plugin）：插件 MCP server（`server/`）把 zcode-server 的 `/api/v1/sites/*` 包装成面板可读的资源和两个写工具，面板页面（`ui/`）用官方 `@modelcontextprotocol/ext-apps` 渲染。规格见 [docs/上游文档/site/sites-panel.md](../../../../../docs/上游文档/site/sites-panel.md)。
 
 不变量：
 

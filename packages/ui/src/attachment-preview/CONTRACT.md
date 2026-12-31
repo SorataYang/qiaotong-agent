@@ -1,7 +1,7 @@
 # attachment-preview
 
 右侧面板「附件预览」tab：输入框和已发送消息里右侧文件预览能显示的附件（文本、PDF、视频、
-Office/PPTX）在这里显示。行为见 [spec](../../../../docs/ui/chat-file-attachments.md)「附件预览落点」。
+Office/PPTX）在这里显示。行为见 [spec](../../../../docs/上游文档/ui/chat-file-attachments.md)「附件预览落点」。
 
 不变量：
 

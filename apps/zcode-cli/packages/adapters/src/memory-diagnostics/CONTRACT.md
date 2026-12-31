@@ -14,4 +14,4 @@ Host stderr 证据与反馈归档由本模块共同维护：`createAgentStderrTa
 连续栈不能挤掉 fatal 头；`AgentStderrCollector` 的流监听和 drain 契约保持不变。
 不接管 ProcessManager 的退出、重启、进程树清理或任务状态。
 
-完整参数和验收见 docs/monitoring/memory-diagnostics-log.md。
+完整参数和验收见 docs/上游文档/monitoring/memory-diagnostics-log.md。

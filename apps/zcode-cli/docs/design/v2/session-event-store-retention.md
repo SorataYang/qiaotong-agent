@@ -95,7 +95,7 @@ seq  1               2..N+1                              N+3               N+4 (
 ## 观测
 
 `getStats()` 返回 `sessions / events / evictedEvents / retainedTransient`，随进程内存本地诊断日志
-（仓库根 `docs/monitoring/memory-diagnostics-log.md`）写入 `eventRows / eventEvicted / eventTransientRetained`，
+（仓库根 `docs/上游文档/monitoring/memory-diagnostics-log.md`）写入 `eventRows / eventEvicted / eventTransientRetained`，
 线上可直接验证策略生效。
 
 ## 实现

@@ -81,7 +81,7 @@ describe("desktop E2E container presets", () => {
     async (newline) => {
       const dockerPlan = (
         await readFile(
-          resolve(repoRoot, "docs/testing/conversation-session-docker-automation-plan.md"),
+          resolve(repoRoot, "docs/上游文档/testing/conversation-session-docker-automation-plan.md"),
           "utf-8",
         )
       )

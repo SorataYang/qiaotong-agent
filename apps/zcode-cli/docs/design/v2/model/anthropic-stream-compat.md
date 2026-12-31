@@ -110,7 +110,7 @@ markdown 的正文：模型看不到结构化的调用和结果，却能看到�
   轮内每段文字各写一个 part；reasoning、文字和服务端工具 part 都带 `blockIndex`，分轮时计数器不重置，
   冷恢复按 `blockIndex` 排序后再切轮（见 [Assistant 内容块顺序](./assistant-block-order.md)）。
   这类调用不进入本地工具调度。它们已切成带结果的前序轮次，不是本 step 的最终调用，所以续写、超窗与
-  fileChanges 不计它们（`docs/model-request-output-tokens.md` 的完整 tool call 优先规则对其例外），
+  fileChanges 不计它们（`docs/上游文档/model-request-output-tokens.md` 的完整 tool call 优先规则对其例外），
   空结果判定仍把它们算作有内容。
 - **中断收口**：流结束、失败或被取消时仍没有结果的服务端调用按中断收口，卡片补 Result 终态，
   落盘 error 状态的 tool part，回放为 tool_use + 错误结果，与本地工具中断语义一致。

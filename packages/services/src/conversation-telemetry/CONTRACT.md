@@ -8,4 +8,4 @@
 事件交给 Main 现有 TelemetryCore。snapshot/replay 不补报，dispose 清理统计状态，
 不改变业务命令、任务和队列。远端 Source 的订阅必须先检查能力声明。
 
-协议与验收见 [对话埋点规范](../../../../docs/monitoring/conversation-telemetry-v4.md)。
+协议与验收见 [对话埋点规范](../../../../docs/上游文档/monitoring/conversation-telemetry-v4.md)。

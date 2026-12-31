@@ -4,7 +4,7 @@
 
 Many plugin and user MCP servers start with `command: "node"` or `command: "npx"`. On a desktop
 machine without Node.js these servers fail with `spawn ENOENT`. The desktop agent already runs on
-the Node runtime inside Electron (`docs/runtime-tools/agent-electron-node-runtime.md`). This spec
+the Node runtime inside Electron (`docs/上游文档/runtime-tools/agent-electron-node-runtime.md`). This spec
 lets stdio MCP servers use that same runtime, plus a bundled npm, when the machine has no Node.
 
 The user's own Node, npm and npx always win. The fallback only fills a gap.

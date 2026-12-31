@@ -35,7 +35,7 @@ The pipeline, in `analysis/analyze.ts`:
 The result carries `diagnostics`, `ok`, `core`, `graph`, `causality`, `flow`, `handoff`,
 `declaredArtifacts`, and `modelReferences`: every model name the script can hand a subagent,
 one entry per occurrence with its position, which the launch tools resolve against the host's
-model catalog (`docs/dynamic-workflow/launch.md`, "Models the script names").
+model catalog (`docs/上游文档/dynamic-workflow/launch.md`, "Models the script names").
 
 The GUI draws none of these graphs directly. A bounding layer in `packages/core` folds the
 causality, control-flow, and hand-off graphs into the display payload the confirmation
@@ -85,7 +85,7 @@ and lowering emits ids the journal never recorded; the symptom is a hash mismatc
 resume, far from its cause.
 
 **Hole sites.** `hole<T>(name, prompt?, body?)` is a site of its own kind
-(`docs/dynamic-workflow/authoring.md`, "Holes"), but not on a positional counter: **a hole's
+(`docs/上游文档/dynamic-workflow/authoring.md`, "Holes"), but not on a positional counter: **a hole's
 id is the key of its name**, `hole#` followed by the eight hex digits of the 32-bit FNV-1a
 hash of the trimmed name, taken over its code points (`analysis/hole-id.ts`). Names are unique
 across the effective script by rule 9012, so the key is unambiguous, and it is the same
@@ -188,7 +188,7 @@ recovered later.
 | 9004 | `phase()`'s name is a non-empty string literal, and the call is its own statement. | The name labels the confirmation graph; a marker in expression position has no rest-of-block to claim. |
 | 9005 | Two `agent()` sites may not share a literal name. | The name is the identity key an amended re-run matches its cache against. |
 | 9006 | An `agent("x")` inside a fan-out body has a fixed name for every element. | The run would fail with `DuplicateActorName` on the second element. |
-| artifact codes | Artifact ids are literals, tags name a declared preset, an id belongs to one family. | see `docs/dynamic-workflow/authoring.md`, "Compile-time rules" |
+| artifact codes | Artifact ids are literals, tags name a declared preset, an id belongs to one family. | see `docs/上游文档/dynamic-workflow/authoring.md`, "Compile-time rules" |
 | 9012 | A `hole<T>()` names its type argument explicitly; its name is a non-empty literal of at most 128 characters, unique among the script's holes and phase markers, nested fills included; the call is awaited; it stands outside every array-method fan-out callback (a `for...of` body is sequential and allowed); and its body, when present, is an inline function literal that references no binding declared after the hole. | The type is the contract a fill is checked against, and an inferred `unknown` is no contract. The name is the hole's phase name and the identity every surface shows, so it must be one hole's alone; two markers with one name are one phase on purpose, two holes with one name would be two gaps merged by accident. An unawaited hole would let the script run past a gap that has no value yet. A hole in a concurrent fan-out would have to be filled while its elements run. The body must be a literal because lowering extracts and evaluates its text at the site, and a function value has no text. A body is a closure the compiler does not check for use before declaration, so a reference to a later `const` would throw at run time. |
 | 9010 | A persona's `model` is typed `ModelRef`, a string literal, or a union of string literals; `model()` takes a non-empty string literal. | The set of models a script can use must be closed before it runs, so the launch can resolve every name and the window can show it. The rule reads the **type** of the `model` property at each `agent()` site, so constants and ternaries between literals pass and a widened `string` does not. |
 | 9013 | A persona's `budget.webSearch` is typed as a numeric literal or a union of numeric literals, each an integer from 0 to 1024. | The number of searches a subagent may make per ask is in the script the user confirms. The rule reads the **type** at each `agent()` site, the same way 9010 does, so constants and ternaries between literals pass and a widened `number` does not. |
@@ -334,7 +334,7 @@ A channel's `send` is in the mutator set with `push`, `set` and `add`: `ch.send(
 `x`'s taint into the channel's place, and a `for await (const item of ch)` reads the place
 as any `for…of` reads its iterable, so each producer of an item draws a data edge to each
 consumer (exact when nothing widened along the way, as with `push`). The channel itself has no label of its own: it is a container the analysis sees
-through, not a relay node (`docs/dynamic-workflow/authoring.md`, "Alternatives not taken").
+through, not a relay node (`docs/上游文档/dynamic-workflow/authoring.md`, "Alternatives not taken").
 
 ### Calls
 
@@ -1012,7 +1012,7 @@ both. It is not part of the quotient, because it is not an edge. The bounding la
 this quotient to the GUI, dropping `entry` and `abort` edges, moving edges to `sink` into
 `exits`, dropping self-loops, and reducing untyped over the condensation of the folded forward
 edges — edges inside a strongly connected component are never dropped
-(docs/dynamic-workflow/presentation.md, "Untyped reduction"). `alongside` is forwarded as a
+(docs/上游文档/dynamic-workflow/presentation.md, "Untyped reduction"). `alongside` is forwarded as a
 node fact on each phase, never through the reduction (same file, "Alongside").
 
 Known approximations: a loop head's condition is walked once, before the body, so a step

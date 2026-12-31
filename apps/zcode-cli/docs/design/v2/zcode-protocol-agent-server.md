@@ -16,7 +16,7 @@ z-code 桌面端后续不再通过 ZCode app-server 兼容多 agent，而是只�
 插件 `plugins/referenceCatalog` 与 `plugins/referenceCatalogWithCategory` 沿现有 listing join
 按完整 plugin ID 投影可选 `description` / `descriptionI18n`。字段仅用于 Picker 按语言展示描述，
 不进入 Session 冻结的能力身份或 model-only reminder；旧 Host 缺字段时 UI 留空。
-语言回退与验收规则见[Plugin 对话引用](../../../../../docs/plugin-reference-mention.md#2-已确认的四项产品决策)。
+语言回退与验收规则见[Plugin 对话引用](../../../../../docs/上游文档/plugin-reference-mention.md#2-已确认的四项产品决策)。
 
 - server 负责维护 session 核心状态：当前模型、可选模型、上次模型、思考深度、模式、权限、projection、eventSeq、stateRevision、消息和事件。
 - TUI/GUI 只维护展示偏好，例如滚动位置、焦点、面板折叠状态和未提交草稿。
@@ -92,9 +92,9 @@ stateDiagram-v2
 ## v1 方法
 
 - session: `create`、`resume`、`list`、`read`、`messages`、`events`、`subscribe`、`send`、`stop`、`setModel`、`setThoughtLevel`、`setMode`、`close`
-- `session/releaseUnderDirectory { directory }`：选出 cwd（`record.workspace.workspacePath`）位于该目录内的全部驻留会话。任一会话忙（驻留阻塞工作、待处理交互或排队命令，与彻底删除数据的判定相同）时全部不卸载，返回 `{ released: [], busy }`；否则全部做驻留去激活，返回 `{ released, busy: [] }`。不删除持久会话，不发 `session.removed`。Host 删除受管 worktree 前使用（`docs/git/worktree.md` §8.3），随 `worktreeCwd` 能力提供。
+- `session/releaseUnderDirectory { directory }`：选出 cwd（`record.workspace.workspacePath`）位于该目录内的全部驻留会话。任一会话忙（驻留阻塞工作、待处理交互或排队命令，与彻底删除数据的判定相同）时全部不卸载，返回 `{ released: [], busy }`；否则全部做驻留去激活，返回 `{ released, busy: [] }`。不删除持久会话，不发 `session.removed`。Host 删除受管 worktree 前使用（`docs/上游文档/git/worktree.md` §8.3），随 `worktreeCwd` 能力提供。
 - workspace: `readState`
-- process: `childProcesses`——返回 MCP tracker 内存里仍有存活进程的 MCP 子进程 `{ pid, serverName, mcpSource, pluginName? }`。纯内存、无 I/O；`pluginName` 来自 `plugin:<name>:<key>` 命名空间，官方插件由 host CLI 注入的 MCP（如 `node_repl`）按 `OFFICIAL_PLUGIN_DEFINITIONS.hostMcpServerNames` 反查。桌面资源管理器用它把 Host 侧 `ps` 进程树上的 pid 归到内置 / 社区插件（见桌面仓库 `docs/electron/resource-manager.md`），CPU/内存采样不在 CLI 内完成。
+- process: `childProcesses`——返回 MCP tracker 内存里仍有存活进程的 MCP 子进程 `{ pid, serverName, mcpSource, pluginName? }`。纯内存、无 I/O；`pluginName` 来自 `plugin:<name>:<key>` 命名空间，官方插件由 host CLI 注入的 MCP（如 `node_repl`）按 `OFFICIAL_PLUGIN_DEFINITIONS.hostMcpServerNames` 反查。桌面资源管理器用它把 Host 侧 `ps` 进程树上的 pid 归到内置 / 社区插件（见桌面仓库 `docs/上游文档/electron/resource-manager.md`），CPU/内存采样不在 CLI 内完成。
 - blocking request: 后续由 `interaction/requestPermission`、`interaction/requestUserInput` 通过 server-to-client request 扩展
 
 ## 验证
@@ -110,7 +110,7 @@ stateDiagram-v2
   `storagePreparationEntry` 仍指向普通 `zcode.cjs`，不改变 Host Worker 的准备协议。
 - 字节码绑定生成时的 Electron/Node/V8、平台/架构和 V8 缓存标识，升级后必须重建。
   coverage 构建与字节码试验互斥；完整构建/测量边界见
-  [桌面打包文档](../../../../../docs/electron/desktop-bundle.md#桌面-stdio-agent-字节码试验)。
+  [桌面打包文档](../../../../../docs/上游文档/electron/desktop-bundle.md#桌面-stdio-agent-字节码试验)。
 
 - bootstrap 单元测试覆盖 create/read/subscribe 的返回形态，以及 server-owned model state mutation 的 `state.updated` 通知。
 - CLI 单元测试覆盖 `app-server --stdio` 分发到 `runZCodeProtocolAgent`。

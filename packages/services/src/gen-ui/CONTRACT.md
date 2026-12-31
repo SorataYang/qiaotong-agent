@@ -22,4 +22,4 @@ as untrusted next-turn context. Main owns native sandbox resources, not persiste
 
 Model state travels as bounded `genUiContext` input metadata, never appended to user text.
 The CLI owns legacy-tail decoding and reminder projection; queued inputs retain the snapshot
-captured at admission. Empty arrays identify new-format input. See `docs/specs/gen-ui-model-context.md`.
+captured at admission. Empty arrays identify new-format input. See `docs/上游文档/specs/gen-ui-model-context.md`.

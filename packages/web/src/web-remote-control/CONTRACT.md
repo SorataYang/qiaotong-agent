@@ -16,4 +16,4 @@ bootstrap 请求只读取响应。version guard 校验当前请求代际与版�
 终结在途及尚未初始化的调用，迟到回包无效；同 bridge 的挂起、短断线和 replay 不撤销信号。
 未提交草稿由既有 Composer 失败处理恢复，已登记命令继续由 query/snapshot 对账。
 
-完整语义见 [Relay V2 spec](../../../../docs/web-remote-control/relay-v2-pairing.md)。
+完整语义见 [Relay V2 spec](../../../../docs/上游文档/web-remote-control/relay-v2-pairing.md)。

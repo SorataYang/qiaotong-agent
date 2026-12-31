@@ -1,6 +1,6 @@
 # desktop-microphone-access
 
-Composer 语音输入（`docs/chat/composer-voice-input.md`）在 Main 进程的系统权限部分：检查 / 请求麦克风系统权限，macOS 重新授权，打开系统设置页。
+Composer 语音输入（`docs/上游文档/chat/composer-voice-input.md`）在 Main 进程的系统权限部分：检查 / 请求麦克风系统权限，macOS 重新授权，打开系统设置页。
 
 不变量：
 

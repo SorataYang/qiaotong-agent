@@ -279,7 +279,7 @@ TaskStop、App 停止、main 关闭：close() child runtime，停止后台工作
     事件）不读也不发 `parked`。这样 parked 的变化立即到达 App；SendMessage 恢复的运行没有追踪器，同样能显示
     parked。事件按调用顺序写入 event store：进入和去掉 parked 都发生在等待结束之前，终态事件在等待结束之后，
     所以终态之后不会再出现 parked。V4 `subagents.running` 里这一项的 `status` 仍是 `running`，另带 `parked: true`，
-    界面显示「等待后台任务」，保留停止按钮，见 [Subagent Session Directory](../../../../../../docs/subagent-session-directory.md)。
+    界面显示「等待后台任务」，保留停止按钮，见 [Subagent Session Directory](../../../../../../docs/上游文档/subagent-session-directory.md)。
   - 协议兼容：parked 不作为新的 `status` 值，而是可选字段。远程场景里旧桌面可能连到新 CLI：`status` 是闭集枚举，
     收到不认识的值会拒收整帧；`runningSubagentSummarySchema` 和 `backgroundWorkSummarySchema` 不是 strict，不认识的
     字段会被丢掉，旧桌面照常显示 running。旧版子代理查询（`zcodeSessionRunningSubagentSchema`）是 strict，新字段也
@@ -386,7 +386,7 @@ session）后重新打开。进程没有变，而原来只按进程启动时间�
 - fork 会话（`session/fork`）有自己的 record 和新的 runtime，登记表为空：复制过来的后台 Agent 全部按遗留
   处理，终态读 `metadata.json`。原会话还在运行的 Agent 在 fork 里：child 还没有最后结果时显示 `lost`，有了
   最后结果按结果；原会话已停止的显示 `cancelled`。
-  fork 不继承原会话的运行态（`docs/subagent-session-directory.md`「权威与查询」）。
+  fork 不继承原会话的运行态（`docs/上游文档/subagent-session-directory.md`「权威与查询」）。
 - 登记表里有记录时不是遗留，仍按本实例内的事实取终态（见下面「投影」的顺序），预读的 `metadata.json`
   不参与：收尾是先认领终态、后写文件，文件可能落后于登记表。
 - 调用方拿不到登记表（没有传 `hasRuntimeTask`）时退回原来的时间判据：Agent 的启动时间（本进程 spawn 事件
@@ -476,7 +476,7 @@ fork 会话：新 record + 新 runtime（登记表为空）── 复制来的�
 
 ZCode 的用户／项目自定义 Markdown 仅从各自 `agents` 根目录直接文件加载
 （`.md` / `.markdown`，大小写规则不变），不扫描子目录；独立 CLI、Host 和 Settings
-使用同一范围。插件 agent 继续遵循已有插件发现规则。详见根目录 `docs/subagent-runtime-refresh.md`。
+使用同一范围。插件 agent 继续遵循已有插件发现规则。详见根目录 `docs/上游文档/subagent-runtime-refresh.md`。
 
 agent definition 有三类来源：
 
@@ -753,7 +753,7 @@ metadata 至少保存：
   会话判断，SendMessage 冷恢复返回找不到（`no_metadata`）。按 child 会话判断时，子会话目录把这个 Agent 显示为
   `lost`，不是它真实的终态；被正常停止、没有送达通知、child 也没有最后结果的后台 Agent，崩溃对账会误发一条
   「进程退出时被中断」提醒。只有手动搬动 CLI 数据才会遇到：App 的数据存储路径设置不搬 CLI 数据
-  （见 `docs/settings-storage-management.md` §1.2）。原来的读法读不到时还会再试按当前配置推算的目录；
+  （见 `docs/上游文档/settings-storage-management.md` §1.2）。原来的读法读不到时还会再试按当前配置推算的目录；
   有 `outputFile` 时不加这个兜底，路径只有这一个来源，否则又会有两个来源各读到一份。
 - 修复原因（2026-11-10）：原来这些事实只在模型可见文本里（`agentId:`、`output_file:` 行与启动回执前缀），
   读的一侧只能用正则从文本里找。同步失败的 part 是 error 状态，`agentId:` 行只在 `metadata.modelContent`
@@ -812,7 +812,7 @@ background 和 resume。
 
 该过滤只改变 child 视图，不改变 parent snapshot、MCP lifecycle 或主 Agent 的官方 CUA 工具。
 Producer 仍需在 `runtime_scope=subagent` 时拒绝所有 CUA tool call，作为不能由 tool surface 绕过的
-执行期 backstop。完整契约见 `docs/cua/2026-08-18-subagent-computer-use-unavailable-spec.md`。
+执行期 backstop。完整契约见 `docs/上游文档/cua/2026-08-18-subagent-computer-use-unavailable-spec.md`。
 
 subagent 不是只跑模型和工具，还会触发扩展系统：
 
@@ -905,7 +905,7 @@ ZCode 应把 hook/MCP/skill 都视为外部 I/O 或扩展边界，必须带 trac
 - 创建 child runtime 时记下它是否由前台 Agent 启动（`subagents.startedInForeground`），之后不再改；前台转后台不更新这个值。SendMessage 恢复的 child 在后台运行（恢复前已登记为后台），值为 false。开关开启时只有禁止后台的执行里值为 true。child 的后台 Bash 按这个值选择后台文案（同步子代理的“最终回复后不再通知”句，见 [04-bash.md](04-bash.md)「模型 result 映射规则」）；运行结束时按这个值决定直接结束还是进入 parked，见「子代理自己的后台工作」。
 - runtime 仅在 `SubagentPort.sendMessage` 可用时注册模型可见 `SendMessage`；当前 profile-backed child 固定关闭 subagent 能力且不注入该 port，因此不会注册 `SendMessage`。若未来 child 提供该 port，tool allowlist/disallowlist 仍会继续过滤模型可见工具。
 - 内建 agent 包含默认的 `general-purpose` 和只读搜索用的 `Explore`；project/user profile 可以覆盖 system prompt、tool policy、model、skills 和 background 设置，permission mode 见下一条。profile 的 `tools: ["*"]` 仍需经过全局 child tool filter、profile `disallowedTools` 和 runtime allow/disallow 规则收敛。
-- 子会话权限模式：profile 省略 `permissionMode` 时继承父会话模式与 Plan 状态，内置 Explore 相同；父为 guarded 时，任何来源的 yolo（含 `bypassPermissions`、`dontAsk`）都收紧为 guarded。用户级 profile 按声明生效；项目级 profile 的声明在解析时剥离；插件 profile（官方与第三方同一规则）只在比父会话模式更严格时生效，严格程度从严到宽为 plan、build、edit、guarded、yolo，`auto` 未实现，按继承处理。规则与威胁边界见 [项目配置信任边界](../../../../../../docs/security/deep-link-project-trust-boundary.md)。
+- 子会话权限模式：profile 省略 `permissionMode` 时继承父会话模式与 Plan 状态，内置 Explore 相同；父为 guarded 时，任何来源的 yolo（含 `bypassPermissions`、`dontAsk`）都收紧为 guarded。用户级 profile 按声明生效；项目级 profile 的声明在解析时剥离；插件 profile（官方与第三方同一规则）只在比父会话模式更严格时生效，严格程度从严到宽为 plan、build、edit、guarded、yolo，`auto` 未实现，按继承处理。规则与威胁边界见 [项目配置信任边界](../../../../../../docs/上游文档/security/deep-link-project-trust-boundary.md)。
 - 用 `SendMessage` 恢复已结束的子会话时，按父会话**当前**的模式与 Plan 状态重新计算子会话模式（规则同上），覆盖子会话落盘时的执行状态。修复原因：恢复路径曾沿用子会话落盘的模式，父会话从 yolo 改为 build 后恢复的子会话仍以 yolo 运行，升级前落盘为 yolo 的 Explore 与插件 bypass 子会话也不受上述规则约束，父会话开启 Plan 后恢复的子会话也不在 Plan。
 - `Agent` 与 `SendMessage` 都声明为只读（`readOnly: true`），父会话开启 Plan 时都能调用；子代理的工具按上面算出的子会话模式判定。给运行中的子代理发消息只投递消息，不重算它的模式。修复原因：`SendMessage` 曾声明为非只读，被 Plan 闸门拒绝，父会话在 Plan 下无法唤醒已结束的子代理补发报告，上一条的 Plan 恢复路径从模型侧也无法到达。
 - provider-visible `TaskStop` 可以停止当前 runtime 中已经 background 的 `local_agent` / `local_bash`；`local_agent` 的 result `command` 使用短 `description`，不得回退为完整 `prompt`。
@@ -1043,7 +1043,7 @@ Child finish    -> no parent MCP cleanup
   必须按可能包含该内容处理。
 - synthetic user message source `subagent_message` 不是 `SessionEventType.SubagentMessage`
   lifecycle/progress event，也不是 child transcript 镜像。完整契约见
-  [Subagent RespondToCoordinator](../../../../../../docs/subagent-respond-to-coordinator.md)。
+  [Subagent RespondToCoordinator](../../../../../../docs/上游文档/subagent-respond-to-coordinator.md)。
 
 ### SendMessage 与 TaskStop display projection
 
@@ -1051,7 +1051,7 @@ Child finish    -> no parent MCP cleanup
 - `local_agent_message` 只包含业务 `status`、可选 `error` 和可选 `message`；`error`、`message` 分别受 4 KiB UTF-8 预算约束。
 - `task_stop` 包含 `taskId`、`taskType`、可选 `command`、`message` 和可选 `truncated`；`command`、`message` 分别受 16 KiB UTF-8 预算约束。
 - display 从 handler 原始 output 生成，通过 live `tool_call_result.result.display` 下发，并写入 completed tool part 的 versioned metadata，不能混入 hook additional context。
-- Desktop/Web 展示规范见 `docs/ui/tool-display-rendering.md`；CLI TUI 的暂缓适配和验收条件记录在 [Tool Change Chain](./00-tool-change-chain.md) 的 `TODO(TUI display parity)`。
+- Desktop/Web 展示规范见 `docs/上游文档/ui/tool-display-rendering.md`；CLI TUI 的暂缓适配和验收条件记录在 [Tool Change Chain](./00-tool-change-chain.md) 的 `TODO(TUI display parity)`。
 
 ## ZCode 设计结论
 

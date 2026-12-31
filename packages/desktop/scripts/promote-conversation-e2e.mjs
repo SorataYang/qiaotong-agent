@@ -18,7 +18,7 @@ const providerFixtureDir = resolve(desktopDir, "test/e2e/fixtures/upstream/conve
 const caseManifestDir = resolve(desktopDir, "test/e2e/fixtures/cases/conversation-session");
 const coverageMatrixPath = resolve(
   repoRoot,
-  "docs/testing/conversation-session-e2e-coverage-matrix.md",
+  "docs/上游文档/testing/conversation-session-e2e-coverage-matrix.md",
 );
 const coverageAuditPath = resolve(repoRoot, "scripts/audit-conversation-session-case-coverage.mjs");
 

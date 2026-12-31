@@ -140,4 +140,4 @@ invocation 命中即成立。因而 `npm run:*` 不得匹配
 `npm run test && rm -rf ...`，但多条 allow rules 可以共同覆盖一个安全 compound command。
 
 完整协议、存储和 UI 设计见
-`docs/superpowers/specs/2026-07-13-bash-command-permission-registry-design.md`。
+`docs/上游文档/superpowers/specs/2026-07-13-bash-command-permission-registry-design.md`。

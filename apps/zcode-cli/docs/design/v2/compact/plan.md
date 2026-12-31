@@ -33,7 +33,7 @@ hook results
 
 | 名称 | 初始值 | 用途 |
 | --- | ---: | --- |
-| summary output reserve | `min(modelMaxOutputTokens, max(21_000, contextWindow × 8%))` | 给 summary 输出和后续请求留空间，也是 summary 请求的 max_tokens；现行算法见 [模型请求输出上限策略](../../../../../../docs/model-request-output-tokens.md)。 |
+| summary output reserve | `min(modelMaxOutputTokens, max(21_000, contextWindow × 8%))` | 给 summary 输出和后续请求留空间，也是 summary 请求的 max_tokens；现行算法见 [模型请求输出上限策略](../../../../../../docs/上游文档/model-request-output-tokens.md)。 |
 | auto compact buffer | `13_000` | 自动 compact 不等到满窗才触发。 |
 | warning/error buffer | `20_000` | UI/SDK 的 context warning。 |
 | manual compact buffer | `3_000` | 自动 compact 关闭时的阻塞保护。 |

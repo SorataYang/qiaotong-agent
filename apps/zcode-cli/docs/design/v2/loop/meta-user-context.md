@@ -61,7 +61,7 @@ anchor and the stretch continues across a cold resume without a new user turn
 (for example a goal continuation). Sent bytes do not change, because the
 decision is made at collection time and persisted. This known difference is
 kept for now; the options are in
-[issue: tool-call response time after cold resume](../../../../../../docs/issues/silent-reminder-entry-time/01-tool-call-response-time-after-cold-resume.md).
+[issue: tool-call response time after cold resume](../../../../../../docs/上游文档/issues/silent-reminder-entry-time/01-tool-call-response-time-after-cold-resume.md).
 Entries without `time` (built
 outside the runtime) never anchor a reminder: if the anchor has no time, the
 reminder does not fire.
@@ -381,7 +381,7 @@ part. Its snapshot records `desktopContext: true`; when the host supplies a Gen
 UI output directory, the session's directory follows as
 ` - Visualization directory for this session: <path>`; otherwise the bullet is
 absent. After the last bullet, the full block adds a blank line and the ZCode
-Desktop Context text (`docs/desktop/zcode-desktop-context.md`), whose Gen UI
+Desktop Context text (`docs/上游文档/desktop/zcode-desktop-context.md`), whose Gen UI
 paragraph has two forms: with a directory and without one. Surface, rollout
 switch, Gen UI availability and the directory are process or session facts, so
 the system prompt holds none of them; a prompt snapshot can stay unchanged
@@ -478,7 +478,7 @@ not make the value flap; there is no port (and no read) in TUI and headless.
 Compaction restates the latest entry after `output_style_instructions` when
 the kept tail has none; a clear text is not restated. Context composition
 preview does not read the setting. See
-[Agent Reply Language](../../../../../../docs/i18n/agent-reply-language.md).
+[Agent Reply Language](../../../../../../docs/上游文档/i18n/agent-reply-language.md).
 `read_truncation_notice` is not an input attachment: the tool batch writes it
 right after its tool results when a Read returns a partial view, also when Stop
 interrupts the batch's file checkpoint (before the interrupt marker).
@@ -556,7 +556,7 @@ The shell is the display name of the runtime's Bash shell selection when it has
 one. New and cold-resumed runtimes read the current shell setting, so a shell
 changed between runtimes is announced like a directory change; a live runtime
 keeps its selection
-([Bash Effective Shell Snapshot](../../../../../../docs/runtime-tools/bash-effective-shell-snapshot.md)).
+([Bash Effective Shell Snapshot](../../../../../../docs/上游文档/runtime-tools/bash-effective-shell-snapshot.md)).
 A config-only
 runtime without a context port can update cwd/shell only; host facts remain
 supplied by its configuration. The cwd and shell are read once before the IO,
@@ -628,7 +628,7 @@ after the agent listing. The catalog is the in-memory snapshot of the live skill
 catalog, read at each normal input preparation (no file IO in the step). A
 history load (cold resume, rewind) never rewrites restored entries; legacy
 entries without metadata count as not announced, so one full listing is
-appended. Rules: root `docs/skills-live-catalog.md`.
+appended. Rules: root `docs/上游文档/skills-live-catalog.md`.
 `context_prefix` is never rewritten after it is sent. Changes are announced by
 appending a new `context_prefix` entry (an instruction delta), so the request
 prefix stays byte-stable across cold resume, rewind and later requests.

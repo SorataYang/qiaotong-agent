@@ -8,7 +8,7 @@
 
 远端装配器在 prepareSession 和 resolveSessionDirectories 后，通过既有 workspace identity resolver 为返回的真实 cwd 登记并返回 workspaceIdentity；不复制请求中的身份，resolver 失败直接拒绝。readTree 返回前对全部项目 roots（包括无任务的空项目）与历史任务 cwd 去重并完成同一身份准备，失败不发布树，防止侧栏动态订阅落到未映射的事件源。它只提供导航/隔离身份，不改 cwd 和附加目录；UI 不得从远端真实路径推断本机 workspace。导航继续严格比较任务与目录解析结果的 cwd 和身份，不以路径相同绕过设备隔离。
 
-装配器用 `createRemoteIdentityRegistrationCache` 包住 resolver：同一物理连接内同一路径只向远端登记一次，并发调用共用同一次登记，失败不缓存。物理连接由装配器传入（Registry handle 的 `physicalOwner()` 或 Manager 连接的 `services`），不能用跨重连不换代的 logical handle。工作区打开的身份登记不经过这个去重。规则见 `docs/remote/project-first-remote-navigation-spec.md` §2.1b。
+装配器用 `createRemoteIdentityRegistrationCache` 包住 resolver：同一物理连接内同一路径只向远端登记一次，并发调用共用同一次登记，失败不缓存。物理连接由装配器传入（Registry handle 的 `physicalOwner()` 或 Manager 连接的 `services`），不能用跨重连不换代的 logical handle。工作区打开的身份登记不经过这个去重。规则见 `docs/上游文档/remote/project-first-remote-navigation-spec.md` §2.1b。
 
 readProjects 只查询项目/roots，不加载任务或触发 Agent，用于目录管理；readTree 同样只读，两者都不触发自动归档。旧 settings 集合由本机提交的项目/入口派生；窗口只写 lastActiveWorkspace。派生端口不得调用 settings 或网络，设置文件锁内重读，防止删除入口被迟到响应复活。
 
@@ -18,7 +18,7 @@ readProjects 只查询项目/roots，不加载任务或触发 Agent，用于目�
 
 readDirectory 是项目选目录的 Host 路由入口：未指定 path 返回所属 Host 的 home，指定 path 沿所属 Host 的项目保存规则 normalize 后复用文件服务 readdir，返回规范化 path 与目录条目，不增加 realpath 或符号链接等价规则。旧远端同样通过已连接设备的 systemService.info 与 fileService.readdir 浏览和验证；路径判定与规范化明确采用远端 platform 对应规则，仍禁止项目新建和组织写入。目录端口由装配层注入；失败拒绝，不新建目录/项目/会话。不依赖桌面平台接口，手机使用同一 RPC。
 
-主目录可用性见 `docs/project-primary-root-availability.md`：所属 Host 在 readTree/readProjects 中异步探测主目录，返回可选 primaryRootStatus，不写库、不持久缓存；prepareSession 再次检查，失效直接拒绝，不复活或替换 cwd。侧栏消费同一投影置灰标题并禁用新建入口，标题仍可展开已有任务并读取历史，focus 刷新沿用请求序号；空项目与附加目录失效不误禁用，远端仅经已有 owner attachment 检查。
+主目录可用性见 `docs/上游文档/project-primary-root-availability.md`：所属 Host 在 readTree/readProjects 中异步探测主目录，返回可选 primaryRootStatus，不写库、不持久缓存；prepareSession 再次检查，失效直接拒绝，不复活或替换 cwd。侧栏消费同一投影置灰标题并禁用新建入口，标题仍可展开已有任务并读取历史，focus 刷新沿用请求序号；空项目与附加目录失效不误禁用，远端仅经已有 owner attachment 检查。
 
 ## 2026-10-10 远程单目录合同
 
@@ -30,4 +30,4 @@ readDirectory 是项目选目录的 Host 路由入口：未指定 path 返回所
 
 ## 2026-10-24 彻底删除数据
 
-`measureProjectData` / `deleteProjectData` 只在本机 Host 执行（远程与 Source Server 报 `project.data-local-only`，旧单 root 只读）。副作用经装配层注入的 `ProjectDataPort`：会话与记忆交给 CLI 的 `v4/storage/sessionData/*`（按 cwd 交给已有 Agent 进程，否则管理面进程），检查点目录由 Host 删除。`deleteProjectData` 只接受已软删除项目；目录在删任务索引行之前计算，保留（运行中 / 附件被引用）或失败会话的 cwd 不删记忆与检查点；目录全部删除成功后才删已删会话的任务索引行，项目不再被任务、自动化、闲时任务引用时删除项目行；有目录失败时只把这些行标为 CLI 已删除，项目保持软删除以便重试。目录 = roots ∪ 会话 cwd，扣除范围外项目（含已软删除、可恢复的项目）的 roots 与范围外未删除任务（`tasks.deleted=0`，含已软删除项目的任务：移除项目不改任务行）的 cwd。规则见 `docs/superpowers/specs/2026-10-24-project-management.md`「彻底删除数据」。
+`measureProjectData` / `deleteProjectData` 只在本机 Host 执行（远程与 Source Server 报 `project.data-local-only`，旧单 root 只读）。副作用经装配层注入的 `ProjectDataPort`：会话与记忆交给 CLI 的 `v4/storage/sessionData/*`（按 cwd 交给已有 Agent 进程，否则管理面进程），检查点目录由 Host 删除。`deleteProjectData` 只接受已软删除项目；目录在删任务索引行之前计算，保留（运行中 / 附件被引用）或失败会话的 cwd 不删记忆与检查点；目录全部删除成功后才删已删会话的任务索引行，项目不再被任务、自动化、闲时任务引用时删除项目行；有目录失败时只把这些行标为 CLI 已删除，项目保持软删除以便重试。目录 = roots ∪ 会话 cwd，扣除范围外项目（含已软删除、可恢复的项目）的 roots 与范围外未删除任务（`tasks.deleted=0`，含已软删除项目的任务：移除项目不改任务行）的 cwd。规则见 `docs/上游文档/superpowers/specs/2026-10-24-project-management.md`「彻底删除数据」。

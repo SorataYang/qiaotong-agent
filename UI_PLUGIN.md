@@ -43,19 +43,19 @@ Excalidraw 展示的是一套可继续编辑的绘图工作流：Agent 画初稿
 
 请求“画一个微分方程，我在学习，让我快速能理解”，Agent 将概念、解题步骤和斜率场绘制到 Excalidraw 画布。对话中的解释和侧栏中的画布并排展示，图形与文字可以继续编辑，也可以保存、导出。
 
-![对话与 Excalidraw 画布并排展示微分方程图解，画布中包含概念对照、斜率场和解题步骤](docs/images/ui-plugins/excalidraw-canvas.png)
+![对话与 Excalidraw 画布并排展示微分方程图解，画布中包含概念对照、斜率场和解题步骤](docs/上游文档/images/ui-plugins/excalidraw-canvas.png)
 
 **2. 引用选区，把关注点交给 Agent**
 
 框选“斜率地图”这一组元素，右键选择 **引用选区到对话**。插件把选中元素的信息加入对话上下文，用户可以针对图中的某一部分继续交流。
 
-<img src="docs/images/ui-plugins/excalidraw-reference-selection.png" alt="在 Excalidraw 中框选斜率场，右键菜单显示引用选区到对话，共选中 33 个元素" width="520" />
+<img src="docs/上游文档/images/ui-plugins/excalidraw-reference-selection.png" alt="在 Excalidraw 中框选斜率场，右键菜单显示引用选区到对话，共选中 33 个元素" width="520" />
 
 **3. 带着选区继续提问**
 
 输入区出现 **插件上下文** 后，补充“箭头方向是指什么？”，再点击发送。引用选区会先添加待发送的上下文；发送问题时，Agent 才会收到问题和选区信息，理解用户问的是画布中的哪一部分。
 
-<img src="docs/images/ui-plugins/excalidraw-context-question.png" alt="对话输入区包含插件上下文和待发送的问题：箭头方向是指什么？" width="720" />
+<img src="docs/上游文档/images/ui-plugins/excalidraw-context-question.png" alt="对话输入区包含插件上下文和待发送的问题：箭头方向是指什么？" width="720" />
 
 ### 五分钟演示路线
 
@@ -112,17 +112,17 @@ Gen UI（生成式界面）让 Agent 针对当前问题生成 HTML / JavaScript 
 
 | 组件与信息组织                                                                                                                                                       | 控件驱动计算                                                                                                                                               |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a href="docs/images/gen-ui/components.png"><img src="docs/images/gen-ui/components.png" alt="组件演示中的摘要卡片、徽标、进度条、API 表格和图标" width="420" /></a> | <a href="docs/images/gen-ui/controls.png"><img src="docs/images/gen-ui/controls.png" alt="增长率滑块、复利开关、基线选项与对应的柱状图" width="420" /></a> |
+| <a href="docs/上游文档/images/gen-ui/components.png"><img src="docs/上游文档/images/gen-ui/components.png" alt="组件演示中的摘要卡片、徽标、进度条、API 表格和图标" width="420" /></a> | <a href="docs/上游文档/images/gen-ui/controls.png"><img src="docs/上游文档/images/gen-ui/controls.png" alt="增长率滑块、复利开关、基线选项与对应的柱状图" width="420" /></a> |
 | 用摘要卡片、进度条、表格和图标，把回答组织成可浏览的面板。                                                                                                           | 通过增长率滑块、复利开关和基线选项，对比不同参数下的计算结果。                                                                                             |
 
 | 图表与数据对比                                                                                                                                                         | 日历与日程                                                                                                                                                   |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| <a href="docs/images/gen-ui/charts.png"><img src="docs/images/gen-ui/charts.png" alt="使用示例数据绘制的 P50 和 P95 响应时间折线图，以及分位柱状图" width="420" /></a> | <a href="docs/images/gen-ui/calendar.png"><img src="docs/images/gen-ui/calendar.png" alt="日历组件按时间段展示一天的示例日程和当前时间线" width="420" /></a> |
+| <a href="docs/上游文档/images/gen-ui/charts.png"><img src="docs/上游文档/images/gen-ui/charts.png" alt="使用示例数据绘制的 P50 和 P95 响应时间折线图，以及分位柱状图" width="420" /></a> | <a href="docs/上游文档/images/gen-ui/calendar.png"><img src="docs/上游文档/images/gen-ui/calendar.png" alt="日历组件按时间段展示一天的示例日程和当前时间线" width="420" /></a> |
 | 折线图对比 P50 / P95 趋势，柱状图展示各分位；图中为示例数据。                                                                                                          | `viz-calendar` 按时间段展示日程，并支持查看事件详情；这里是页面内的日程演示。                                                                                |
 
 | 状态保存与追问                                                                                                                                                                 | 设计预览与调整                                                                                                                                                   |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a href="docs/images/gen-ui/state.png"><img src="docs/images/gen-ui/state.png" alt="偏好、参数和恢复开关，以及待保存的 modelContent 和 privateContent 快照" width="420" /></a> | <a href="docs/images/gen-ui/design.png"><img src="docs/images/gen-ui/design.png" alt="轮播展示的音乐播放器设计稿，当前为三个方案中的极简方案" width="420" /></a> |
+| <a href="docs/上游文档/images/gen-ui/state.png"><img src="docs/上游文档/images/gen-ui/state.png" alt="偏好、参数和恢复开关，以及待保存的 modelContent 和 privateContent 快照" width="420" /></a> | <a href="docs/上游文档/images/gen-ui/design.png"><img src="docs/上游文档/images/gen-ui/design.png" alt="轮播展示的音乐播放器设计稿，当前为三个方案中的极简方案" width="420" /></a> |
 | 将偏好和参数组织成 `modelContent` / `privateContent` 快照。画面展示待保存状态；页面可保存参数，再通过按钮发起追问。                                                            | `viz-carousel` 展示多种播放器设计，配合 Tweak 调整样式；这是界面原型。                                                                                           |
 
 在支持 Gen UI 的 ZCode Desktop 会话中，可以直接提出下面这样的请求。具体控件和交互由 Agent 根据任务生成：
@@ -427,7 +427,7 @@ async function saveViewState(state: unknown) {
 
 页面 HTML 需提供示例中的 `<pre>`；实际组件应在挂载后消费已经收到的 `latestResult`。这段代码只处理通信，文档保存仍通过插件服务执行。
 
-桌面端下发页面时会在 `<html>` 上预置 `data-theme`（当前应用主题，`light` 或 `dark`）。主题样式按 `data-theme` 编写，握手完成前的首帧就是正确主题，深色主题下不会先闪一帧浅色；握手后仍以 `hostContext.theme` 为准。规则见 [插件界面首帧主题](docs/plugins/plugin-ui-initial-theme.md)。
+桌面端下发页面时会在 `<html>` 上预置 `data-theme`（当前应用主题，`light` 或 `dark`）。主题样式按 `data-theme` 编写，握手完成前的首帧就是正确主题，深色主题下不会先闪一帧浅色；握手后仍以 `hostContext.theme` 为准。规则见 [插件界面首帧主题](docs/上游文档/plugins/plugin-ui-initial-theme.md)。
 
 ## 平台、数据与能力边界
 

@@ -8,4 +8,4 @@
 `redactAgentDiagnosticSecrets` 是 stderr / 错误文本的凭据遮盖规则，services 收集 stderr 与
 desktop main 上报前共用；对已处理过的文本幂等。
 
-规则与字段见 [Agent 进程崩溃 ARMS 上报](../../../../docs/monitoring/agent-process-crash-arms.md)。
+规则与字段见 [Agent 进程崩溃 ARMS 上报](../../../../docs/上游文档/monitoring/agent-process-crash-arms.md)。

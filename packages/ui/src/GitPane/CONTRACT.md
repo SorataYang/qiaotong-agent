@@ -1,6 +1,6 @@
 # git-review-ui
 
-Review 面板（`GitPane`）分支来源的提示组件与纯函数。目录里已有的 `helpers.ts`、`fileChangeFindSearch.ts` 也归属本模块。规格见 [Git 架构设计](../../../../docs/git/architecture.md)「全部分支更改」。
+Review 面板（`GitPane`）分支来源的提示组件与纯函数。目录里已有的 `helpers.ts`、`fileChangeFindSearch.ts` 也归属本模块。规格见 [Git 架构设计](../../../../docs/上游文档/git/architecture.md)「全部分支更改」。
 
 不变量：
 

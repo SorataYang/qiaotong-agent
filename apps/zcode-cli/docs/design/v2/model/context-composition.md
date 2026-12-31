@@ -1,6 +1,6 @@
 # Context 组成（Context Composition）
 
-> 状态：P1 第 1 段已实现（CLI 生成、预演、协议、App 侧接口）。总设计见 [扩展进程](../../../../../../docs/plugins/extension-host.md)。
+> 状态：P1 第 1 段已实现（CLI 生成、预演、协议、App 侧接口）。总设计见 [扩展进程](../../../../../../docs/上游文档/plugins/extension-host.md)。
 > 基线：staging `2015563fc3`，实现时按代码重新核对，差异已改进本文。
 
 ## 1. 目标
@@ -16,7 +16,7 @@
 - 每次模型请求前，runtime 已经在算一份分解：`buildContextUsageSnapshot`（`packages/core/src/runtime/methods/context-usage.ts:119-253`），调用点 `model.ts:147-149`。分 7 类，每类带 `chars`、`tokens`、`tokenMethod`、明细。
 - 这份分解有两个出口：
   - debug 日志 `context_usage_snapshot`（`context-usage.ts:45-57`）。按 [debug-observability](../debug-observability.md) 的定义，它不是稳定 API。
-  - 降维成 `{source, chars}`，作为 `ModelComplete.contextUsageBreakdown` 下发，只在主轮请求（`turn-model-step.ts:749-751`）。App 用它画输入框用量圆环的分段条（[分段条 spec](../../../../../../docs/superpowers/specs/2026-06-11-context-usage-breakdown-bar.md)）。
+  - 降维成 `{source, chars}`，作为 `ModelComplete.contextUsageBreakdown` 下发，只在主轮请求（`turn-model-step.ts:749-751`）。App 用它画输入框用量圆环的分段条（[分段条 spec](../../../../../../docs/上游文档/superpowers/specs/2026-06-11-context-usage-breakdown-bar.md)）。
 - 圆环线格式的 `source` 是严格枚举，7 个值（`packages/shared/src/zcode-protocol-legacy-types.ts:499-514`）。
 - 没有 context 预演 API。
 
@@ -88,7 +88,7 @@ interface ContextComposition {
 - 条目名最长 200 字符。0 值类别不返回。
 - token 是估算值（`context/utils.ts:12-18` 的 `estimateTokens`），`providerInputTokens` 供对照，取 `getModelUsageInputWindowTokens(usage)`。
 - `providerContextTokens` 取 `getModelUsageContextTokens(usage)`，与 V4 状态 `usage.contextWindow.usedTokens`（输入框用量圆环）用同一个函数、同一份 usage，所以两者相等。它比 `providerInputTokens` 多出这次请求的 output tokens：这些 token 会进下一次请求的上下文。消费方要和圆环对齐时用它，不要自己用 input 加 output 再算一遍。
-- 兼容：App 侧的 schema 是 strict。新字段可选；查询只来自本机工作区（扩展进程的 `context.get`，见 `docs/plugins/extension-host.md` §16），本机 CLI 与 App 同一个构建，不会出现新 CLI 对旧 App。远程工作区的 CLI 可以比 App 新，以后给远程会话开放这个查询时要先加能力位。
+- 兼容：App 侧的 schema 是 strict。新字段可选；查询只来自本机工作区（扩展进程的 `context.get`，见 `docs/上游文档/plugins/extension-host.md` §16），本机 CLI 与 App 同一个构建，不会出现新 CLI 对旧 App。远程工作区的 CLI 可以比 App 新，以后给远程会话开放这个查询时要先加能力位。
 
 ### 3.3 协议
 

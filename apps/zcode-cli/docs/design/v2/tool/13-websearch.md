@@ -51,7 +51,7 @@ public input:
 
 `allowed_domains` 和 `blocked_domains` 不能同时传入：两个数组都非空时，`validateInput` 在 PreToolUse Hook 与权限之前
 返回 `errorCode=2`，模型收到 `<tool_use_error>Error: Cannot specify both allowed_domains and blocked_domains in the same request</tool_use_error>`。
-这条检查不写进 runtime schema，否则会先返回 InputValidationError（根目录 `docs/model-tool-call-validation.md`）。
+这条检查不写进 runtime schema，否则会先返回 InputValidationError（根目录 `docs/上游文档/model-tool-call-validation.md`）。
 hook 改写后的输入不再经过 `validateInput`，handler 开头用同一个检查再拒绝一次。
 修复原因：原来只有 runtime schema 的 refine 表达这条规则，handler 不解析输入，请求原样交给 provider，本地不报错。
 domain 只接受 hostname，不接受 protocol、path 或 wildcard。
@@ -140,7 +140,7 @@ DuckDuckGo HTML fallback。
 - 计数、上限与重置都归 driver：每个 ask 默认 128 次，persona 的 `budget.webSearch` 可改为
   0–1024；nudge、repair 轮共用同一计数，下一个 ask 归零。合同见
   `packages/dynamic-workflow/docs/execution-engine.md`「Search budget」与根目录
-  `docs/dynamic-workflow/authoring.md`「A subagent's search budget」。
+  `docs/上游文档/dynamic-workflow/authoring.md`「A subagent's search budget」。
 - 工具 schema、描述、权限与 tools 段字节不变；被拒的调用照常产生 tool lifecycle 事件，
   `tool_usage` 记为 error。
 

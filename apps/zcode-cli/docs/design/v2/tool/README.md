@@ -16,7 +16,7 @@
 8. [AskUserQuestion](06-ask-user-question.md)
 9. [Subagent](07-subagent.md)
    - [Background Subagent 第一版实施规划（历史）](07-subagent-background-plan.md)
-   - [RespondToCoordinator 当前契约](../../../../../../docs/subagent-respond-to-coordinator.md)
+   - [RespondToCoordinator 当前契约](../../../../../../docs/上游文档/subagent-respond-to-coordinator.md)
 10. [TodoRead / TodoWrite](10-todo.md)
 11. [Tool Input Normalization](12-input-normalization.md)
 12. [WebSearch](13-websearch.md)
@@ -159,7 +159,7 @@ L2 已经使公共契约不只用于登记和展示，runtime 会实际读取这
 L3 已经补齐两个运行时闭环：
 
 - 成功 tool output 必须经过 `outputSchema` 校验。校验失败属于 tool contract 违约，按结构化 `tool_execution_failed` 返回，不把非法结果注入模型上下文。
-- JSON Schema 校验第一版覆盖当前 tool contract 使用的子集：`type`、`anyOf`、`oneOf`、`const`、`enum`、`required`、`properties`、`additionalProperties`、`items`、`minItems`、`maxItems`、`minimum`、`maximum`、`minLength`、`maxLength`。`anyOf` 至少匹配一个分支、`oneOf` 恰好匹配一个分支，不满足时都报 `invalid_union`；同一节点两个都写时各查一次，都要满足；同一节点的其他关键字照常检查（2026-11-14 补 `anyOf`：工具 schema 的 union 与 nullable 改用 `anyOf`；2026-11-16 修正两者并存时跳过 `oneOf`，见根目录 `docs/model-tool-call-validation.md`）。后续 schema 若使用更多关键字，必须先扩展 validator 和测试。
+- JSON Schema 校验第一版覆盖当前 tool contract 使用的子集：`type`、`anyOf`、`oneOf`、`const`、`enum`、`required`、`properties`、`additionalProperties`、`items`、`minItems`、`maxItems`、`minimum`、`maximum`、`minLength`、`maxLength`。`anyOf` 至少匹配一个分支、`oneOf` 恰好匹配一个分支，不满足时都报 `invalid_union`；同一节点两个都写时各查一次，都要满足；同一节点的其他关键字照常检查（2026-11-14 补 `anyOf`：工具 schema 的 union 与 nullable 改用 `anyOf`；2026-11-16 修正两者并存时跳过 `oneOf`，见根目录 `docs/上游文档/model-tool-call-validation.md`）。后续 schema 若使用更多关键字，必须先扩展 validator 和测试。
 - `resultBudget.strategy: "artifact"` 且 `artifact.enabled: true` 时，超出模型预算的完整序列化结果必须通过 `ToolArtifactStorePort` 写入 artifact/storage。executor 只能依赖 port，不能直接调用文件系统或 session sqlite。
 - artifact 写入必须携带 `sessionId`、`turnId`、`toolCallId`、`toolName` 和 `trace`，返回的 `uri` 或 `path` 进入 tool result event 与截断提示。
 - 如果未配置 artifact store，executor 仍会按 `resultBudget` 截断模型内容，但不会伪造 artifact 引用。

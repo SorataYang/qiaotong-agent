@@ -9,4 +9,4 @@ Main 合并 Electron 指标与 Host 回报，UI 通过注入的查询/启停接�
 - 采样启停、取消及迟到结果仍由现有 Main/Host 链路负责。
 - 资源管理器只在 Desktop 提供，不改变远端或手机的业务消息交付。
 
-完整口径与验收见 [资源管理器 spec](../../../../docs/electron/resource-manager.md)。
+完整口径与验收见 [资源管理器 spec](../../../../docs/上游文档/electron/resource-manager.md)。

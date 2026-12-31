@@ -6,4 +6,4 @@
 
 预算是事件循环可调度时的软上限，不能终止系统内核 IO；目录替换/回滚的事务收口由原 seed owner 负责。调用方的 onTimeout 必须取消后续 IO 并安全发布提示。
 
-回归见 bootstrap/tests/bundled-plugins-resilience.test.ts；产品约定见 docs/workspace-capability-discovery-cache.md。
+回归见 bootstrap/tests/bundled-plugins-resilience.test.ts；产品约定见 docs/上游文档/workspace-capability-discovery-cache.md。

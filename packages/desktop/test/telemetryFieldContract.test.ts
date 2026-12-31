@@ -56,9 +56,12 @@ async function fixture() {
       records,
       ...options,
     });
-  const introduce = async (document = "`agent_step` 增加 `ui_mode`，表示发送时的模式。") => {
+  const introduce = async (
+    document = "`agent_step` 增加 `ui_mode`，表示发送时的模式。",
+    specPath = "docs/monitoring/events.md",
+  ) => {
     await save("packages/ui/src/telemetry.ts", 'export const detail = { ui_mode: "code" };\n');
-    await save("docs/monitoring/events.md", document + "\n");
+    await save(specPath, document + "\n");
     await git("add", "packages", "docs");
     await git("commit", "-m", "feat: record interface mode");
     return (await git("rev-parse", "HEAD")).stdout.trim();
@@ -98,6 +101,24 @@ test("同提交实现与对应事件 spec 自动归并，保留必填清单与�
     ).errors,
     [],
   );
+});
+
+test("归档前后的规范都能归因到真实的历史提交和当时的路径", async () => {
+  const original = "docs/monitoring/events.md";
+  const archived = "docs/上游文档/monitoring/events.md";
+  for (const document of [original, archived]) {
+    const f = await fixture();
+    const commit = await f.introduce(undefined, document);
+    if (document === original) {
+      await mkdir(dirname(join(f.root, archived)), { recursive: true });
+      await f.git("mv", original, archived);
+      await f.git("commit", "-m", "docs: archive upstream reference");
+    }
+    assert.equal((await f.run()).additions[0].status, "merged");
+    const { ui_mode } = JSON.parse(await readFile(f.contractPath, "utf8")).events.agent_step.additions;
+    assert.equal(ui_mode.commit, commit);
+    assert.equal(ui_mode.document, document);
+  }
 });
 
 test("已有必填字段缺失、改名或任意字段类型错误仍失败，失败时不归并", async () => {

@@ -21,5 +21,5 @@
 - 计数键白名单逐个列出，不放行任意 `*tokens`；白名单里的键不算敏感键。
 - 已解析 JSON 里敏感键下的布尔和 `null` 保留，其他值（包括数字口令）删除；文本里的 `key=value` 只按键名判断。
 
-规则与字段见 [反馈诊断日志上传边界](../../../../docs/feedback-log-export-alignment.md) 和
-[日志导出的脱敏白名单](../../../../docs/desktop/log-export-retention.md#redaction-allowlist)。
+规则与字段见 [反馈诊断日志上传边界](../../../../docs/上游文档/feedback-log-export-alignment.md) 和
+[日志导出的脱敏白名单](../../../../docs/上游文档/desktop/log-export-retention.md#redaction-allowlist)。

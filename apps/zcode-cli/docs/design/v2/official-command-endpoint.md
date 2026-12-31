@@ -4,7 +4,7 @@
 
 Let the command-line tools shipped in official plugins (today only `zcode-site` from the ZCode Sites plugin) call the ZCode API with the signed-in user's identity, without the tool ever holding a credential.
 
-A command runs in the session's Bash. Every process in that session can read its environment, so a ZCode JWT or MaaS JWT placed in the env could be copied by any other command. The agent therefore keeps the credentials and acts as a narrow proxy. The host-side resolution and protocol are specified in `docs/coding-plan/zcode-official-plugin-command-auth-spec.md` at the repository root.
+A command runs in the session's Bash. Every process in that session can read its environment, so a ZCode JWT or MaaS JWT placed in the env could be copied by any other command. The agent therefore keeps the credentials and acts as a narrow proxy. The host-side resolution and protocol are specified in `docs/上游文档/coding-plan/zcode-official-plugin-command-auth-spec.md` at the repository root.
 
 ## Layering
 

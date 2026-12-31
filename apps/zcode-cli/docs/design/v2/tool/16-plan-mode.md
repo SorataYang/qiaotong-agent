@@ -15,7 +15,7 @@ ZCode 第一版不引入 plan file、auto mode gate、teammate mailbox、专用 
 - 输出：`{ message, previousMode, mode: "plan" }`
 - 能力：直接进入 plan mode，用于复杂实现任务开始前的探索和方案设计。
 - 权限：`EnterPlanMode` 不弹用户审批，调用成功即切换到 plan mode。进入 plan 不放宽任何工具的权限：
-  plan 只在原模式之上收紧，见 [Plan Mode Approval Boundary](../../../../../../docs/plan-mode-approval-boundary.md)。
+  plan 只在原模式之上收紧，见 [Plan Mode Approval Boundary](../../../../../../docs/上游文档/plan-mode-approval-boundary.md)。
 - 副作用：`sideEffectScope: "session"`，不是 read-only。
 - 并发：不安全，必须串行。mode 变更不能和其它 session mutation 并行。
 - 失败：
@@ -140,7 +140,7 @@ runtime 实现负责保存 `prePlanMode`、更新 `config.mode`、写入 `Sessio
 - permission：`EnterPlanMode` 直接 allow；`ExitPlanMode` 在非 yolo 进入的 plan mode 下请求审批，在从 yolo 进入的 plan mode 下直接 allow；两者都不会被 read-only 禁令误挡。
 - permission：其他工具在 plan 下先过 Plan 闸门再按原模式判定，plan 不比原模式宽；
   需审批的只读工具交给原模式，非只读 MCP 在 build/edit 下单次询问且 allow 规则不能跳过。
-  规则见 [Plan Mode Approval Boundary](../../../../../../docs/plan-mode-approval-boundary.md)。
+  规则见 [Plan Mode Approval Boundary](../../../../../../docs/上游文档/plan-mode-approval-boundary.md)。
 - runtime：`EnterPlanMode` 调用成功后 mode=plan；`ExitPlanMode` 审批通过后恢复 previous mode；拒绝后 mode 不变。
 - events：`SessionModeChanged` 能更新 projection，snapshot 使用 projection mode。
 - reminder：退出后下一轮注入 `plan_mode_exit`，且只注入一次。

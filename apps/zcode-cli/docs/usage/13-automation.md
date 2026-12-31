@@ -62,7 +62,7 @@ child.on("close", (code, signal) => {
 
 这只是启动片段。生产启动器还要持续写入 stdout/stderr 文件、记录开始结束时间、限制磁盘用量，并由容器或进程管理器设置运行时限、终止整个进程树。不能只杀父进程后假设所有 Bash、MCP 和后台任务都结束。按目标系统验证进程树清理。
 
-`-p` 运行在后台工作结束前不退出，不论 `--agent-always-background` 取值：第一个回合结束后，进程一直等到没有运行中的后台任务（Agent、Bash、workflow），也没有正在运行或排队的回合，才写出结果并退出。完成通知触发的回合也在等待之内，所以进程退出时任务产物已经写完，评分可以开始。等待不设超时：模型在后台启动的常驻进程（例如开发服务器）会让运行一直等待，运行时限由启动器设置。`--target` 和以 `/goal`、`/expert` 开头的 `-p` 走命令路径，命令返回后同样等待；目标续跑遇到后台任务时先推迟，通知回合在 runtime 内接着续跑，这些都在等待之内。这类运行输出命令本身的 `response`，不收集之后各回合的文字。等待期间收到 Ctrl-C 或启动器的信号时，进程不写结果：stdout 为空，错误写到 stderr，退出码是信号对应的值，所以启动器只看 stdout 就能分辨中断和正常结束。规则见 [dwf launch 的 Headless runs](../../../../docs/dynamic-workflow/launch.md#headless-runs)。
+`-p` 运行在后台工作结束前不退出，不论 `--agent-always-background` 取值：第一个回合结束后，进程一直等到没有运行中的后台任务（Agent、Bash、workflow），也没有正在运行或排队的回合，才写出结果并退出。完成通知触发的回合也在等待之内，所以进程退出时任务产物已经写完，评分可以开始。等待不设超时：模型在后台启动的常驻进程（例如开发服务器）会让运行一直等待，运行时限由启动器设置。`--target` 和以 `/goal`、`/expert` 开头的 `-p` 走命令路径，命令返回后同样等待；目标续跑遇到后台任务时先推迟，通知回合在 runtime 内接着续跑，这些都在等待之内。这类运行输出命令本身的 `response`，不收集之后各回合的文字。等待期间收到 Ctrl-C 或启动器的信号时，进程不写结果：stdout 为空，错误写到 stderr，退出码是信号对应的值，所以启动器只看 stdout 就能分辨中断和正常结束。规则见 [dwf launch 的 Headless runs](../../../../docs/上游文档/dynamic-workflow/launch.md#headless-runs)。
 
 ## 如何判定一次运行
 
@@ -78,7 +78,7 @@ child.on("close", (code, signal) => {
 
 ## 训练轨迹与 model-io
 
-默认 model-io 日志用于诊断，可能使用 full/delta/tail 表达、字段裁剪和按文件大小保留。standalone CLI 不应被假定启用了 App 的完整 model-io 保留选项。生产默认有限保留通常为每个文件 64 MiB、保留最近 3 个会话文件；开发默认上限不同。采集开始前核对当前构建的[保留策略](../../../../docs/model-io-full-retention-setting.md)。
+默认 model-io 日志用于诊断，可能使用 full/delta/tail 表达、字段裁剪和按文件大小保留。standalone CLI 不应被假定启用了 App 的完整 model-io 保留选项。生产默认有限保留通常为每个文件 64 MiB、保留最近 3 个会话文件；开发默认上限不同。采集开始前核对当前构建的[保留策略](../../../../docs/上游文档/model-io-full-retention-setting.md)。
 
 源码仓库提供独立的测试辅助工具，未打包进生产 SEA。对兼容格式的已有日志，转换命令为：
 

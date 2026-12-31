@@ -127,7 +127,7 @@ provider options 与最终 provider/model 对齐；`model.lite` 没有配置时�
 系统 prompt 要求：
 
 - 生成 3-7 个词的可识别标题。
-- 历史里有 `language` 公告时，用最近一次公告的语言：`Write the title in <Language>. Keep technical terms and code identifiers in their original form.`；没有公告或最近一次是清除公告时，跟随用户主要语言（`Use the user's primary language.`）。会话标题与 goal 摘要标题共用这条规则。`<Language>` 从公告正文按模板反解，再用它重建正文，与原正文逐字相等才用（附件 metadata 只有来源名）；不额外向 Host 读取（见 [Agent 回复语言](../../../../../docs/i18n/agent-reply-language.md)）。
+- 历史里有 `language` 公告时，用最近一次公告的语言：`Write the title in <Language>. Keep technical terms and code identifiers in their original form.`；没有公告或最近一次是清除公告时，跟随用户主要语言（`Use the user's primary language.`）。会话标题与 goal 摘要标题共用这条规则。`<Language>` 从公告正文按模板反解，再用它重建正文，与原正文逐字相等才用（附件 metadata 只有来源名）；不额外向 Host 读取（见 [Agent 回复语言](../../../../../docs/上游文档/i18n/agent-reply-language.md)）。
 - 句子式大小写；保留专有名词、文件名和技术名。
 - 不输出解释、markdown、编号、引号或多行文本。
 

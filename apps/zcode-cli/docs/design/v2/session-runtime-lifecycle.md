@@ -68,7 +68,7 @@ ensureReady 只恢复已有会话，ready 时直接成功，正在启动时共�
 
 主动 stop/restart 不继承自动回收的 busy/订阅者限制。关闭执行准入、暂停 active goal、取消当前执行并释放所属资源；等待旧执行与旧 hydration 真实结束后清理 publisher 和 CommandInbox。未执行输入沿冷恢复规则丢弃，不自动重放。常驻池继续保留原有 TTL/LRU 保护。
 
-生命周期变化通过独立的 `session/lifecycle/changed` 通知发布，版本只在当前 CLI 进程内单调递增。App 监听后查询对账，stopping 时使当前 session 的订阅失效，starting 时重新走 history-first 订阅。实例 ready 和新投影已应用是两个完成条件。详细交互、队列边界与验收见 [单任务重启规格](../../../../../docs/session-task-restart.md)。已有条件关闭、软删除和进程退出仍通过内部入口复用资源释放。
+生命周期变化通过独立的 `session/lifecycle/changed` 通知发布，版本只在当前 CLI 进程内单调递增。App 监听后查询对账，stopping 时使当前 session 的订阅失效，starting 时重新走 history-first 订阅。实例 ready 和新投影已应用是两个完成条件。详细交互、队列边界与验收见 [单任务重启规格](../../../../../docs/上游文档/session-task-restart.md)。已有条件关闭、软删除和进程退出仍通过内部入口复用资源释放。
 
 ## 错误与恢复
 
@@ -196,7 +196,7 @@ releaseScope 的 released/absent 是 Main owner 的确认，不从普通错误�
 再等待受控请求、录制与 CDP 收尾；closed 屏障保留到窗口 owner 退出，拒绝迟到请求。
 父子 owner 只缓存正在进行或成功的关闭，具体释放失败允许最终 owner 再次尝试；
 App 整体进入 faulted 后仍按原恢复合同处理，不重放执行或终态事件。
-完整路由、窗口/实例隔离、兼容与验证见根 `docs/session-task-restart.md` 的 Browser control scope。
+完整路由、窗口/实例隔离、兼容与验证见根 `docs/上游文档/session-task-restart.md` 的 Browser control scope。
 
 ## 启动上下文与关闭完成修订（2026-10-30）
 
@@ -209,7 +209,7 @@ Gateway 的历史准备透传同一引用；实例归属以 CLI 持久 owner 解
 失败与进程退出强制终止预算保持不变。错误必须保留阶段和原始原因；必要 goal/queue 收尾失败
 仍阻止下一实例，无依赖清理不因之前失败而跳过。无需新增状态、后台重试器或数据库迁移。
 
-完整跨端与升级/降级合同见 [任务重启规格](../../../../../docs/session-task-restart.md#启动归属与真实关闭完成2026-10-30)。
+完整跨端与升级/降级合同见 [任务重启规格](../../../../../docs/上游文档/session-task-restart.md#启动归属与真实关闭完成2026-10-30)。
 
 ### 入口归属与兼容预检补全
 

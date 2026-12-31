@@ -1,6 +1,6 @@
 # 桌面预装工具入口
 
-关联规格：[预装工具](../../../../../docs/preinstalled-tools/README.md)。
+关联规格：[预装工具](../../../../../docs/上游文档/preinstalled-tools/README.md)。
 
 2026-10-29：本文取代旧的 `ZCODE_PREINSTALLED_TOOLS_RECORD` 合同。该变量删除，Agent 不再读取安装记录。
 

@@ -8,4 +8,4 @@
 
 新安装默认使用 `action=install, scope=workspace`：卡片明确授权安装并在当前工作区启用。包安装仍复用用户存储；已有禁用插件仅启用当前工作区。历史 user 卡片保持原语义，CLI 重校验作用域，不能静默扩大确认范围。
 
-[行为规格](../../../../docs/plugins/agent-plugin-discovery.md)
+[行为规格](../../../../docs/上游文档/plugins/agent-plugin-discovery.md)

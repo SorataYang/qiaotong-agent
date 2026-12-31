@@ -17,7 +17,7 @@
     },
     {
       // 首次扫描的 20 条存量调用位置诊断仍告警；逐文件修复后删除例外，不扩大到目录。
-      // 依赖诊断与其他规则不降级，详见 docs/testing/react-hooks-lint.md。
+      // 依赖诊断与其他规则不降级，详见 docs/上游文档/testing/react-hooks-lint.md。
       "files": [
         "**/packages/desktop/test/e2e/helpers/web-remote-visibility-browser.ts",
         "**/packages/ui/src/ToolCallBlocks/renderers/resume-workflow-run.tsx",
@@ -227,6 +227,6 @@
     "packages/formal-proof",
     "apps/zcode-cli",
     "packages/zcode-cua",
-    "docs/electron"
+    "docs/上游文档/electron"
   ]
 }

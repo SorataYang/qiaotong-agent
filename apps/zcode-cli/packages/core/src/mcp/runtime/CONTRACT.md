@@ -1,6 +1,6 @@
 # MCP 运行期边界
 
-完整规格见 `docs/mcp-async-tool-catalog-cache.md`。
+完整规格见 `docs/上游文档/mcp-async-tool-catalog-cache.md`。
 
 - adapter 拥有连接记录、目录和恢复任务，是连接与失败的唯一提交方；pool 只管理租约。配置源发布完整配置，同一进程内输入相同的会话共用一个配置源，每个会话持有一个可幂等释放的 view；session 拥有配置订阅与 reconcile，只从内存快照投影视图。缓存 publication 负责回写去重，不拥有连接。
 - 授权失败（`oauth_authorization_failed`）的记录保留最后有效目录，下一次工具执行时重连；其他失败清空目录。

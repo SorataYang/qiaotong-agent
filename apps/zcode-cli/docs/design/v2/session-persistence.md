@@ -587,7 +587,7 @@ fork 不需要复制复杂状态。
 
 #### 会话 cwd 与 workspace 分离（受管 worktree）
 
-产品规格：`docs/git/worktree.md` §1.1、§6.6、§9.3。受管 worktree 只是会话的 cwd：workspace key、CLI 进程和 sessions-index 都属于项目。
+产品规格：`docs/上游文档/git/worktree.md` §1.1、§6.6、§9.3。受管 worktree 只是会话的 cwd：workspace key、CLI 进程和 sessions-index 都属于项目。
 
 | 项 | 规则 |
 | --- | --- |
@@ -620,7 +620,7 @@ V4 `forkAssistant` 可带 `targetCwd: { cwd, childSessionId, worktreeCreation }`
 
 ### 彻底删除（项目数据删除）
 
-普通删除只写 `time_deleted`。用户在设置 → 项目里勾选「同时删除 ZCode 数据」时，Host 经 `v4/storage/sessionData/purge` 交来会话 ID 与目录（产品规格：`docs/superpowers/specs/2026-10-24-project-management.md`「彻底删除数据」）：
+普通删除只写 `time_deleted`。用户在设置 → 项目里勾选「同时删除 ZCode 数据」时，Host 经 `v4/storage/sessionData/purge` 交来会话 ID 与目录（产品规格：`docs/上游文档/superpowers/specs/2026-10-24-project-management.md`「彻底删除数据」）：
 
 - 后代只沿附属会话展开：`parent_id` 且 `task_type ∈ {selection_side_chat, workflow_child, subagent_child, nested_workflow_child}`，加 `session_task_link` 子会话。fork 的 `parent_id` 也指向源会话，但它是独立任务，不展开。
 - 本进程已加载且忙（在途 turn、待交互、排队命令、residency blocking work）的会话整棵保留；空闲的按 `deleteSession` 执行面同序释放，但只释放运行态、不发布 `session.removed`：文件或行删除失败时会话仍是存活事实，Host 不能先把它当作已删除。
@@ -702,7 +702,7 @@ interface SessionStore {
 
 ## 归档会话永久删除
 
-归档管理使用独立的 V4 `storage/sessionData/deletionPreview` 与 `deletionExecute`，不改变旧软删除与项目数据清理语义。产品范围见 [归档规格](../../../../../docs/superpowers/specs/2026-09-11-archive-management.md)。
+归档管理使用独立的 V4 `storage/sessionData/deletionPreview` 与 `deletionExecute`，不改变旧软删除与项目数据清理语义。产品范围见 [归档规格](../../../../../docs/上游文档/superpowers/specs/2026-09-11-archive-management.md)。
 
 - CLI 是正文与文件的唯一写者；Host 只校验归档状态并清除自己的索引。预检 revision 固定 owned tree、引用与文件清单，执行前复查。
 - 批量预检 `storage/sessionData/deletionPreviewBatch` 入参 `{ items }`，结果按顺序返回 `{ preview }` 或 `{ error: { code } }`。存储层 `inspectSessionDeletions` 每次调用对一批根只做一次 fork 扫描、一次 runtime presence 读取和至多一轮引用 SQL；预检至多调用两轮（首轮按无产物检查拿 owned tree，有产物的根再查一轮引用），命中按被引用会话归属到各自根；结果与逐个调用一致。owned tree 没有 artifact 文件、删除凭据也没有保留附件的根跳过引用扫描；预检、执行和写锁内复检用同一判定。整批存储调用抛错时逐根重查，只把仍失败的根记为单项错误。
@@ -714,4 +714,4 @@ interface SessionStore {
 
 ### Windows Source 历史目录表示
 
-远端 identity 保持跨端 `/C:/...` 表示，Windows 执行路径通过 core 的 `resolveRemoteWorkspaceExecutionPath` 统一还原为原生路径，bootstrap 创建与 core 冷恢复共用规则。既有 `repairPersistedRemoteSessionPaths` 对精确旧值执行窄 CAS 修复，保持 workspaceID、时间和正文不变；POSIX 不转换。列表与 reconcile 的双目录兼容、legacy allowlist 边界见 `docs/remote/server-remote-workspace-connection.md` 的 Windows 旧会话目录兼容章节。
+远端 identity 保持跨端 `/C:/...` 表示，Windows 执行路径通过 core 的 `resolveRemoteWorkspaceExecutionPath` 统一还原为原生路径，bootstrap 创建与 core 冷恢复共用规则。既有 `repairPersistedRemoteSessionPaths` 对精确旧值执行窄 CAS 修复，保持 workspaceID、时间和正文不变；POSIX 不转换。列表与 reconcile 的双目录兼容、legacy allowlist 边界见 `docs/上游文档/remote/server-remote-workspace-connection.md` 的 Windows 旧会话目录兼容章节。

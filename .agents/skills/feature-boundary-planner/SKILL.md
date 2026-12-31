@@ -26,7 +26,7 @@ Infer the least expansive mode from the user's request. A request to scan, expla
 
 For every impact scan, read:
 
-- `docs/feature-impact-discovery.md`
+- `docs/上游文档/feature-impact-discovery.md`
 - `references/zcode-feature-graph.yaml`
 - `references/impact-brief-template.md`
 - the relevant rows in `references/zcode-domain-cross-products.md`
@@ -39,12 +39,12 @@ For `planning` or `implementation-handoff`, also read:
 
 When conversation/session behavior is affected, read:
 
-- `docs/conversation-protocol-declaration.md`
-- `docs/conversation-product-state-space.md`
-- `docs/conversation-session-case-catalog.md`
-- `docs/testing/conversation-session-e2e-coverage-matrix.md`
-- `docs/testing/conversation-session-e2e-development-workflow.md`
-- `docs/testing/conversation-session-requirement-matrix-workflow.md`
+- `docs/上游文档/conversation-protocol-declaration.md`
+- `docs/上游文档/conversation-product-state-space.md`
+- `docs/上游文档/conversation-session-case-catalog.md`
+- `docs/上游文档/testing/conversation-session-e2e-coverage-matrix.md`
+- `docs/上游文档/testing/conversation-session-e2e-development-workflow.md`
+- `docs/上游文档/testing/conversation-session-requirement-matrix-workflow.md`
 
 Read only the domain-specific references routed by the feature graph and domain map. Prefer current fact/architecture docs over historical plans.
 

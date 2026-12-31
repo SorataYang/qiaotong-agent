@@ -274,7 +274,7 @@ ZCode 应将路径权限做成统一 filesystem permission adapter，`Read` 只�
 路径与页码的预检都在 Read `validateInput`，PreToolUse Hook 和权限检查之前完成，顺序是：`pages`（`errorCode=7` / `8`）→
 二进制扩展名（`errorCode=4`）→ 设备文件（`errorCode=9`）。executor 统一投影为 `<tool_use_error>…</tool_use_error>`；
 `error.message` 与 UI 只有原文，不带标签。这些检查不写进 runtime schema（`ReadInputSchema` 只做输入修正和字段校验），
-否则 runtime schema 失败会先返回 InputValidationError（根目录 `docs/model-tool-call-validation.md`）。handler 与压缩恢复读取
+否则 runtime schema 失败会先返回 InputValidationError（根目录 `docs/上游文档/model-tool-call-validation.md`）。handler 与压缩恢复读取
 仍调用同一个检查函数，覆盖 hook 改写后的输入。
 
 文字（2026-11-14）：

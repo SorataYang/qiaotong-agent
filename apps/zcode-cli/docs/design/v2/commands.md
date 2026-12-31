@@ -35,8 +35,8 @@ TUI 的 slash command 候选列表见 [`tui-slash-command-suggestions.md`](./tui
 - `/rewind [latest|checkpointId]`: 走 core checkpoint/rewind 路径，查看最新 checkpoint 或按目标 checkpoint 恢复 workspace 文件。
 - `/skill`: 只读列举当前工作目录可发现的 skills，不创建 session、不发模型请求、不调用 `Skill` tool。
 - `/skill <name> [task]`: 强制下一次 prompt 先加载指定 skill，再继续执行任务。
-- `/workflow [what the workflow should accomplish]`: 内置 prompt 型命令，与 `/init` 同路：TUI/headless 只识别名字并把原文交给 `submitPrompt`，bootstrap 的 builtin prompt resolver 展开成「先用 `Skill` 工具加载内置 `dynamic-workflows` 技能，再写脚本调 `CreateWorkflow`」的提示词（`$ARGUMENTS` 替换）。命令正文与技能都随 CLI 内置，不依赖任何插件；App 协议侧受动态工作流灰度门约束（`docs/dynamic-workflow/launch.md`「Gray release」）；TUI/headless 受进程参数 `--workflow-mode` 约束，缺省 `disabled` 时 `/` 面板与 `/help` 不列出该命令，TUI 手打给本地提示、不发模型，headless 报错退出 1。`workflow` 是保留名，同名自定义命令不广播、不展开。
-- `/dwf [list|cancel [runId]|resume <runId>]`: 列出、取消或恢复本会话的动态工作流 run（`docs/dynamic-workflow/launch.md`「`/dwf`」）。`--workflow-mode disabled` 下 `list`/`cancel` 照常，`resume` 在请求服务端之前以同一句 disabled 提示拒绝。
+- `/workflow [what the workflow should accomplish]`: 内置 prompt 型命令，与 `/init` 同路：TUI/headless 只识别名字并把原文交给 `submitPrompt`，bootstrap 的 builtin prompt resolver 展开成「先用 `Skill` 工具加载内置 `dynamic-workflows` 技能，再写脚本调 `CreateWorkflow`」的提示词（`$ARGUMENTS` 替换）。命令正文与技能都随 CLI 内置，不依赖任何插件；App 协议侧受动态工作流灰度门约束（`docs/上游文档/dynamic-workflow/launch.md`「Gray release」）；TUI/headless 受进程参数 `--workflow-mode` 约束，缺省 `disabled` 时 `/` 面板与 `/help` 不列出该命令，TUI 手打给本地提示、不发模型，headless 报错退出 1。`workflow` 是保留名，同名自定义命令不广播、不展开。
+- `/dwf [list|cancel [runId]|resume <runId>]`: 列出、取消或恢复本会话的动态工作流 run（`docs/上游文档/dynamic-workflow/launch.md`「`/dwf`」）。`--workflow-mode disabled` 下 `list`/`cancel` 照常，`resume` 在请求服务端之前以同一句 disabled 提示拒绝。
 - `/goal [pause|resume|clear|replace <objective>|<objective>]`: 查询或管理当前 session goal；设置或恢复 active goal 后，runtime 在空闲且不处于 plan mode 时继续推进目标。`/target` 是兼容 alias，只用于接收旧客户端和旧脚本输入；help、suggestion 和新文档必须展示 `/goal`。
 
 所有 `/goal` 写操作都必须先走 bootstrap/app 暴露的 goal/target 兼容接口，再由 runtime 写出兼容 `target_changed` session event。TUI、ZCode app-server 和未来 replay/debug 投影消费事件，不解析命令返回文案来判断 goal 状态。
@@ -47,8 +47,8 @@ TUI 的 slash command 候选列表见 [`tui-slash-command-suggestions.md`](./tui
 - 全局 `--prompt <text>`: 作为脚本友好的单轮 headless 入口。未显式传入 `--mode` 时，CLI 必须以 `yolo` permission mode 创建 runtime，避免无交互 broker 的 headless prompt 在常见写文件、执行命令路径上停在审批流；显式 `--mode build|edit|plan|yolo` 仍然优先于该默认值。该默认只属于 `--prompt` 入口，不改变无参数 TUI、`zcode tui`、ZCode app-server session 或单独 `--target` 的初始化 mode。
 - 全局 `--browser-use=headless`: 为 `--prompt`、`--target` 和 TUI 显式启用 CLI managed CDP Browser Use。CLI 在首次 backend discovery 时启动 native headless Chromium，只有完成 CDP handshake 后才返回 `type: "cdp"` descriptor。该参数不使用 `agent-browser`，不改变 browser-use plugin/node_repl 模型入口；plugin 禁用时不得启动 Chromium。`zcode app-server` 使用该参数必须 fail closed，避免 Desktop/Web Remote shared-host 链路获得第二个 browser runtime。
 - 全局 `--browser-executable <absolute-path>`: 指定 `--browser-use=headless` 使用的 Chrome/Chromium 可执行文件；不能单独使用。省略时只查找本机已安装 browser 和 Playwright cache，P0 不联网下载。路径或可执行性错误必须发生在 app/session 创建前；实现使用跨平台 path/fs API 和参数数组 spawn，不经 shell，不默认添加 `--no-sandbox`。
-- 全局 `--browser-state <path>` / `--no-browser-state`: 为 `--browser-use=headless` 注入只读的 Playwright storage state 登录态。不传参数时自动加载 `~/.zcode/cli/browser-state.json`（存在时）；`--no-browser-state` 关闭默认加载；两者互斥，且都不能脱离 `--browser-use=headless` 使用。文件缺失或校验失败必须发生在 app/session 创建前。每个 session 创建 BrowserContext 时重新读取文件，会话中的登录变化不写回。完整合同见 `docs/browser-use/2026-11-17-cli-browser-state-spec.md`。
-- 全局 `--workflow-mode <disabled|onDemand|alwaysOn>`: 决定本进程 TUI 与 headless（`--prompt`、`--target`）会话的动态工作流面，语义同服务端 `dynamicWorkflow.mode`（`docs/dynamic-workflow/launch.md`「The standalone CLI: `--workflow-mode`」）。**缺省为 `disabled`**。取值用 shared 的 `normalizeDynamicWorkflowMode`（精确拼写、忽略首尾空白），非法值在 CLI 入口报错并列出三个取值，退出码 1，不创建 app/session。`app-server`/`agent-server` 由 Host 决定 mode，带该参数即报作用域错误；`login`、`plugins`、`skills`、`doctor` 等不建会话的子命令同样报错。入口把 mode 一次性折成两个显式 runtime 字段 `dynamicWorkflowEnabled = mode !== "disabled"`、`dynamicWorkflowToolsOnDemand = mode === "onDemand"`，写进本进程创建的每个 app（含 `/new`、`/resume`、fork）；mode 不落盘，resume 到不同 mode 静默切换。不新增环境变量或配置键。
+- 全局 `--browser-state <path>` / `--no-browser-state`: 为 `--browser-use=headless` 注入只读的 Playwright storage state 登录态。不传参数时自动加载 `~/.zcode/cli/browser-state.json`（存在时）；`--no-browser-state` 关闭默认加载；两者互斥，且都不能脱离 `--browser-use=headless` 使用。文件缺失或校验失败必须发生在 app/session 创建前。每个 session 创建 BrowserContext 时重新读取文件，会话中的登录变化不写回。完整合同见 `docs/上游文档/browser-use/2026-11-17-cli-browser-state-spec.md`。
+- 全局 `--workflow-mode <disabled|onDemand|alwaysOn>`: 决定本进程 TUI 与 headless（`--prompt`、`--target`）会话的动态工作流面，语义同服务端 `dynamicWorkflow.mode`（`docs/上游文档/dynamic-workflow/launch.md`「The standalone CLI: `--workflow-mode`」）。**缺省为 `disabled`**。取值用 shared 的 `normalizeDynamicWorkflowMode`（精确拼写、忽略首尾空白），非法值在 CLI 入口报错并列出三个取值，退出码 1，不创建 app/session。`app-server`/`agent-server` 由 Host 决定 mode，带该参数即报作用域错误；`login`、`plugins`、`skills`、`doctor` 等不建会话的子命令同样报错。入口把 mode 一次性折成两个显式 runtime 字段 `dynamicWorkflowEnabled = mode !== "disabled"`、`dynamicWorkflowToolsOnDemand = mode === "onDemand"`，写进本进程创建的每个 app（含 `/new`、`/resume`、fork）；mode 不落盘，resume 到不同 mode 静默切换。不新增环境变量或配置键。
 - 全局 `--target <objective>`: 用于兼容 headless goal 场景，等价于在 headless session 里执行 `/goal <objective>`；CLI 必须复用 command center 的 goal 语义，而不是重新发明一套 target-only 控制流。`--resume` / `--continue` 时作用于恢复出来的 session；未指定时作用于新建 session。`--target` 不与 `--prompt` 组合；需要显式 slash command 形态时使用 `--prompt "/goal ..."`。实现不得把 `--target` 改造成环境变量。
 - 全局 `--target-replace`: `--target` 的显式覆盖确认开关。若当前 session 已有 goal，而未显式提供 `--target-replace`，CLI 必须在本地返回明确错误，不得静默覆盖 goal，也不得发送模型请求。`--target-replace` 单独出现时必须报错。
 - `zcode skills list`: 只读列举当前工作目录可发现的 skills。它复用 bootstrap 的 skill discovery 接口，不启动 TUI、不创建 session、不发模型请求；`zcode skills` 等价于 `zcode skills list`。普通输出展示 name、scope/source、description 和 path；`--json` 输出结构化 skills 与 diagnostics；`--verbose` 在普通输出后追加 diagnostics。
@@ -69,7 +69,7 @@ ZCode protocol client 通过协议原生能力承载 session/config 操作，因
 
 App 的「计划模式」是 Composer 本地列表操作，选中复用标准 Plan 开关；协议目录不再广播
 `/plan [task]`，CLI 不提供对应的 prompt 展开。`plan` 保持保留名，避免自定义命令接管该入口。
-App 的具体交互见 [计划模式快捷入口](../../../../../docs/plan-slash-command.md)。
+App 的具体交互见 [计划模式快捷入口](../../../../../docs/上游文档/plan-slash-command.md)。
 
 ZCode app-server `/help` 只展示 ZCode app-server 已广播的命令，不能把 local-only 的 `/mode`、`/model`、`/resume`、`/mcp` 等命令混入，避免 client 看到不可执行的本地 TUI 操作。
 
@@ -109,7 +109,7 @@ CLI Browser Use 测试覆盖：
 - prompt/TUI 把同一个 managed CDP runtime 注入当前 app；session replacement 关闭旧 context，不泄漏 tab。
 - browser-use plugin disabled 时通用 node_repl 仍可用，但不启动 Chromium、不注入 browser broker。
 - app-server 拒绝 headless 参数，不改变 Desktop/Web Remote shared-host ownership。
-- `--browser-state` / `--no-browser-state` 的来源解析、互斥、默认文件发现、启动前失败与每 session 注入，验收用例见 `docs/browser-use/2026-11-17-cli-browser-state-spec.md` §9。
+- `--browser-state` / `--no-browser-state` 的来源解析、互斥、默认文件发现、启动前失败与每 session 注入，验收用例见 `docs/上游文档/browser-use/2026-11-17-cli-browser-state-spec.md` §9。
 - Linux 无 `DISPLAY` 的真实 Chromium E2E 必须经过 MCP node_repl、plugin browser-client、broker 和 port，
   不能用直接调用 adapter 的 mock 冒充 Browser Use 全链路。
 

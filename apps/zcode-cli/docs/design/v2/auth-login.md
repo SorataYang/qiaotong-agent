@@ -20,7 +20,7 @@ BigModel and Z.AI. This field describes intended usage, independently of `keyTyp
 Manual API key login does not create a server key. List requests keep their current
 unfiltered compatibility until the server's legacy-key mapping is confirmed.
 The implemented token-only flow, storage boundaries, and acceptance cases are
-defined in [the project credential spec](../../../../../docs/model-provider-project-access-token.md).
+defined in [the project credential spec](../../../../../docs/上游文档/model-provider-project-access-token.md).
 
 ## Scope
 
@@ -30,7 +30,7 @@ precedence. A successful OS-key initialization pins that directory to its OS sou
 later remote preparation cannot change it before the first credential write.
 The CLI never falls back or resets the store on its own; only Desktop Main does
 (see "Desktop 私有文件密钥回退与自动重置" in
-[the system credential spec](../../../../../docs/plans/2026-10-29-system-credential-storage.md)).
+[the system credential spec](../../../../../docs/上游文档/plans/2026-10-29-system-credential-storage.md)).
 After Desktop resets a shared directory, a CLI process that still caches the old OS key
 cannot write new `enc:v2:os:` values without the `credential-source` marker; the write fails
 with `CREDENTIAL_SECURE_STORAGE_UNAVAILABLE`, and a restarted CLI resolves the new source.
@@ -59,7 +59,7 @@ invalid bytes cannot be replaced and silently saved. Async reads recheck the rev
 returning; mutations capture it at admission and recheck it inside the existing file lock. A stale operation fails instead of returning old
 identity or repopulating the recovered store. Ordinary concurrent saves still merge under
 the same lock. Cross-request OAuth completion retains the initiating revision. CLI captures the store recovery guard before OAuth init and reuses it for both the login credential write and default-connection persistence. A recovery while initializing, polling or resolving access material rejects the old completion; it must not refill the empty store or update the default connection. A newly initiated login captures the current revision and may succeed. Default-config writes validate this revision at their commit point, after taking the config file lock and while holding the credential file lock. The lock order is config → credential; no credential lock is held while waiting for the config lock. This also fences normalization/import writes made by the config repository.
-See [the recovery contract](../../../../../docs/ui/login-page.md#凭据容器损坏后的确认恢复).
+See [the recovery contract](../../../../../docs/上游文档/ui/login-page.md#凭据容器损坏后的确认恢复).
 
 Sensitive login state is stored in:
 
@@ -78,7 +78,7 @@ The file path resolves in this order:
 `ZCODE_CREDENTIALS_FILE` is process wiring, not a user setting. Only a Source Server
 Core sets it, when the Server uses its own credential store because the host's
 shared store is pinned to an OS key by a local Desktop (see
-[the shared storage contract](../../../../../docs/plans/2026-10-29-system-credential-storage.md#同机共用数据根server-自有凭据库2026-11-11)).
+[the shared storage contract](../../../../../docs/上游文档/plans/2026-10-29-system-credential-storage.md#同机共用数据根server-自有凭据库2026-11-11)).
 The Agent inherits it from that Core, so both read and write the same file.
 Desktop never uses it: Desktop Main deletes an inherited value at startup, so
 its Main, Host and Agent always use the Desktop data root.
@@ -87,7 +87,7 @@ creation fail; it never resolves against the working directory. Tests cover the
 precedence, the empty value and the relative-path failure.
 
 The file remains a JSON key/value container. System-backed encryption and migration
-follow [the shared storage contract](../../../../../docs/plans/2026-10-29-system-credential-storage.md).
+follow [the shared storage contract](../../../../../docs/上游文档/plans/2026-10-29-system-credential-storage.md).
 Desktop and CLI use one asynchronous cipher implementation. System-store failures
 must preserve existing values and must not be treated as an expired login.
 
@@ -194,7 +194,7 @@ so local clock skew does not shorten or void the flow. The CLI does not read the
 `Date` response header; it is not part of the API contract. When an older server
 omits a numeric `server_time`, the CLI falls back to its local clock.
 Polling stops at the earlier of that lifetime and the local login timeout. See
-[local clock skew](../../../../../docs/oauth/desktop-oauth-polling.md#本机时钟偏差).
+[local clock skew](../../../../../docs/上游文档/oauth/desktop-oauth-polling.md#本机时钟偏差).
 
 ## Provider Setup
 
@@ -365,7 +365,7 @@ Required coverage:
 
 ## Project Access Token 提前刷新容错
 
-沿用共享 PAT owner。HTTP adapter 仅把结构化 network_error/timeout 和 HTTP 429/5xx 标记为临时故障；其他非 2xx 状态以结构化 HTTP 状态失败上报，2xx 但正文不是 JSON 记为 `project_token_invalid_response`，最终错误码按 `docs/model-provider-project-access-token.md`「换证失败错误码」映射，不携带响应体或 Token；提前刷新遇到这些故障时，允许在原 expiresAt 内复用未被拒绝的 PAT，5 秒退避，并记录脱敏事件。取消、401/403/404、畸形响应及未知错误不降级。模型 401 恢复携带的拒绝指纹先清除匹配 PAT，不会因此重用失败凭据。退出/账号切换必须拒绝迟到结果；不回退 API Key。验收覆盖临时故障、取消、过期、明确拒绝、并发及两 family 的成功码 0/200/字符串兼容。
+沿用共享 PAT owner。HTTP adapter 仅把结构化 network_error/timeout 和 HTTP 429/5xx 标记为临时故障；其他非 2xx 状态以结构化 HTTP 状态失败上报，2xx 但正文不是 JSON 记为 `project_token_invalid_response`，最终错误码按 `docs/上游文档/model-provider-project-access-token.md`「换证失败错误码」映射，不携带响应体或 Token；提前刷新遇到这些故障时，允许在原 expiresAt 内复用未被拒绝的 PAT，5 秒退避，并记录脱敏事件。取消、401/403/404、畸形响应及未知错误不降级。模型 401 恢复携带的拒绝指纹先清除匹配 PAT，不会因此重用失败凭据。退出/账号切换必须拒绝迟到结果；不回退 API Key。验收覆盖临时故障、取消、过期、明确拒绝、并发及两 family 的成功码 0/200/字符串兼容。
 
 共享 PAT 换证的生命周期属于 resolver/cache owner：Key ID 定位、PAT 签发、刷新和模型 401 恢复均不携带单个调用方的 signal 或 context.abortSignal。保留 trace/logger，每次 HTTP 请求设置 15 秒超时。`resolve` 与 `resolveMaterial` 为调用方提供独立可取消等待。Z.AI 业务 token 只在主动登录时交换，使用本次登录的取消信号。验收需覆盖独立进程跨过原 OAuth token 的有效期仍能获取 PAT、旧 CLI 凭据的重登提示、取消或退出后的迟到响应，以及 PAT 的独立取消、并发和刷新。
 

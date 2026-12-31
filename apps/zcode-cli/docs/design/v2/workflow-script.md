@@ -212,7 +212,7 @@ Stats may be stored as JSON in `workflow_run.stats_json` and recalculated from e
 
 ## Command Surface
 
-**Removed (2026-08-22, `docs/dynamic-workflow/launch.md`).** The `/workflow` and `/workflows`
+**Removed (2026-08-22, `docs/上游文档/dynamic-workflow/launch.md`).** The `/workflow` and `/workflows`
 slash commands and the TUI workflows panel they opened are gone. The commands below are recorded for
 history only — none of them parse today.
 
@@ -222,7 +222,7 @@ The script-workflow runtime itself is unchanged and still reachable: the model-f
 tool is the launch surface (see «Built-in Workflow Tool» below), and `WorkflowPort` plus the
 `workflow_*` tables are untouched. Desktop keeps its own workflow surface via the app capabilities.
 The `/dwf` command that replaced the namespace serves the **dynamic** workflow system, which is a
-different runtime — see `docs/dynamic-workflow/launch.md`.
+different runtime — see `docs/上游文档/dynamic-workflow/launch.md`.
 
 ## Natural Language Creation
 

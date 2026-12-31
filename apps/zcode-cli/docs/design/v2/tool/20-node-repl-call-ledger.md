@@ -11,7 +11,7 @@
 
 | key                                                     | 下游用途                                                                                                    |
 | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `zcode/nodeReplCuaApp`                                  | 工具卡显示被操作应用的图标（`docs/cua/cua-tool-app-identity-summary.md`）                                   |
+| `zcode/nodeReplCuaApp`                                  | 工具卡显示被操作应用的图标（`docs/上游文档/cua/cua-tool-app-identity-summary.md`）                                   |
 | `zcode/browserScreenshotContentIndices`                 | core 据此判断哪些图片是模型显式截的浏览器截图，决定是否落盘原图                                             |
 | `zcode/nodeReplBrowserUse`、`zcode/nodeReplComputerUse` | core 据此打会话能力标签 `browser_use` / `computer_use`（`docs/design/v2/model/session-features-header.md`） |
 

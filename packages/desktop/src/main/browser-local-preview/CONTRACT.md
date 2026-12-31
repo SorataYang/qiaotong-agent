@@ -11,4 +11,4 @@
   只还原 HTML。改其中一处规则时两处一起改，特权动作不得改用页面地址解码。
 - shared 仅提供协议名、平台端口及展示 URL 解码；解码不具有授权语义。
 
-规格：[本地 HTML 预览](../../../../../docs/browser-use/local-html-preview.md)。
+规格：[本地 HTML 预览](../../../../../docs/上游文档/browser-use/local-html-preview.md)。

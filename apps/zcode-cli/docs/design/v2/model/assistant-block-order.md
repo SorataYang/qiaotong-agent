@@ -279,7 +279,7 @@ adapter 不删除也不合并消息。字符串 content 和空数组不删除：
   - 改动前保存的输出上限续写：那时续写提示只在本轮请求里，不写入历史，所以下一轮两段回复相邻。产出第二段的
     请求里，只有思考的第一段已经被删除（那时它后面是续写提示）。按条目删除时，第二段思考块前面的内容和产出时
     一致，只少续写提示（原有差异）；整段保留反而会把第一段的思考放回去。现在续写提示按隐藏记录写入历史
-    （`docs/model-request-output-tokens.md`「Output-limit Continue 恢复」），两段回复之间隔着它，不再相邻。
+    （`docs/上游文档/model-request-output-tokens.md`「Output-limit Continue 恢复」），两段回复之间隔着它，不再相邻。
   - 没有结果的服务端工具：只在中断收口本身失败时出现，而且只在 live 出现（冷恢复回放为 INTERRUPTED 结果，
     条目带工具调用，不删除）。这时这次调用已经从历史里丢掉，后面思考块前面的内容本来就变了。
 
@@ -327,7 +327,7 @@ ZCode 不自己合并消息或文字块。所有协议都接受 AI SDK 的序列
   「中断收口」），live 与冷恢复都回放为 tool_use + INTERRUPTED 错误结果。只有收口本身失败时，live 才丢掉
   这次调用，冷恢复仍按 INTERRUPTED 回放。
 - 已有本地工具提交时的断流恢复：live 不带这次 attempt 的服务端轮次，冷恢复却回放它（改动前已存在），见
-  [本地 issue](../../../../../../docs/issues/stream-recovery-provider-round/01-cold-resume-replays-dropped-provider-round.md)。
+  [本地 issue](../../../../../../docs/上游文档/issues/stream-recovery-provider-round/01-cold-resume-replays-dropped-provider-round.md)。
 - 用户中途停止时：live 不保留本地工具，冷恢复按 INTERRUPTED 回放。
 - 停止时进行中的文字不单独成块。
 - 空文字块（`""`）不写库，也不进入请求。两个思考块之间的空文字块因此不占位置：模型输出
