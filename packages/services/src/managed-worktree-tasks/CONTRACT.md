@@ -1,6 +1,6 @@
 # managed-worktree-tasks
 
-受管 worktree 的任务编排与设备级管理，规格见 `docs/git/worktree.md` §2.1、§3.3–§3.13、§6.1、§8。由 worktree 所在设备的 Host 运行：本地项目是本机 Window Host，远程项目是该设备的 Source Server Core，两者用同一实现。手机 attachment 不放行这两个通道。
+受管 worktree 的任务编排与设备级管理，规格见 `docs/上游文档/git/worktree.md` §2.1、§3.3–§3.13、§6.1、§8。由 worktree 所在设备的 Host 运行：本地项目是本机 Window Host，远程项目是该设备的 Source Server Core，两者用同一实现。手机 attachment 不放行这两个通道。
 
 - 两个服务由 `createManagedWorktreeServices` 一起创建，共享创建记录、删除记录与删除租约：
   - `IManagedWorktreeService`（通道 `managed-worktrees`）：新建任务、fork、重试、放弃、不使用 worktree、创建记录、起点分支、可用性与能力。

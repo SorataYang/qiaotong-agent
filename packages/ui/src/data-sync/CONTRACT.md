@@ -1,6 +1,6 @@
 # data-sync
 
-设置 → 数据与统计 → 数据同步页及其同步弹窗（`docs/remote/data-sync.md`）。只在桌面端显示。
+设置 → 数据与统计 → 数据同步页及其同步弹窗（`docs/上游文档/remote/data-sync.md`）。只在桌面端显示。
 
 - source = 本机 base services；target = 设备的 source-settings attachment（`useSourceSettingsServices`），不打开 workspace tab，不新建 Host、连接或 Agent。
 - `domain/compare.ts`：比较纯函数（哈希请求、行状态、排序、三态、分批、设备结果汇总）。分批时子技能跟随最上层的已选上级（`parentKey` 链）放进同一批、上级在前。

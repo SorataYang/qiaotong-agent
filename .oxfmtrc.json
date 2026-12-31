@@ -3,7 +3,7 @@
   "ignorePatterns": [
     ".gitlab/**/*.yml",
     "apps/zcode-cli/tests/gb2312.js",
-    "docs/electron/docs/fiddles/**/*.html",
+    "docs/上游文档/electron/docs/fiddles/**/*.html",
     "packages/zcode-cua/**",
     "packages/desktop/src/renderer/src/plugin-sandbox/genUiTweakRuntime.js",
     "apps/zcode-cli/packages/visualize-plugin/skills/visualize/assets/**",
@@ -13,7 +13,7 @@
     "third-party/upstream/**",
     "third-party/native-search/licenses/**",
     "third-party/runtime/*.txt",
-    "docs/knip/docs/LICENSE",
-    "docs/knip/docs/licenses/**"
+    "docs/上游文档/knip/docs/LICENSE",
+    "docs/上游文档/knip/docs/licenses/**"
   ]
 }

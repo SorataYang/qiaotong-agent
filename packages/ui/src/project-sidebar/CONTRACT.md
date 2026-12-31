@@ -14,15 +14,15 @@ session 标题通过 `useOptionalProjectSelectionDirectory` 读取同一 owner �
 
 桌面和手机共用组件；沿用现有 task 行操作、shared-host attachment、continuous/replayable 传输。CLI 不接收项目 ID。
 
-SCT03 显式 App 导航通过桌面平台注入的单窗口请求调用 `useProjectTaskNavigation`，复用任务行的同一导航 owner 和实际查看/未读规则。返回 `opened` 必须观察到原任务选择入口已把精确 workspace identity + task 设为活动任务；发送事件、连接完成或 Controller open 校验均不代表导航完成。取消、卸载、请求被替换或 owner 拒绝选择返回 `unavailable`，迟到远端结果不得重新选择。手机不注册桌面导航处理器；后台 read/send 不调用此入口。目标必须已出现在当前窗口目录投影；尚未水合或归档过滤导致缺行时明确返回 `project.task-not-found`，不创建连接、重试导航或将未知目标冒充打开。见 `docs/architecture/zcode-app-control-design.md`。
+SCT03 显式 App 导航通过桌面平台注入的单窗口请求调用 `useProjectTaskNavigation`，复用任务行的同一导航 owner 和实际查看/未读规则。返回 `opened` 必须观察到原任务选择入口已把精确 workspace identity + task 设为活动任务；发送事件、连接完成或 Controller open 校验均不代表导航完成。取消、卸载、请求被替换或 owner 拒绝选择返回 `unavailable`，迟到远端结果不得重新选择。手机不注册桌面导航处理器；后台 read/send 不调用此入口。目标必须已出现在当前窗口目录投影；尚未水合或归档过滤导致缺行时明确返回 `project.task-not-found`，不创建连接、重试导航或将未知目标冒充打开。见 `docs/上游文档/architecture/zcode-app-control-design.md`。
 
 composer 的“创建项目”复用侧栏 ProjectCreation：当前为远程会话时默认该设备，其余默认本地。项目服务可用即可创建，不能沿用打开原生文件夹的能力门禁。保存只刷新目录，取消不写入，两者不切换项目/工作区或改写聊天草稿。独立设备连接后的创建继续受当前聊天返回资格约束，普通创建不继承该设备。
 
-远控模式的自动未读由 desktop base 目录 owner 唯一提交。Main 验证后的 Web 实际查看逐事件进入该 owner，同一任务的完成写与查看读/CAS 串行；精确读取所属 Source 当前 marker，不使用列表缓存。重复查看不清手动未读，旧 attachment 回包不再写入，Web 共享组件不成为第二个自动写者。详见 [任务列表刷新语义](../../../../docs/task-list-refresh-semantics.md)。
+远控模式的自动未读由 desktop base 目录 owner 唯一提交。Main 验证后的 Web 实际查看逐事件进入该 owner，同一任务的完成写与查看读/CAS 串行；精确读取所属 Source 当前 marker，不使用列表缓存。重复查看不清手动未读，旧 attachment 回包不再写入，Web 共享组件不成为第二个自动写者。详见 [任务列表刷新语义](../../../../docs/上游文档/task-list-refresh-semantics.md)。
 
 本机入口 ID 决定远端可见项目集合，远端 readTree 决定这些项目的权威内容；离线缓存只含名称和 roots，不含会话索引。请求提交前重读入口列表，拒绝移除后迟到结果；旧入口仅唯一 cwd 匹配才解析。未添加的远端项目不自动进入树。同名/同 ID 跨 Host 的排序、选择和去重必须使用 Host + 项目 ID。
 
-Web 远端 attachment 的整体可选 `windowProjectDirectory` 能力提供窗口项目服务、远端入口服务和只读项目变化流。目录 owner 一次选择完整组，读取、修改、accepted snapshot 身份与订阅不可混用窗口和 Source；无能力时沿用 base 目录。有能力但就绪校验失败必须报错。原工作区 project/broadcast 服务不替换，非目录消费者保持 Source 语义。bridge 服务换代释放旧订阅并拒绝迟到结果。详见 `docs/web-remote-control/wide-screen-task-list.md`。
+Web 远端 attachment 的整体可选 `windowProjectDirectory` 能力提供窗口项目服务、远端入口服务和只读项目变化流。目录 owner 一次选择完整组，读取、修改、accepted snapshot 身份与订阅不可混用窗口和 Source；无能力时沿用 base 目录。有能力但就绪校验失败必须报错。原工作区 project/broadcast 服务不替换，非目录消费者保持 Source 语义。bridge 服务换代释放旧订阅并拒绝迟到结果。详见 `docs/上游文档/web-remote-control/wide-screen-task-list.md`。
 
 本地和远程项目平铺混排，设备标识与连接状态放在项目行，连接状态只读连接管理器；离线可连接或移除本机成员，在线可显式选择已有项目或创建并添加入口。选择器 readTree 不写入口，只有用户选择/创建成功调用 addEntry。新建使用 Host 分配的 workspaceIdentity；同 cwd 不跨 Source 复用 logical attachment。Host 移除后重连不得创建成员或重建入口。
 
@@ -30,9 +30,9 @@ Web 远端 attachment 的整体可选 `windowProjectDirectory` 能力提供窗�
 
 UI 纠偏：分区复用 WorkspacePurposeSection 和原折叠/顺序偏好；项目行恢复旧行高、间距及 hover/focus/touch 操作。项目菜单用非模态右键导航，编辑弹窗独占模态限制。时间线通过插件市场下的筛选菜单开放为「最近更新」。项目加号直接显示名称、设备、源文件夹。ProjectEditor 持有唯一草稿，桌面设备全集从 Source 投影读取，不取项目 open set；无 Source 管理能力的 Web／手机只投影既有 Host 目录，不扩大管理权限。选择设备无连接副作用；有目录须先确认再原子清目录并切设备。离线设备在显式选择文件夹或已有项目时复用 Root 唯一连接向导，保持原项目页签；只有新增设备进入设置。连接层收起期间保留表单。设备切换、取消和卸载使旧目录结果失效。创建前只为没有成员的已识别设备显式登记，已有成员严格复查 membership；远端保存后按原 ID 登记本机入口，登记失败重试不再创建项目。不打开 workspace tab 或 Agent。
 
-桌面本地项目添加目录通过 IPlatformService.selectDirectories 调起系统多选；结果仅合并去重到编辑器草稿，保存才提交。远端与 Web/手机目录浏览通过 projectService.readDirectory(hostId)，不从当前 tab 推导文件服务；DirectoryBrowser 的迟到响应沿用请求序号判定。选择在途与保存/关闭互斥，取消不修改草稿。见 docs/ui/project-local-directory-picker.md。
+桌面本地项目添加目录通过 IPlatformService.selectDirectories 调起系统多选；结果仅合并去重到编辑器草稿，保存才提交。远端与 Web/手机目录浏览通过 projectService.readDirectory(hostId)，不从当前 tab 推导文件服务；DirectoryBrowser 的迟到响应沿用请求序号判定。选择在途与保存/关闭互斥，取消不修改草稿。见 docs/上游文档/ui/project-local-directory-picker.md。
 
-有源文件夹的新建（含恢复）在 Host 成员登记和 saveProject 前显示本次目录信任确认，展示所选设备及完整 roots。ProjectEditor 是唯一草稿和确认请求 owner；取消保留表单，隐藏/卸载令旧查询与确认失效，单次保存以在途引用去重。确认只授权本次创建，不持久化、不改变 Hook Trust；重复使用目录仍确认，本地零 roots 直接创建。编辑和添加已有远程项目保持原行为；已保存项目的入口登记重试复用 created，不再次创建或确认。见 docs/specs/project-creation-folder-confirmation.md。
+有源文件夹的新建（含恢复）在 Host 成员登记和 saveProject 前显示本次目录信任确认，展示所选设备及完整 roots。ProjectEditor 是唯一草稿和确认请求 owner；取消保留表单，隐藏/卸载令旧查询与确认失效，单次保存以在途引用去重。确认只授权本次创建，不持久化、不改变 Hook Trust；重复使用目录仍确认，本地零 roots 直接创建。编辑和添加已有远程项目保持原行为；已保存项目的入口登记重试复用 created，不再次创建或确认。见 docs/上游文档/specs/project-creation-folder-confirmation.md。
 
 本地项目行根据 roots 数量和展开态显示文件夹：0/1 root 使用 Folder/FolderOpen，多个 root 使用 Folders/FoldersOpen。composer 当前项目和菜单候选复用同一数量规则，保持收起图标。图标直接派生自当前项目，不维护副本。远程项目行复用连接展示模型的五态图标，已连接为中性云，展开/收起不改变设备图标。不显示独立箭头；连接进度与错误诊断沿用原有入口。hover/focus/touch 保留更多、查看文件、新建任务三个入口，右键复用相同操作定义；按钮不触发行折叠。查看文件沿用现有 WorkspaceFileTree，多 root 先选择，空 root 禁用；远端经现有连接/身份绑定，手机经 shared-host 切换，迟到结果不能覆盖新目标。
 
@@ -52,21 +52,21 @@ UI 纠偏：分区复用 WorkspacePurposeSection 和原折叠/顺序偏好；项
 
 `ProjectDirectoryProvider` 是 shell 内项目树读取和排序偏好的唯一 UI owner；`ProjectSidebar` 与公开 `ProjectComposerMenu` 共用该投影。菜单不得从 tabs/cwd 生成项目或推断归属。候选为未删除项目（包括离线入口），按侧栏顺序，搜索名称和 roots；离线不可选。选中来自草稿 projectId + Host 身份，命令复用 onCreateTask -> prepareSession，目录绑定与桌面/手机导航仍由 Root/Host 承担。零 roots 不被过滤。旧 ChatEmptyState 的 tab 菜单退场。
 
-归档管理经 index 公开，属于 project-sidebar/ui。RootWorkspaceContent 提供单一项目目录 owner，嵌套 Provider 复用；设置、侧栏、composer 共用树。归档按 Host+projectId 分组，删除容器和未归类不按目录重绑；操作复用模块内 mutation adapter 与现有 Controller/TaskService。页面只保存筛选/分页/确认候选和在途状态，批量部分失败不伪造全部成功。见 `docs/superpowers/specs/2026-09-11-archive-management.md`。
+归档管理经 index 公开，属于 project-sidebar/ui。RootWorkspaceContent 提供单一项目目录 owner，嵌套 Provider 复用；设置、侧栏、composer 共用树。归档按 Host+projectId 分组，删除容器和未归类不按目录重绑；操作复用模块内 mutation adapter 与现有 Controller/TaskService。页面只保存筛选/分页/确认候选和在途状态，批量部分失败不伪造全部成功。见 `docs/上游文档/superpowers/specs/2026-09-11-archive-management.md`。
 
-项目管理（设置 › 项目）同样经 index 公开、复用同一目录 owner。行、疑似原因、筛选与排序是 `project-management-view.ts` 的纯派生；`useProjectManagement` 只持有在途批次锁与最近一次失败，本地走 `deleteProject` / `restoreProject`，远程只增删本机入口（`removeEntry` / `addEntry`），每批结束只刷新一次树。选择是页面草稿，生效集合取草稿与当前可见可移除行的交集。侧栏更多菜单末尾的「管理项目…」仅桌面端。见 `docs/superpowers/specs/2026-10-24-project-management.md`。
+项目管理（设置 › 项目）同样经 index 公开、复用同一目录 owner。行、疑似原因、筛选与排序是 `project-management-view.ts` 的纯派生；`useProjectManagement` 只持有在途批次锁与最近一次失败，本地走 `deleteProject` / `restoreProject`，远程只增删本机入口（`removeEntry` / `addEntry`），每批结束只刷新一次树。选择是页面草稿，生效集合取草稿与当前可见可移除行的交集。侧栏更多菜单末尾的「管理项目…」仅桌面端。见 `docs/上游文档/superpowers/specs/2026-10-24-project-management.md`。
 
 侧栏分区标题与置顶行保留旧字号/缩进，空态由 ProjectTaskRows 统一展示。SortableProjects 持有 dnd-kit 暂态位移，排序只在同 Host/置顶分区内经原 reorderProjects 提交，任务原生拖入仍发 moveTask。
 
-ProjectNode 从同一 dnd-kit active/over 派生项目插入蓝线的位置；只标记同置顶分区的其它可排序节点，允许跨 Host，释放/取消随拖拽暂态清除，不新增排序状态。见 `docs/project-drag-insertion-indicator.md`。
+ProjectNode 从同一 dnd-kit active/over 派生项目插入蓝线的位置；只标记同置顶分区的其它可排序节点，允许跨 Host，释放/取消随拖拽暂态清除，不新增排序状态。见 `docs/上游文档/project-drag-insertion-indicator.md`。
 
 拖拽 context 仅进入 ProjectNode 排序外壳；菜单/标题/任务内容通过 memo 浅比较复用，活动项只在 activator attributes 变化时更新。内容仍由原项目投影和回调驱动，不维护第二份排序/项目状态。
 
-主目录可用性见 `docs/project-primary-root-availability.md`：所属 Host 在 readTree/readProjects 中异步探测主目录，返回可选 primaryRootStatus，不写库、不持久缓存；prepareSession 再次检查，失效直接拒绝，不复活或替换 cwd。侧栏消费同一投影置灰标题并禁用新建与查看文件入口（含多 root 菜单和右键），标题仍可展开已有任务并读取历史，focus 刷新沿用请求序号；空项目与附加目录失效不误禁用，远端仅经已有 owner attachment 检查。
+主目录可用性见 `docs/上游文档/project-primary-root-availability.md`：所属 Host 在 readTree/readProjects 中异步探测主目录，返回可选 primaryRootStatus，不写库、不持久缓存；prepareSession 再次检查，失效直接拒绝，不复活或替换 cwd。侧栏消费同一投影置灰标题并禁用新建与查看文件入口（含多 root 菜单和右键），标题仍可展开已有任务并读取历史，focus 刷新沿用请求序号；空项目与附加目录失效不误禁用，远端仅经已有 owner attachment 检查。
 
-分区标题兼作折叠与拖拽入口，操作按钮保持独立；PurposeSections 持有 dnd-kit 暂态并限制纵轴，WorkspacePurposeSection 从 active/over 派生目标蓝线。提交只写原 renderer-local sectionOrder，取消不写；侧栏滚动容器禁止横向滚动。见 `docs/ui/sidebar-purpose-section-order.md`。
+分区标题兼作折叠与拖拽入口，操作按钮保持独立；PurposeSections 持有 dnd-kit 暂态并限制纵轴，WorkspacePurposeSection 从 active/over 派生目标蓝线。提交只写原 renderer-local sectionOrder，取消不写；侧栏滚动容器禁止横向滚动。见 `docs/上游文档/ui/sidebar-purpose-section-order.md`。
 
-首发完成接线见 `docs/task-first-submit-visibility.md`：共享目录接收真实 Host 行后，同次提交目录与既有详情回调；并发失效合并为后续读取，不能持续取消在途结果。服务换代/卸载取消旧结果及待完成导航。
+首发完成接线见 `docs/上游文档/task-first-submit-visibility.md`：共享目录接收真实 Host 行后，同次提交目录与既有详情回调；并发失效合并为后续读取，不能持续取消在途结果。服务换代/卸载取消旧结果及待完成导航。
 
 首发提升成功后调用目录 owner 的一次性 `revealTask` 展示意图。侧栏仅在完整活动会话身份及原视图仍匹配时消费，复用原折叠、分页和虚拟化 owner；等实际行及展开布局可用后，仅滚动侧栏 viewport，优先同时展示所属标题和会话。取消或消费后不随任务更新重新展开/滚动，不改变导航、Host 事实、排序、键盘焦点和未读筛选。
 
@@ -110,7 +110,7 @@ Root 的原项目完成 guard 从成员目录异步复验 entryId、membershipId
 
 项目菜单与所有项目行共用只读项目详情浮层；名称只在标题出现一次，本地正文仅按 roots 顺序列出完整目录，零目录显示「—」。远程项目追加设备、连接类型、地址及状态；只读既有项目与 Host 投影，hover 不发起查询或连接。远程浮层状态与项目行状态文字共用展示模型短状态。仅项目行在桌面端传入设备设置入口：`pending` 时浮层底部显示操作名入口，点击定位“设置 › 远程设备”对应设备卡，浮层不直接执行连接动作；紧凑单行保留在线/离线设备名。侧栏会话行（项目内、置顶区、最近更新）hover/focus 显示任务卡（任务 cwd、最近活动、分支、变更统计；远程任务仅设备徽标），不显示项目身份详情中的地址、连接类型、状态详情或设置入口；原有会话操作保留。鼠标移出行与浮层、键盘移出或 Escape 自动关闭，无关闭叉与点击锁定。文字可选择和复制，选区不改变关闭规则；触发区与详情区跨区移动沿用关闭缓冲，显示状态仅归身份浮层组件。
 
-聊天的连接后目录流程由 ProjectComposerMenu 持有一次发起意图。ComposerSubmissionPendingContext 仅向当前输入框投影提交阻塞；连接后台化、取消或草稿 owner 失效解除该投影。目录确认后读取目标 Host 的项目；唯一匹配沿实际项目 ID 登记入口，Root 准备与导航完成才释放门禁。异步期间绑定原 Host membership，attachment 提交导航前再次检查 membership、项目 ID 和固定 root。详见 docs/issues/remote-connection-ux/21-chat-settings-round-trip.md。
+聊天的连接后目录流程由 ProjectComposerMenu 持有一次发起意图。ComposerSubmissionPendingContext 仅向当前输入框投影提交阻塞；连接后台化、取消或草稿 owner 失效解除该投影。目录确认后读取目标 Host 的项目；唯一匹配沿实际项目 ID 登记入口，Root 准备与导航完成才释放门禁。异步期间绑定原 Host membership，attachment 提交导航前再次检查 membership、项目 ID 和固定 root。详见 docs/上游文档/issues/remote-connection-ux/21-chat-settings-round-trip.md。
 
 聊天连接后台收起只保留既有返回 owner，解除原草稿提交门禁；显式继续由连接 owner 校验 Source，由聊天 owner 复验发起时已有成员的 membership，Root 同步标记校验中并在异步校验后重验原意图和 tab，交付后才消费，再进入共同目录流程。目录流程继承该成员资格，迟到结果不能重建已移除成员。首次无成员仍在明确选择后登记；Web 不新增连接 owner。
 
@@ -118,7 +118,7 @@ Root 的原项目完成 guard 从成员目录异步复验 entryId、membershipId
 
 ## 分组视图
 
-按项目、按分组、最近更新、按未读共享同一 ProjectDirectory 任务树与任务命令。按未读与系统角标共用可见未读集合及完整身份去重，复用时间线排序、行与分页；偏好沿用现有 owner，空态显示暂无未读任务。已读提交后移除行，不改变当前导航或原 CAS 合同，详见 `docs/ui/task-unread-state.md`。分组呈现复用删除前的组件，保持原整行拖拽、右键菜单和空组新建语义。
+按项目、按分组、最近更新、按未读共享同一 ProjectDirectory 任务树与任务命令。按未读与系统角标共用可见未读集合及完整身份去重，复用时间线排序、行与分页；偏好沿用现有 owner，空态显示暂无未读任务。已读提交后移除行，不改变当前导航或原 CAS 合同，详见 `docs/上游文档/ui/task-unread-state.md`。分组呈现复用删除前的组件，保持原整行拖拽、右键菜单和空组新建语义。
 `useTaskGroups` 只订阅控制端 Host 的结构，成员身份为 canonical workspace key + taskId；
 视图不创建连接或 Agent，不以缺席清理成员，不修改项目或会话事实。
 旧 grouped 偏好在没有有效新版选择时映射到按分组。
@@ -134,4 +134,4 @@ Composer 头部通过 `ProjectComposerMenu.showEditProject` 启用当前项目 P
 会话切换不属于项目内容的展示输入；侧栏不接收未使用的代码预览回调，文件操作只依赖实际导航字段。
 新建补全 tab 分类不能重建项目操作；远端同步菜单只订阅 identity 到本地目录的映射，映射变更仍刷新目标。
 单行读取同一 session store 中自身的选中布尔值，保持 workspace 身份隔离，不增加选中态副本。
-导航状态变化不能传播到全部项目内容，真实文件回调和连接身份变化仍需生效。见 `docs/performance/ui-render-stability.md` 的 SPT08。
+导航状态变化不能传播到全部项目内容，真实文件回调和连接身份变化仍需生效。见 `docs/上游文档/performance/ui-render-stability.md` 的 SPT08。

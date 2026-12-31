@@ -1,6 +1,6 @@
 # side-pane-full-view
 
-Side Pane 完整视图：面板占满窗口，对话成为第一个 tab，并在面板 tab 上方提供浮动输入窗口。行为合同见 `docs/ui/side-pane-full-view.md`。
+Side Pane 完整视图：面板占满窗口，对话成为第一个 tab，并在面板 tab 上方提供浮动输入窗口。行为合同见 `docs/上游文档/ui/side-pane-full-view.md`。
 
 不变量：
 

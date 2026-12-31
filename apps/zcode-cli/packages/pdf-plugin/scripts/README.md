@@ -26,4 +26,4 @@ System symlink invocation paths are preserved; resolved targets are used only fo
 
 The Python API exposes `environment` and `candidate_paths` for deterministic integration tests; CLI discovery is not configurable. Format CLIs use `run_cli_operation` for awaited SIGTERM cleanup. Windows launcher-first-exit descendant ownership remains limited by taskkill; native Windows acceptance is tracked separately.
 
-Current specifications: [LibreOffice](../../../../../docs/preinstalled-tools/libreoffice.md) and [generic preinstallation](../../../../../docs/preinstalled-tools/README.md).
+Current specifications: [LibreOffice](../../../../../docs/上游文档/preinstalled-tools/libreoffice.md) and [generic preinstallation](../../../../../docs/上游文档/preinstalled-tools/README.md).

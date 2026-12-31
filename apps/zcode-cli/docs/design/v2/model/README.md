@@ -3,9 +3,9 @@
 > **历史设计说明（2026-08-24）**：本文记录 Provider Refactor 之前的模型层设计，文中的
 > mutable AI SDK Registry、Model Catalog、`models.dev`、按 modelId 推导能力/思考档位和
 > `providerOptionsByLevel` Runtime 投影均已退役，不再是当前实现契约。当前权威设计见
-> [Model Contract](../../../../../../docs/working-memory/provider-refactor/design/model/contract.md)、
-> [Registry Configuration](../../../../../../docs/working-memory/provider-refactor/design/registry/configuration.md)
-> 与 [Model Creation](../../../../../../docs/working-memory/provider-refactor/design/registry/model-creation.md)。
+> [Model Contract](../../../../../../docs/上游文档/working-memory/provider-refactor/design/model/contract.md)、
+> [Registry Configuration](../../../../../../docs/上游文档/working-memory/provider-refactor/design/registry/configuration.md)
+> 与 [Model Creation](../../../../../../docs/上游文档/working-memory/provider-refactor/design/registry/model-creation.md)。
 > 本文后续内容只保留为历史背景，不能作为新增实现依据。
 
 ## 文档定位
@@ -380,7 +380,7 @@ OpenAI-compatible 回放一致的契约：
   `selection_side_chat`（含 `/side`、`/btw`）映射为 `side_chat`。由 runtime 模型句柄
   统一绑定宿主会话类型，标题、Memory 和工具内部请求继承宿主；工作区独立请求为 `other`。
   与下述用途字段独立，不根据用途覆写会话类型。完整语义见
-  `docs/superpowers/specs/2026-06-09-agent-model-request-session-header-design.md`。
+  `docs/上游文档/superpowers/specs/2026-06-09-agent-model-request-session-header-design.md`。
 - `x-zcode-query-source`：存在合法 `metadata.querySource` 时发送，保留 `compact`、
   `session_title`、`project_memory_extract` 等调用用途。去掉首尾空白后只接受 1–128 个
   ASCII 字母、数字、下划线、点、冒号或短横线；缺失或非法值时省略，不回退到同名静态
@@ -707,7 +707,7 @@ cost?
 This early metadata sketch is superseded for input/output formats. Current
 runtime format facts use the complete Active Model
 `properties.input_format` / `properties.output_format` contract documented in
-`docs/working-memory/provider-refactor/design/model/input-output-format.md`.
+`docs/上游文档/working-memory/provider-refactor/design/model/input-output-format.md`.
 
 来源：
 
@@ -843,7 +843,7 @@ Retry 语义以用户可理解的“重试次数”为默认配置口径，默�
 
 `insufficient_quota` 的终止语义不得依赖 `Retry-After` 是否存在或等待时长；`Retry-After` 只沿用既有解析与诊断用途，不参与业务码的 `retryable` 判断。Kimi 的 `engine_overloaded_error` / `rate_limit_reached_error` 与 Anthropic 的 `overloaded_error` / `rate_limit_error` 等瞬时容量与速率 code 必须继续可重试。
 
-模型 I/O 诊断轨迹按 session 落到 `~/.zcode/cli/{debug,rollout}/model-io-<sessionId>.jsonl`。这不是产品 timeline，也不进入 session 恢复链；它只用于调试真实 provider request/response。开发模式由 `ZCODE_RUNTIME_ENV=development` 判定，`NODE_ENV` 不参与 ZCode 运行时判定。默认使用 bounded 策略：生产态限制 session 文件数和单文件体积，开发态限制单文件体积，并对重复请求上下文使用 `full` / `delta` / `tail` 压缩。App Settings 的“完整保留模型 I/O”默认关闭；开启后从下一次模型 attempt 起不执行文件淘汰、单文件重置、消息压缩或生产字段裁剪。Header 与 request metadata 的凭据脱敏在两种模式下都必须保留，记录失败不能影响模型请求主路径。完整设置合同见 `docs/model-io-full-retention-setting.md`。
+模型 I/O 诊断轨迹按 session 落到 `~/.zcode/cli/{debug,rollout}/model-io-<sessionId>.jsonl`。这不是产品 timeline，也不进入 session 恢复链；它只用于调试真实 provider request/response。开发模式由 `ZCODE_RUNTIME_ENV=development` 判定，`NODE_ENV` 不参与 ZCode 运行时判定。默认使用 bounded 策略：生产态限制 session 文件数和单文件体积，开发态限制单文件体积，并对重复请求上下文使用 `full` / `delta` / `tail` 压缩。App Settings 的“完整保留模型 I/O”默认关闭；开启后从下一次模型 attempt 起不执行文件淘汰、单文件重置、消息压缩或生产字段裁剪。Header 与 request metadata 的凭据脱敏在两种模式下都必须保留，记录失败不能影响模型请求主路径。完整设置合同见 `docs/上游文档/model-io-full-retention-setting.md`。
 
 当 provider 返回 HTTP 200 但业务协议失败时，adapter 必须把它当作模型请求失败，而不是让 AI SDK 把空结果或 `finishReason: other` 继续向上游传播。兼容判断放在 provider HTTP fetch 边界：若 JSON 响应体包含 `success: false`，或 `code` / `error_code` 存在且不是 `0` / `"0"`，则抛出 provider business error。用户可见错误消息优先使用 `msg`，其次使用 `message`，再其次使用嵌套 `error.message`；没有安全消息时使用通用 provider 业务错误文案。该错误经过 Model Runner 归一为 `model_request_failed`，并保留原始 cause、业务 `statusCode` / provider code 的安全摘要，以及用于 retry 归因的 response headers。业务错误默认不自动重试，但当业务错误可以安全映射为 `HTTP 5xx` 时，应视作 provider server error，复用统一 retry budget；当 provider 业务错误的结构化 code 明确表示上游网络失败时，例如 BigModel 兼容层返回 `code=1234` 且用户可见 message 通常为“网络错误，错误id ...，请稍后重试”，或 provider 明确返回 `network_error` / `network_error_retryable`，应归一为 `network_error` 并复用统一 retry budget；BigModel 文档中表示临时账号访问异常、调用流程异常、并发/频率/平台流量限制或模型访问过载的 `1120` / `1230` / `1302` / `1303` / `1305` / `1312` 也复用统一 retry budget。4xx、权限、套餐、长期 quota reset 和其他未映射到 `5xx`、网络失败、限流或过载的业务错误仍保持非重试。诊断日志只能进入结构化日志摘要，包含 `requestId`、`traceId`、finish reason、usage、文本长度、tool call 数、stream chunk 计数和 provider body 的安全摘要，不记录完整 prompt、完整 headers 或大体积 response body。
 
@@ -932,7 +932,7 @@ npm test
 
 ## Selection side first input
 
-App 的 `createSelectionSideSession.firstInput.modelSelection` 是可选的完整模型选择，详情见 [副屏契约](../../../../../../docs/ui/conversation-selection-side-chat.md)。存在时由原 fork 创建路径写入 child 的模型配置，首条输入沿用该配置；不更新 parent，也不分开发送切模命令。缺省保持原 runtime 继承；旧客户端继续兼容。
+App 的 `createSelectionSideSession.firstInput.modelSelection` 是可选的完整模型选择，详情见 [副屏契约](../../../../../../docs/上游文档/ui/conversation-selection-side-chat.md)。存在时由原 fork 创建路径写入 child 的模型配置，首条输入沿用该配置；不更新 parent，也不分开发送切模命令。缺省保持原 runtime 继承；旧客户端继续兼容。
 
 ### App 会话选模与 Bot 输入接纳
 

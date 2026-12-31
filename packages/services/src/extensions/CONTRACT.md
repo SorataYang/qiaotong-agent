@@ -1,6 +1,6 @@
 # 扩展门面（Window Host）
 
-设计见 `docs/plugins/extension-host.md` §3.4、§3.5、§13。
+设计见 `docs/上游文档/plugins/extension-host.md` §3.4、§3.5、§13。
 
 - 插件访问 App 的唯一适配层。业务服务不知道插件存在；能力只经能力网关（`capabilityGateway.ts`）：查表 → 校验入参 → 清单声明的档位（`not-declared`）→ 声明的协议版本（`incompatible`）→ 用户授权（`not-granted`）→ 审计 → 分派。网关按连接（扩展进程代际）创建，调用上下文带 `{ pluginId, gen }`。处理函数表写成 `satisfies CapabilityHandlerMap`，少一个能力就编译失败。审计：调用按 debug 记一行，订阅记开始与结束，不记入参与事件内容。
 - 会话能力（`sessionsBackend.ts`，§17.2、§17.3，① 调现有服务）：`AppControlService` 由 `createLocalServices` 的 `onAppControlServiceCreated` 交进来（依赖 `appControl`），不在任何 RPC 频道上。每次调用以客户端类调用方 `bindClient`（`clientId = extension:<pluginId>`，`connectionId = extension-host:<gen>:<pluginId>`），`assertCurrent` 检查代际与授权，结束时再查一次（换代 `cancelled`、撤销 `not-granted`）。session-control 错误码按名映射，其余 `internal`（日志只记错误类型）。换代或断开中止全部在途调用，撤销中止该插件的；每插件同时最多 4 个 wait。

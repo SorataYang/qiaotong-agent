@@ -2,7 +2,7 @@
 
 让 Browser Use 控制用户自己的 Chrome：Main 监听 127.0.0.1，用户 Chrome 里的「ZCode 浏览器连接器」扩展连进来，
 成为 `type: "extension"` 的 backend。完整语义见
-[spec](../../../../../../docs/browser-use/2026-11-18-chrome-extension-backend-spec.md)。
+[spec](../../../../../../docs/上游文档/browser-use/2026-11-18-chrome-extension-backend-spec.md)。
 
 仅 `index.ts` / `contract.ts` 供外部消费；`resources/chrome-extension` 是随包发布的扩展本体。
 

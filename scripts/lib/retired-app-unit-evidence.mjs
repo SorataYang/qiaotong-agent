@@ -59,7 +59,7 @@ export async function inspectCoverageMatrices(root = repoRoot) {
   const engineeringTests = new Set(
     JSON.parse(await readFile(resolve(root, "scripts/engineering-test-files.json"), "utf8")),
   );
-  const directory = resolve(root, "docs/testing");
+  const directory = resolve(root, "docs/上游文档/testing");
   const files = (await readdir(directory))
     .filter((file) => /coverage.*matrix.*\.md$/u.test(file))
     .sort();
@@ -69,7 +69,7 @@ export async function inspectCoverageMatrices(root = repoRoot) {
         await readFile(resolve(directory, file), "utf8"),
         { engineeringTests },
       );
-      return errors.map((error) => `docs/testing/${file}: ${error}`);
+      return errors.map((error) => `docs/上游文档/testing/${file}: ${error}`);
     }),
   );
   return results.flat();

@@ -19,8 +19,8 @@ node_modules
 **/*.tsbuildinfo
 
 dogfood-output
-docs/electron
-docs/webdriverio
+docs/上游文档/electron
+docs/上游文档/webdriverio
 packages/desktop/.e2e-home
 packages/desktop/bundled-agents
 packages/desktop/bundled-resources

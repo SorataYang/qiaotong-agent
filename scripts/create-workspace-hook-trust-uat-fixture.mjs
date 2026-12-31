@@ -144,7 +144,7 @@ Each admitted Hook appends one JSON line to:
 Before Trust admission, that file must not be created by these Hooks.
 Follow the repository checklist:
 
-\`docs/testing/workspace-hook-trust-manual-acceptance.md\`
+\`docs/上游文档/testing/workspace-hook-trust-manual-acceptance.md\`
 `;
 
 await Promise.all([
@@ -165,7 +165,7 @@ if (parsed.values.json) {
       `evidence:  ${evidencePath}`,
       "",
       "Open the workspace in ZCode Desktop, then follow:",
-      "docs/testing/workspace-hook-trust-manual-acceptance.md",
+      "docs/上游文档/testing/workspace-hook-trust-manual-acceptance.md",
       "",
     ].join("\n"),
   );

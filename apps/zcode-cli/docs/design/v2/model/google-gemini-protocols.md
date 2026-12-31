@@ -3,7 +3,7 @@
 状态：L1 Implemented（桌面 E2E P0-21 / P0-22 已转正）。日期：2026-12-01。基线：`eadc5c44f1`。
 
 维护侧的模板、模型和验证状态见
-[Gemini 4 维护规格](../../../../../../docs/builtin-provider-maintenance/gemini-4.md)。本文只规定协议、Adapter
+[Gemini 4 维护规格](../../../../../../docs/上游文档/builtin-provider-maintenance/gemini-4.md)。本文只规定协议、Adapter
 与签名链路。
 
 ## 1. 目标与非目标
@@ -59,7 +59,7 @@ google-interactions   ──▶ createGoogleGenerativeAI(...)        ──▶ {
 ## 3. 请求参数（Option Map）
 
 两个协议的参数位置不同，各自写 API 特化规则。Map 规则沿用
-[Model Option Map](../../../../../../docs/working-memory/provider-refactor/design/model/model-option-map.md)：
+[Model Option Map](../../../../../../docs/上游文档/working-memory/provider-refactor/design/model/model-option-map.md)：
 在 SDK 生成请求体之后，以 JSON Merge Patch 修改原始请求体。
 
 | 选项              | generateContent                                   | Interactions                                    |
@@ -145,7 +145,7 @@ AI SDK 的位置：
    签名无法保留（工具调用签名不受影响）。文字签名缺失只影响质量，不会触发 400。空文字块不持久化，其上的签名也不保留。
 6. **不补造签名。** ZCode 不生成签名，也不主动写入 `skip_thought_signature_validator`。SDK 3.0.80 起会在
    Gemini 3+ 缺签名时自动填入该占位值并给出 warning；这只是 SDK 的兜底，测试必须证明正常路径发送的是真实签名。
-7. **与 Z.ai 候选的关系。** [请求兼容协议 §3.4](../../../../../../docs/working-memory/provider-refactor/design/registry/request-compatibility-and-access-protocols.md)
+7. **与 Z.ai 候选的关系。** [请求兼容协议 §3.4](../../../../../../docs/上游文档/working-memory/provider-refactor/design/registry/request-compatibility-and-access-protocols.md)
    对 Z.ai text/tool block signature 候选的“不采用”结论不变。本次是基于 Gemini 官方规则与 2026-12-01 实测 400
    重新立项，只作用于 Google 协议，遵循同一条“收到什么就传回什么”的原则。
 
@@ -157,7 +157,7 @@ OpenCode Go 的 Gemini 入口是 `https://opencode.ai/inference/go/google/v1beta
 修改：host 仍为 `opencode.ai` 或其子域，path 规范化后**等于** `/zen/go/v1`，**或以** `/inference/go/` **开头**。
 原因：官方文档把 `https://opencode.ai/inference/go` 定为 Go 的统一入口，各协议都在其下。已有 `/zen/go/v1`
 的判定不变；Zen 的 `/inference/google/...` 等路径仍不发送。Header 的取值和位置不变，见
-[会话 Header 设计](../../../../../../docs/superpowers/specs/2026-06-09-agent-model-request-session-header-design.md#opencode-go-会话-header)。
+[会话 Header 设计](../../../../../../docs/上游文档/superpowers/specs/2026-06-09-agent-model-request-session-header-design.md#opencode-go-会话-header)。
 
 ## 6. 错误
 
@@ -185,7 +185,7 @@ OpenCode Go 的 Gemini 入口是 `https://opencode.ai/inference/go/google/v1beta
 | 已有协议存储               | compact、cold-resume、fault-matrix 测试不改预期并通过                                                  |
 | fake provider              | `fake-provider-wire.ts` / `fake-provider-server.ts` 支持 Gemini SSE 与 Interactions SSE                |
 | 新 wire 测试               | 两轮并行工具调用：第二轮第一个 `functionCall` 带回**真实**签名；文字签名回放；切换模型后签名被丢弃；Interactions 请求带 `store: false` 且 thought 签名回放；每个档位的最终 Body；`/inference/go/` 带 session Header、`/inference/google/` 不带；两种错误格式的提示 |
-| 桌面 E2E                   | [P0-21 / P0-22](../../../../../../docs/testing/desktop-local-model-provider-p0-e2e-cases.md)          |
+| 桌面 E2E                   | [P0-21 / P0-22](../../../../../../docs/上游文档/testing/desktop-local-model-provider-p0-e2e-cases.md)          |
 | 仓库检查                   | `pnpm typecheck`、`pnpm lint`、`pnpm architecture:check --changed`、`pnpm --dir apps/zcode-cli typecheck`、`pnpm --dir apps/zcode-cli lint`、`pnpm --dir apps/zcode-cli test`（改动公共测试基础设施） |
 
 ## 8. 证据（2026-12-01）

@@ -1,6 +1,6 @@
 # 预装工具资源制作
 
-合同见 [通用规格](../../docs/preinstalled-tools/README.md) 与 [LibreOffice 规格](../../docs/preinstalled-tools/libreoffice.md)。工具只制作资源和发布条目，不安装系统软件、不上传 CDN、不修改 App catalog。
+合同见 [通用规格](../../docs/上游文档/preinstalled-tools/README.md) 与 [LibreOffice 规格](../../docs/上游文档/preinstalled-tools/libreoffice.md)。工具只制作资源和发布条目，不安装系统软件、不上传 CDN、不修改 App catalog。
 
 ## 公共层
 

@@ -34,33 +34,33 @@ function resolveFormalAdmissionRoot() {
 // E2E case 转正期间会频繁出现短暂不一致；它必须由显式 audit 命令触发，
 // 不能挂在默认 Vitest 单测里阻塞每次提交。
 const DOCS = {
-  mainCatalog: "docs/conversation-session-case-catalog.md",
-  coverageMatrix: "docs/testing/conversation-session-e2e-coverage-matrix.md",
+  mainCatalog: "docs/上游文档/conversation-session-case-catalog.md",
+  coverageMatrix: "docs/上游文档/testing/conversation-session-e2e-coverage-matrix.md",
   environmentFaultCatalog:
-    "docs/testing/conversation-session-environment-fault-catalog.md",
+    "docs/上游文档/testing/conversation-session-environment-fault-catalog.md",
   faultCoverageMatrix:
-    "docs/testing/conversation-session-fault-e2e-coverage-matrix.md",
-  decisionBacklog: "docs/testing/conversation-session-decision-backlog.md",
+    "docs/上游文档/testing/conversation-session-fault-e2e-coverage-matrix.md",
+  decisionBacklog: "docs/上游文档/testing/conversation-session-decision-backlog.md",
   decisionE2ERoadmap:
-    "docs/testing/conversation-session-decision-e2e-roadmap.md",
+    "docs/上游文档/testing/conversation-session-decision-e2e-roadmap.md",
 };
 
 const DECISION_ANSWERS_PATH =
-  "docs/testing/conversation-session-decision-answers.md";
+  "docs/上游文档/testing/conversation-session-decision-answers.md";
 
 const GENERATED_MARKDOWN_DOCS = {
   decisionAnswerTemplate:
-    "docs/testing/conversation-session-next-decision-answer-template.md",
+    "docs/上游文档/testing/conversation-session-next-decision-answer-template.md",
   decisionAnswersStatus:
-    "docs/testing/conversation-session-decision-answers-status.md",
+    "docs/上游文档/testing/conversation-session-decision-answers-status.md",
   decisionBackfillPlan:
-    "docs/testing/conversation-session-decision-backfill-plan.md",
+    "docs/上游文档/testing/conversation-session-decision-backfill-plan.md",
   decisionReviewQueue:
-    "docs/testing/conversation-session-decision-review-queue.md",
+    "docs/上游文档/testing/conversation-session-decision-review-queue.md",
   decisionWorkflowBoard:
-    "docs/testing/conversation-session-decision-workflow-board.md",
+    "docs/上游文档/testing/conversation-session-decision-workflow-board.md",
   nextDecisionReview:
-    "docs/testing/conversation-session-next-decision-review.md",
+    "docs/上游文档/testing/conversation-session-next-decision-review.md",
 };
 const MAIN_AUTOMATION_SPEC_PATH_PREFIXES = [
   "packages/desktop/test/e2e/",
@@ -103,21 +103,21 @@ const ROADMAP_SOURCE_STATUSES = [
 const DECISION_WORKSHEETS = {
   compact: {
     idPattern: /^(?:F09|G11|G12)$/,
-    path: "docs/testing/conversation-session-compact-decision-worksheet.md",
+    path: "docs/上游文档/testing/conversation-session-compact-decision-worksheet.md",
   },
   networkSse: {
     idPattern: /^(?:N\d{2}|S\d{2})$/,
-    path: "docs/testing/conversation-session-network-sse-decision-worksheet.md",
+    path: "docs/上游文档/testing/conversation-session-network-sse-decision-worksheet.md",
   },
   recoveryIsolation: {
     idPattern: /^(?:D\d{2}|L\d{2}|W\d{2}|X\d{2})$/,
-    path: "docs/testing/conversation-session-recovery-isolation-decision-worksheet.md",
+    path: "docs/上游文档/testing/conversation-session-recovery-isolation-decision-worksheet.md",
   },
 };
 
 // F09/G11/G12 批次已于 2026-07-05 裁决完成并回写（catalog accepted、coverage missing、
 // fault alias accepted/missing、roadmap ready-to-write），协议题从审计面退役。
-// 结论记录：docs/conversation-product-protocol.md「Pending Product Boundaries」、
+// 结论记录：docs/上游文档/conversation-product-protocol.md「Pending Product Boundaries」、
 // compact decision worksheet 的裁决记录与主 catalog F09/G11/G12/N06 行。
 const COMPACT_PROTOCOL_CASE_IDS = [];
 const NETWORK_SSE_PROTOCOL_CASE_IDS = [

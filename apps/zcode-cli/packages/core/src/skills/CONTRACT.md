@@ -1,6 +1,6 @@
 # skill-live-catalog
 
-完整规格见 `docs/skills-live-catalog.md`。
+完整规格见 `docs/上游文档/skills-live-catalog.md`。
 
 意图：打开的会话跟随 skill 目录变化，模型可见的列表只追加，prompt 前缀保持字节稳定。
 

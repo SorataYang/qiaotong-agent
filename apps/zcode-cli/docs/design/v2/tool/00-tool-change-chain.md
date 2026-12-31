@@ -28,7 +28,7 @@ Agent 卡片的“执行失败”hover 仍只显示原文；只影响新产生�
   后台保留 killed 通知。迟到 Stop 不能停止同一 agentId 的 SendMessage 新执行，完成/停止只提交
   一个终态。停止产物写入失败不得阻断目标取消与终态事件，事件收口后仍向调用方报告原始
   文件错误。UI 只显示明确能力，不再从 backgroundWorks 猜测；详情目录不加停止入口。
-  端到端行为见根目录 `docs/subagent-session-directory.md`。
+  端到端行为见根目录 `docs/上游文档/subagent-session-directory.md`。
   运行时校验（2026-10-20）：Bash 超时转后台的 `timedOutAfterMs` 与输入 `timeout` 一样允许小数；
   SendMessage 只有空白的 message 在 hook 与权限之前判为输入错误（child 只收到 message），模型收到 `<tool_use_error>message must not be empty</tool_use_error>`。provider schema 与 tools 段字节不变。
   工具 Hook 上下文（2026-10-21）：`PreToolUse` / `PostToolUse` / `PostToolUseFailure` 返回的 additionalContext
@@ -109,7 +109,7 @@ Agent 卡片的“执行失败”hover 仍只显示原文；只影响新产生�
 尚未启用，不要调用它们，也不要用 Agent 代替，请用户发送以 `/workflow` 开头的消息。子 runtime（`taskType` 为
 `subagent_child`、`workflow_child`、`nested_workflow_child`，即 Agent 子代理与 `/expert` 等 workflow 子会话）拿到的是另一段（`DYNAMIC_WORKFLOW_TOOLS_DEFERRED_SUBAGENT_NOTICE`）：它的工具面是创建时从父会话
 复制的，自己没有 `/workflow` 入口，所以只被告知这里跑不了工作流、把限制报告给父代理，不承诺工具会出现。原因与完整规则见根目录
-`docs/dynamic-workflow/launch.md`「On demand: activation」。
+`docs/上游文档/dynamic-workflow/launch.md`「On demand: activation」。
 
 链路：runtime（`helpers/runtime-tools.ts`）→ executor options/deps → `ToolExecutionContext.getDynamicWorkflowToolSurfaceDeferral`
 （同步只读探针，返回 `none` / `session` / `subagent`）→ handler。`dynamicWorkflowEnabled !== false && !dynamicWorkflowToolsActivated`
@@ -126,7 +126,7 @@ bootstrap `dynamic-workflow-on-demand.test.ts`（DWG-09）。
 `toMcpRunResult` 的原样输出，不再追加「You may end this turn.」，也不写 `no-progress hint` stderr。
 schema、权限、超时、isError、图片顺序、core 的 model-anomaly 与 UI/V4 投影均不变。
 宿主行为变化，node-repl-host 升到 0.7.1（package、manifest、seed 定义、SEA 清单、serverInfo）。
-撤销原因与剩余风险见根目录 `docs/mcp-stateless-node-repl.md`「无进展提示」。
+撤销原因与剩余风险见根目录 `docs/上游文档/mcp-stateless-node-repl.md`「无进展提示」。
 
 ## 子代理收尾：先认领终态；上一次执行的工作全部结束才恢复（2026-11-21）
 
@@ -204,7 +204,7 @@ child runtime → runner 收尾 → registry / 父命令队列 → 结果文件 
 
 设置候选 / CLI 既有解析入口 → Node-only 共享发现器 → 原有 selection/provider 映射。
 只扩展安装来源，修复带引号 PATH 与首个 Git 无 Bash 后提前结束的漏检；安装来源和失败继续规则见
-[Bash Effective Shell Snapshot](../../../../../../docs/runtime-tools/bash-effective-shell-snapshot.md#解析规则)。
+[Bash Effective Shell Snapshot](../../../../../../docs/上游文档/runtime-tools/bash-effective-shell-snapshot.md#解析规则)。
 发现采用异步 IO，在已有初始化和执行准备边界 await；不新增探测时机，不改变设置选择、快照/缓存、
 权限、环境公告、工具 schema、prompt 或协议。回归放在既有 CLI 执行测试；App 列表以可重复运行时场景验收。
 CR-01 收紧发现边界：删除没有显式安装线索的全局 Scoop / 系统盘 `tools\\git` 兜底，防止布局伪造直接扩大自动执行来源；保留用户目录和明确线索，不把三文件布局当作信任校验。
@@ -289,7 +289,7 @@ Bash selection → 执行 → 权限 / Guarded → 环境公告：Windows 找不
 CMD 规则放进 Shell 行括号（完整块与换入 `cmd.exe` 的 update 都是，见 [meta-user-context](../loop/meta-user-context.md)）。工具名、schema、描述与
 App 协议不变；tools 段字节不变。agent trace 的 `zcode.command_execution.shell_kind` 对这些用户由 `other` 变为 `cmd`
 （与手选 CMD 相同）。权限代码里处理 Windows `legacy-shell` 的分支保留（Windows 不再产出，另行清理）。
-规则与原因见 [Bash Effective Shell Snapshot](../../../../../../docs/runtime-tools/bash-effective-shell-snapshot.md)。
+规则与原因见 [Bash Effective Shell Snapshot](../../../../../../docs/上游文档/runtime-tools/bash-effective-shell-snapshot.md)。
 
 ## Git 工作流读取禁用外部 diff 与 textconv（2026-11-16）
 
@@ -297,7 +297,7 @@ App 协议不变；tools 段字节不变。agent trace 的 `zcode.command_execut
 避免只读查询启动 Git 配置中的转换命令，输出保持原始文件内容。两者是独立的外部命令通道，
 只禁用 external diff 仍会执行 textconv。输入校验、路径作用域、权限、Hook、事件、持久化与
 V4/UI 包装不变；不改写用户显式执行的 Bash 命令。回归用隔离临时仓库验证脚本不执行且返回原文，
-并更新 workflow driver 的 argv 断言。公共约束见 [Git 子进程安全调用约定](../../../../../../docs/git/architecture.md#git-子进程安全调用约定)。
+并更新 workflow driver 的 argv 断言。公共约束见 [Git 子进程安全调用约定](../../../../../../docs/上游文档/git/architecture.md#git-子进程安全调用约定)。
 
 ## iOS 项目发现不执行清单（2026-11-16）
 
@@ -306,7 +306,7 @@ V4/UI 包装不变；不改写用户显式执行的 Bash 命令。回归用隔�
 动态 scheme 列举移入已有构建工具，显式 scheme 跳过列举；构建描述明确项目代码执行。
 工具名、输入/输出字段、权限模式、Hook、事件、持久化与 V4/UI 包装不变；只更新描述与新调用结果。
 静态结果可能缺少自动生成的 scheme，不允许为补齐发现结果隐式执行构建。
-规格与回归边界见 [iOS 项目静态发现](../../../../../../docs/ios-simulator-project-discovery.md)。
+规格与回归边界见 [iOS 项目静态发现](../../../../../../docs/上游文档/ios-simulator-project-discovery.md)。
 
 ## Bash 前台长 sleep 拦截与描述三处文字（2026-11-15）
 
@@ -375,7 +375,7 @@ tools 段的变化（只影响新请求，升级后第一个请求的缓存失�
 
 运行时报错使用 zod 4 自带的英文默认文字（例如 `Invalid input: expected string, received undefined`），不设自定义
 error map；首次输入校验直接使用 runtime issues，不再把 zod 3 issue 投影成 zod 4 结构（根目录
-`docs/model-tool-call-validation.md`）。
+`docs/上游文档/model-tool-call-validation.md`）。
 
 ## 工具错误的包装与文字（2026-11-14）
 
@@ -407,16 +407,16 @@ use the full task_id returned when the task started to stop it.`（1）。不列
 - Edit 遇到不能按 UTF-8 或 GB 编码读出的文件：专用文字（15，03-edit.md）。
 - Read 二进制扩展名与设备文件：只换文字，扩展名表不变（01-read.md）。
 - 无法解析的工具 JSON：`InputValidationError: <tool> was called with input that could not be parsed as JSON.…`
-  （根目录 `docs/model-tool-call-validation.md`「Malformed tool input JSON」）。
+  （根目录 `docs/上游文档/model-tool-call-validation.md`「Malformed tool input JSON」）。
 
 只换文字（不包装的错误、成功输出，或原来就包装的错误）：
 
 - PreToolUse hook deny 没有理由：`Hook PreToolUse:<Tool> denied this tool`；hook 以退出码 2 阻断：
   `PreToolUse:<Tool> hook error: [command hidden]: <stderr>`，不写 Hook 命令，命令可能带凭据（根目录
-  `docs/hooks-runtime-contract.md`）。
+  `docs/上游文档/hooks-runtime-contract.md`）。
 - hook 改写后的输入不符合 schema：`PreToolUse hook for <tool> returned updatedInput that failed schema validation: <逐条问题>`
   加一行 `The tool input from the model was valid; the hook's rewrite of it was not.`。
-- InputValidationError 的逐条问题补上其他 issue 行，嵌套的多余参数写出路径（`docs/model-tool-call-validation.md`）。
+- InputValidationError 的逐条问题补上其他 issue 行，嵌套的多余参数写出路径（`docs/上游文档/model-tool-call-validation.md`）。
 - Edit：未找到 old_string 的转义说明、`.ipynb`、文件过大（03-edit.md）。Read PDF `pages` 格式错（01-read.md）。
 - SendMessage 目标不存在（07-subagent.md）。
 - 没有审批客户端：`ZCode requested permissions to use <Tool>, but you haven't granted it yet.`；Write / Edit 写
@@ -434,14 +434,14 @@ use the full task_id returned when the task started to stop it.`（1）。不列
 
 - 未知工具：`call-runner` 的 registry miss → `describeUnavailableTool` 后缀 → `<tool_use_error>Error: No such tool available: <name><后缀></tool_use_error>`。
   后缀原来只覆盖 MCP；现在加上 Grep/Glob 换 Bash、内置工具在本上下文未注册（子代理与其他两句）、大小写写错三类，
-  判定顺序见根目录 `docs/model-tool-call-validation.md`「未知工具的后缀」。
+  判定顺序见根目录 `docs/上游文档/model-tool-call-validation.md`「未知工具的后缀」。
 - 未发现的 deferred 工具参数校验失败：纠错段落从 `</tool_use_error>` 之后移到包装之内（19-tool-search.md）。
 - Read：runtime schema 的 preprocess 在校验前修正 `offset` / `limit` / `length`，数字字符串先转成数字
   （01-read.md「输入修正」），修正后的输入进入 JSON Schema 校验、hook、权限与 handler。
 - 首次输入校验：JSON Schema 通过但 runtime schema 失败（URL / regex 格式、`exclusiveMinimum`、去空白长度、refine）时，
   executor 在 `validateInput`、hook 与权限之前返回 `InputValidationError`，不再到 handler 抛原始 ZodError JSON；
   JSON Schema 与 runtime 同时失败时，runtime 报出的问题不再丢弃。hook 的 `updatedInput` 因此不能修正这类原始输入。
-  规则见根目录 `docs/model-tool-call-validation.md`。
+  规则见根目录 `docs/上游文档/model-tool-call-validation.md`。
   需要友好文字的语义检查改由 `validateInput` 完成，文字不变：Read 的二进制与设备文件（`errorCode` 4 / 9，`error.message`
   不再带标签，01-read.md）、SendMessage 空白 `message`；WebSearch 两种域名同时给出时新增本地拒绝（13-websearch.md）。
   hook 改写后的输入由这三个工具的 handler 再检查一次。
@@ -497,7 +497,7 @@ CUA producer 将模型需要的恢复详情同时写入 content，应用继续�
 仍未命中时模型收到 `<tool_use_error>Unknown skill: X</tool_use_error>`（2026-11-14 起，见上面「工具错误的包装与文字」）；命中后只读该 `SKILL.md` 正文，截断上限不变。名称不再按当前工作目录重扫
 磁盘，所以 Bash `cd` 之后子目录 `.zcode/skills` 里的 skill 不再能加载，listing 与工具结果保持一致。
 schema、description、权限、副作用声明、事件、V4 与 UI 不变；tools 段字节不变。workflow child 仍用创建时的端口。
-合同见根目录 `docs/skills-live-catalog.md`。回归：adapters catalog 端口测试与 core skill 目录 runtime 测试。
+合同见根目录 `docs/上游文档/skills-live-catalog.md`。回归：adapters catalog 端口测试与 core skill 目录 runtime 测试。
 
 ## 会话列表 compact 活动摘要（2026-11-12）
 
@@ -512,7 +512,7 @@ CompactStarted / CompactCompleted / CompactFailed
 不改变 phase、工具执行或权限。新 CLI 总是输出布尔值；字段可选以兼容旧帧，缺失按 false
 判等，冷存储摘要固定为 false。开始与结束必须参与摘要判等并产出 upsert，其他 activeWorks
 不置位。列表仍是 conflated 最新态，不新增执行状态或持久化活动标记。完整合同见根目录
-[会话列表规格](../../../../../../docs/v4-refactor/14-sessions-index.md)。
+[会话列表规格](../../../../../../docs/上游文档/v4-refactor/14-sessions-index.md)。
 
 ## Agent 同步失败附部分报告与 agentId（2026-11-09）
 
@@ -603,7 +603,7 @@ provider 请求，tools 段字节不变；工具名、schema、描述、`permiss
 `readOnly` 随之变为 `true`，`sideEffectScope` 仍是 `"session"`；bootstrap session-mapper 发给 App 前剥掉这两个
 字段，App 收到的事件不变；动态工作流按 scope 判定，也不受影响。回归覆盖 Plan 父会话
 经模型调用 SendMessage 恢复已结束的子代理：调用放行，子会话在 Plan 下拒绝写命令。规则见根目录
-`docs/plan-mode-approval-boundary.md`。
+`docs/上游文档/plan-mode-approval-boundary.md`。
 
 ## 工具 part 的块顺序（2026-11-03）
 
@@ -682,7 +682,7 @@ tool executor → `checkStaticToolPermission` → `PermissionService.checkPermis
 `needsApproval`，WebFetch 与 MCP（含宿主 `node_repl` 的 `js`）在 Plan 下比 build 更宽。
 工具 schema、描述、注册、App 协议字段不变。回归覆盖 Plan×原模式判定矩阵、allow 规则不能跳过
 MCP 询问、审批请求不带始终允许，以及 `EnterPlanMode` 后调用 MCP 先请求审批。
-规则见 [Plan Mode Approval Boundary](../../../../../../docs/plan-mode-approval-boundary.md)。
+规则见 [Plan Mode Approval Boundary](../../../../../../docs/上游文档/plan-mode-approval-boundary.md)。
 
 ## 插件 Agent 权限模式只能收紧（2026-10-31）
 
@@ -695,7 +695,7 @@ MCP 询问、审批请求不带始终允许，以及 `EnterPlanMode` 后调用 M
 标记只存在于 CLI 进程内的 `AgentProfile`，不进入 Host→CLI 的 `agentProfileSchema`。
 工具 schema、描述、App 协议和 UI 投影不变。回归覆盖严格度矩阵，官方/第三方插件的
 `bypassPermissions`、`dontAsk`、`acceptEdits`、`plan`、`auto` 五种声明值与两种调用名，以及父会话 build 时插件 `bypassPermissions` 子会话的 Bash 仍请求审批。
-规则见 [项目配置信任边界](../../../../../../docs/security/deep-link-project-trust-boundary.md)。
+规则见 [项目配置信任边界](../../../../../../docs/上游文档/security/deep-link-project-trust-boundary.md)。
 
 ## 官方命令环境包装保留 Bash 后台能力（2026-10-28）
 
@@ -736,7 +736,7 @@ dwf 子代理每个 ask 的 `WebSearch` 调用次数有上限：默认 128，per
 `personaIdentity` 不计入缓存身份 → driver 建会话时读上限、`startAsk` 归零计数 → runtime factory 注入
 `WorkflowWebSearchBudgetPort` → runtime deps → executor → tool context → WebSearch handler 在发请求前 `charge()`。
 超额时 handler 回 `ToolHandlerFailure`，不发内部请求。工具 schema、描述、权限、tools 段字节、协议与 UI 不变；
-没有端口的会话行为不变。规格见 `13-websearch.md`、根目录 `docs/dynamic-workflow/authoring.md`
+没有端口的会话行为不变。规格见 `13-websearch.md`、根目录 `docs/上游文档/dynamic-workflow/authoring.md`
 「A subagent's search budget」与 `packages/dynamic-workflow/docs/execution-engine.md`「Search budget」。
 
 ## 别的进程持有的工作流 run（2026-11-01）
@@ -744,7 +744,7 @@ dwf 子代理每个 ask 的 `WebSearch` 调用次数有上限：默认 128，per
 `FillWorkflowHole` 与 `AmendWorkflow` 在 `resolveInput` 读快照新增的 `liveInThisProcess`：run 未终态而引擎不在本进程时，
 不开确认窗，分别回 `hole_not_waiting` 与 `workflow_run_held_elsewhere`（日志码 30）。此前窗照开，用户批准后才失败。
 工具 schema、描述与 tools 段字节不变；只改权限之前的结果。已结束的 run 仍可从别的会话修订，经确认窗。
-规格见 `docs/dynamic-workflow/launch.md`「Approval」「Amending this session's runs」。
+规格见 `docs/上游文档/dynamic-workflow/launch.md`「Approval」「Amending this session's runs」。
 
 ## 立即发送时前台 Agent 转后台（2026-10-29）
 
@@ -794,11 +794,11 @@ Composer session mention → runtime reference reminder → `ReadSession`（`ses
 → 原 ID 的会话库查询 → 原 ID 的工具结果，兼容两种前缀。2026-11-03 起提醒不再指向已删除的 ReadSessionContext。
 邮箱目录仍按原 ID 隔离；保留路径安全校验、权限、工具超时与返回结构。
 回归覆盖两种历史后缀、混合引用去重、非法 ID 拒绝、准确读取及完整重启后继续对话。
-完整规格见根目录 `docs/session-context-tool.md` 的 Session identity compatibility。
+完整规格见根目录 `docs/上游文档/session-context-tool.md` 的 Session identity compatibility。
 
 ## 删除 ReadSessionContext，新增 ReadTopicResource（2026-11-03）
 
-设计见根目录 [会话工具设计](../../../../../../docs/architecture/zcode-app-control-design.md) 0.8。
+设计见根目录 [会话工具设计](../../../../../../docs/上游文档/architecture/zcode-app-control-design.md) 0.8。
 
 - 删除：`contracts/tools/read-session-context.ts`、core handler、`session-context` 中只服务于该工具的抽取与话题原文模块、`read_session_context_*` 模型调用遥测、对应 CLI 测试与 E2E（O07、工具交叉矩阵该项）。`#sess_*` 提醒改为指向 `ReadSession` 的 `sessionId` 写法。
 - 新增 `ReadTopicResource`：受管模块 `topic-resource-tool`（`core/src/tool/topic-resource/`，含 schema、资源读取实现与 CONTRACT.md；handler 在 `tool/handlers/read-topic-resource.ts`）。`contract.ts` 定义输入 `{ inputId?, messageId, index? }` 与输出 `{ status, path, fileName, mime, bytes, messageId, index }`；core handler 复用原话题资源授权与托管落盘；仅在运行时注入 `topicResourcePort` 时注册（App 托管会话），不属于动态工作流灰度门，`shouldDefer: true`；`readOnly: false`、`sideEffectScope: "session"`、无需审批；权限名 `session.topic_resource.read`；workflow actor 禁用。
@@ -813,7 +813,7 @@ Composer session mention → runtime reference reminder → `ReadSession`（`ses
 明确失败；旧 Host 未协商能力时保持原参数。Host 用已登记的 session/workspace 校验路由，
 不接受共享连接中的未知归属。工具执行与桌面 continuous、手机 replayable 投影 owner 不变。
 回归包含两类 port 的新旧协议、共享 CLI 的独立审批和真实 Bash cwd 写入；完整设计见
-[共享 CLI](../../../../../../docs/shared-task-cli.md)。
+[共享 CLI](../../../../../../docs/上游文档/shared-task-cli.md)。
 
 ## Read 读取状态与 compaction 文件恢复（2026-10-22）
 
@@ -839,7 +839,7 @@ SubagentSpawned/Completed → V4 subagent row → App 摘要名称。输出和 m
 连接池/stdio/HTTP/SSE → 工具与资源。未信任不连接、不发凭据、不注册可调用工具；
 每次连接准入重读声明和信任；连接内调用只查 gate 内存。会话内自动重连沿用原授权，撤销或配置变化在新建/重启会话的连接准入时生效。
 桌面和手机设置经同一目标 Host 发送精确摘要，不新增模型可调用授权工具。
-完整合同见根目录 `docs/runtime-tools/mcp-status-list-control-plane.md`「手动信任」。
+完整合同见根目录 `docs/上游文档/runtime-tools/mcp-status-list-control-plane.md`「手动信任」。
 显式 default/connect 工作区切换先使旧设置 gate 失效；只读 status 不切换 gate，不清理其他工作区连接。命令、环境变量与隔离字段在审核和执行之间保持一致。
 坏声明逐条拒绝，空 `.zcode` map 沿用 `.agents` fallback；订阅释放不经过执行授权，用户来源由装配层保留。
 工作区 MCP 准入沿用 Hooks 的会话内非阻断提示：gate 重读当前声明 → 会话事件 → V4 快照 → composer 图标弹层；
@@ -866,7 +866,7 @@ SubagentSpawned/Completed → V4 subagent row → App 摘要名称。输出和 m
 `message`）→ `toMcpRunResult` 多追加一段文本 → 通用 MCP bridge 按 `isError` 投影（既有逻辑）。schema、权限、超时、
 取消、`isError`、图片顺序、事件、`_meta`（账本可信事实）、V4 与 UI 投影不变，只有错误文本多一行；成功结果和其他错误
 不追加，不按 turn 计数。tools 段字节变化，升级后第一个请求缓存失效一次。宿主行为变化（`js` 结果文本），node-repl-host
-升到 0.7.2（package、manifest、seed 定义、SEA 清单、serverInfo）。规则见根目录 `docs/mcp-stateless-node-repl.md`
+升到 0.7.2（package、manifest、seed 定义、SEA 清单、serverInfo）。规则见根目录 `docs/上游文档/mcp-stateless-node-repl.md`
 「裸引用提醒」。回归：`node-repl-host/test/mcp-server.test.ts` 的 “keeps Browser Use and Computer Use usage rules in
 their skills”、“appends the bare-handle reminder when a js call references a handle it never created”、“does not append
 the bare-handle reminder for undefined locals or unrelated errors”（后两段用真实 kernel 执行）。
@@ -880,7 +880,7 @@ server instructions 末句缩为 “Every `js` call starts fresh.”（622 → 5
 `computer-use-client.mjs` 的 emitText 注释）；其余 tab 恢复、坐标、同 cell bootstrap 等句子 skill 已覆盖。
 `nodeRepl.cwd/homeDir/tmpDir/requestMeta/setResponseMeta` 不再列出，运行时仍提供。skill 不改（CUA SKILL.md 距
 14 KiB 上限仅 19 字节，不往里挪内容）。schema、权限、执行、事件、V4 与 UI 不变；tools 段字节变化，升级后第一个
-请求缓存失效一次；node-repl-host 版本不升。合同见根目录 `docs/mcp-stateless-node-repl.md` §2。回归：
+请求缓存失效一次；node-repl-host 版本不升。合同见根目录 `docs/上游文档/mcp-stateless-node-repl.md` §2。回归：
 `node-repl-host/test/mcp-server.test.ts` 的 “keeps Browser Use and Computer Use usage rules in their skills”。
 
 ## node_repl 描述删除 import 规则（2026-11-06）
@@ -890,7 +890,7 @@ server instructions 末句缩为 “Every `js` call starts fresh.”（622 → 5
 “裸包名不解析”与实现不符——`require` 来自 `createRequire(cwd)`，裸包名从工作区 `node_modules` 解析。
 官方脚本的 import 写法由 Browser Use / Computer Use skill 的 bootstrap 示例提供，模型不依赖这句。
 schema、权限、执行、事件、V4 与 UI 不变；tools 段字节变化，升级后第一个请求缓存失效一次；node-repl-host 版本不升。
-合同见根目录 `docs/mcp-stateless-node-repl.md` §2。回归：`node-repl-host/test/mcp-server.test.ts` 的描述断言。
+合同见根目录 `docs/上游文档/mcp-stateless-node-repl.md` §2。回归：`node-repl-host/test/mcp-server.test.ts` 的描述断言。
 
 ## node_repl 描述如实说明能力（2026-11-05）
 
@@ -904,11 +904,11 @@ or data processing work; use the dedicated tools”）。import 说明去掉 “
 `createProtocolSafeProcessFacade`，vm context 对象 `sandbox` → `replGlobals`；facade 行为不变，只保护 MCP stdio
 与宿主进程生命周期。schema、权限、执行、事件、V4 与 UI（含审批卡片）不变；tools 段字节变化，升级后第一个请求
 缓存失效一次。node-repl-host 版本不升：server.js 的 buildIdentity 每次构建都变，官方 seed 会重新落盘。
-合同见根目录 `docs/mcp-stateless-node-repl.md` §2。回归：`node-repl-host/test/mcp-server.test.ts` 的描述断言。
+合同见根目录 `docs/上游文档/mcp-stateless-node-repl.md` §2。回归：`node-repl-host/test/mcp-server.test.ts` 的描述断言。
 
 ## WaitForMcpServers 与连接中工具等待（2026-10-30）
 
-合同见根目录 `docs/mcp-async-tool-catalog-cache.md`「请求与搜索 / ToolSearch 关闭时」「执行时不可用」。链路：
+合同见根目录 `docs/上游文档/mcp-async-tool-catalog-cache.md`「请求与搜索 / ToolSearch 关闭时」「执行时不可用」。链路：
 
 ```text
 普通 step -> mcpServerStatusFacts.pending / 锁存 -> getTools(model) 可见性（只在 ToolSearch off）
@@ -935,7 +935,7 @@ WaitForMcpServers -> 会话视图分类 -> McpPort.waitForServer（≤5 s，不�
 但保留目录，下一次工具执行准入时重启一次，失败才清空目录。
 判定按运行时来源 `builtin`，官方市场插件声明的 stdio server 同样适用。
 工具定义、schema、权限、超时、node-repl-host 版本与 UI/V4 投影均不变；其他来源的 stdio MCP 仍直接进入 failed。
-合同见根目录 `docs/mcp-stateless-node-repl.md`「共享、回收与日志」与 `docs/mcp-async-tool-catalog-cache.md`「连接记录」。
+合同见根目录 `docs/上游文档/mcp-stateless-node-repl.md`「共享、回收与日志」与 `docs/上游文档/mcp-async-tool-catalog-cache.md`「连接记录」。
 
 ## node_repl 无进展提示（2026-10-26，2026-11-20 撤销）
 
@@ -943,7 +943,7 @@ WaitForMcpServers -> 会话视图分类 -> McpPort.waitForServer（≤5 s，不�
 命中档位时在 `toMcpRunResult` 之后的 content 末尾追加一行「You may end this turn.」提示。
 schema、权限、超时、isError、图片顺序、core 的 model-anomaly 与 UI/V4 投影均不变。
 宿主行为变化，node-repl-host 升到 0.6.2（package、manifest、seed 定义、SEA 清单、serverInfo）。
-合同见根目录 `docs/mcp-stateless-node-repl.md`「无进展提示」。回归：`no-progress-guard.test.ts`
+合同见根目录 `docs/上游文档/mcp-stateless-node-repl.md`「无进展提示」。回归：`no-progress-guard.test.ts`
 与 `mcp-server.test.ts` 的 MCP 调用序列。
 
 ## CLI / App 会话控制工具（2026-10-23）
@@ -957,7 +957,7 @@ App 端 `toolIdentity.ts` 的 `resolveLegacyKindFamily` 按下划线边界匹配
 不保留别名；权限规则名`session_control.<method>`不变（改它会第二次作废用户已保存的审批）。
 schema、权限、结果预算、超时与 V4 投影不变，只影响新请求的 tools 段（缓存失效一次）。
 注意构建顺序：bootstrap 测试经`@zcode/core`的 dist 取注册表，改名后必须先`pnpm build` 再跑，否则断言拿到旧名字。
-规格见 [会话控制设计 0.12](../../../../../../docs/architecture/zcode-app-control-design.md)。
+规格见 [会话控制设计 0.12](../../../../../../docs/上游文档/architecture/zcode-app-control-design.md)。
 
 统一工具名（2026-11-02）：模型只看到一套名字，删除 `cli_` / `app_` 前缀且不保留别名。共有
 `ListSessions`、`ReadSession`、`CreateSession`、`ForkSession`、`SendToSession`、
@@ -968,7 +968,7 @@ schema、权限、结果预算、超时与 V4 投影不变，只影响新请求�
 operation 同样），二者必须且只能有一个，由可信一侧解析后沿原授权执行。独立 CLI 的
 list/read 读本机 CLI 会话库，不要求 owner；写工具仍只作用于本进程托管的根。ToolSearch、
 deferred 曝光、结果预算与 V4 投影沿原链路，名称变化只影响新请求的 tools 段（缓存失效一次）。
-详见根目录 [会话控制设计](../../../../../../docs/architecture/zcode-app-control-design.md) 第 0 节。
+详见根目录 [会话控制设计](../../../../../../docs/上游文档/architecture/zcode-app-control-design.md) 第 0 节。
 
 跨项目发现修正：App `listProjects` / `listSessions` 默认读取 Host 授予的已连接来源与项目入口，
 不再按 caller 项目或临时工作区收窄。只读发现范围与正文/执行/组织/导航的 `allowedScopes` 分离；
@@ -981,7 +981,7 @@ deferred 曝光不变，所有 App 结果 schema 同步核心、反向 RPC、工
 
 端到端覆盖补齐：App 托管的 12 个和独立 CLI 的 8 个工具逐个通过实际工具入口验证结果，沿用现有 owner、审批和持久存储。App 跨会话发送须由可信 Host 注入来源会话，随 canonical input 持久化并投影到既有气泡来源提示；恢复与手机读取保持相同来源，不能把非用户发送默认为用户亲自输入。测试先覆盖发送来源缺失回归，再修复必要接线；模型 fixture 只决定工具请求，不替代工具结果或业务状态。`ReadSession` 的正文分页从最早消息开始，以 cursor 向后读取，不能复用默认尾部窗口导致首页漏消息。
 
-按根目录 [会话控制设计](../../../../../../docs/architecture/zcode-app-control-design.md) 实施。
+按根目录 [会话控制设计](../../../../../../docs/上游文档/architecture/zcode-app-control-design.md) 实施。
 独立 CLI 注册共有 8 个，App 托管 runtime 另注册 App 独有 4 个；运行位置来自可信装配，不接受模型参数切换。
 新工具是 deferred 内置工具，声明严格输入/输出 schema、searchHint、只读/副作用、权限、
 结果预算、超时与取消；沿公共 executor、ToolSearch、工具生命周期和 V4 投影处理，不新增 UI 特例。
@@ -1014,7 +1014,7 @@ adapter、反向 RPC 和桌面/手机导航。独立核心测试不能替代真�
 
 ## 会话控制：回执送不回来时的重试身份，与 ListModels 的注册条件（2026-11-05）
 
-规格见根目录 [会话控制设计 0.15](../../../../../../docs/architecture/zcode-app-control-design.md)。
+规格见根目录 [会话控制设计 0.15](../../../../../../docs/上游文档/architecture/zcode-app-control-design.md)。
 
 **重试身份。** 0.14 让工具层注入 `retryOf ?? toolCallId` 作请求身份、在回执里返回，但调用在 handler
 返回之前超时或取消时没有回执，模型拿不到身份，只能另起新请求，于是重复建会话或重复发消息。链路：
@@ -1049,7 +1049,7 @@ cause、stack，不改原对象）把说明追加到消息 → `createErrorResul
 未持久化草稿不写 session 子行；授权与首发/外部活动持久化交错时复用已有持久化 Promise。
 重试固定原授权事件与目标集合，正式会话保留原事务；首发按当前权限保存同一 session。
 工具 schema、执行权限策略、外键与 continuous/replayable 交付不变。测试覆盖真实 SQLite、
-并发持久化、发布重试、草稿身份与首发，产品合同见根目录 `docs/plugins/draft-mcp-ui-session-spec.md`。
+并发持久化、发布重试、草稿身份与首发，产品合同见根目录 `docs/上游文档/plugins/draft-mcp-ui-session-spec.md`。
 
 ## Automation 自暂停工具 CronPauseSelf（2026-10-16）
 
@@ -1081,7 +1081,7 @@ services 三处），否则执行轮会隐藏它，旧 Host 的三项 denylist �
 `SORTED_PROVIDER_TOOL_NAMES`。remote workspace 的 session denylist 加入该工具。`CronCreate`
 的 modelInstructions 增加一句：用户给出停止条件时写进 prompt，并要求条件满足时调用 `CronPauseSelf`。
 旧 Host 返回 `-32601` 时按工具错误结束，不回退。暂停的条件写与 scheduler 回写竞态见
-`docs/automation-edit-status.md`（仓库根目录）。测试覆盖 handler 身份来源、无身份拒绝、可见性矩阵、
+`docs/上游文档/automation-edit-status.md`（仓库根目录）。测试覆盖 handler 身份来源、无身份拒绝、可见性矩阵、
 executor 透传、ToolSearch 目录与 bootstrap 协议请求。
 
 ## Bash 临时输出路径隔离
@@ -1090,7 +1090,7 @@ executor 透传、ToolSearch 目录与 bootstrap 协议请求。
 不可用时复用原 storageRoot 文件准备 → 确定唯一输出路径 → 现有前后台执行、进度、结果与文件入口。
 模型 schema 和 App 协议不变，stdout/stderr 仍直接写 fd。覆盖降级、取消/关闭与准备竞争、
 前后台路径一致性、Windows 原生搜索自引用及崩溃后的具名文件保留；不迁移历史输出。
-存储统计仍限现有数据根，完整合同见 `04-bash.md` 和根目录 `docs/tmpdir-storage-paths-spec.md`。
+存储统计仍限现有数据根，完整合同见 `04-bash.md` 和根目录 `docs/上游文档/tmpdir-storage-paths-spec.md`。
 
 ## 自定义 Agent Memory 工具投影（2026-10-15）
 
@@ -1227,7 +1227,7 @@ macOS 与 Windows 原生进程证据及手机待验证边界见根目录 coverag
 
 ## MCP 动态目录与实时搜索
 
-完整合同见根目录 [动态 MCP spec](../../../../../../docs/mcp-async-tool-catalog-cache.md)。改动 MCP 工具链路时按下列链路检查：
+完整合同见根目录 [动态 MCP spec](../../../../../../docs/上游文档/mcp-async-tool-catalog-cache.md)。改动 MCP 工具链路时按下列链路检查：
 
 ```text
 配置事件 -> 完整配置快照 -> session reconcile -> pool 租约 -> adapter 连接记录
@@ -1250,7 +1250,7 @@ Skill handler 解析后通过既有 metadata 回调提供真实 `metadata.name`�
 CLI fact、UI 兼容 metadata 与最终 `/report` 共用名称校验，禁止任意请求参数进入遥测；
 验收覆盖路径、URL、换行、模拟凭据与超长字符串的最终 HTTP 请求体。
 不调整模型输入输出、权限或工具执行；不新增状态 owner，桌面 continuous 与手机 replayable
-边界不变。字段、兼容与验收见根目录 `docs/monitoring/skill-agent-step-telemetry.md`。
+边界不变。字段、兼容与验收见根目录 `docs/上游文档/monitoring/skill-agent-step-telemetry.md`。
 
 ## TaskStop 查找失败提示
 
@@ -1298,7 +1298,7 @@ schema、归一化、权限、hook、handler 与 UI 不变；`AmendWorkflow`、`
 
 ## 闲时后台执行（实施中）
 
-按根目录 `docs/off-peak-task/background-lifecycle-plan.md` 实施：Agent 显式、profile 默认及超时转后台，
+按根目录 `docs/上游文档/off-peak-task/background-lifecycle-plan.md` 实施：Agent 显式、profile 默认及超时转后台，
 SendMessage 运行中投递/终态恢复，以及 Bash 显式/超时后台复用普通工具链。
 票据生命周期独立于工具执行：3102 使后续模型请求等待新票，本地 Bash 继续保存输出；
 换票只重试尚未提交结果的模型请求，不重放工具或原始 prompt。主轮结束后继续接收既有通知。
@@ -1312,7 +1312,7 @@ Workflow、递归闲时/定时任务和自动记忆提取的限制保留；重�
 持久化 tool 摘要由现有 V4 reducer 在 runtime 初始化前显示；工具详情、附件读取、App 交互
 与执行入口等待 runtime ready。工具声明、模型可见输入输出、权限和执行语义保持原样。
 初始化失败保留历史，显式重试复用完整 resume hook。状态与传输边界见根目录
-`docs/v4-refactor/17-cold-resume-runtime-activation.md`，桌面 continuous 与手机 replayable
+`docs/上游文档/v4-refactor/17-cold-resume-runtime-activation.md`，桌面 continuous 与手机 replayable
 仍复用同一个 publisher，各自维持既有序号恢复语义。
 
 ## 工具内部模型请求的会话归因（2026-09-30）
@@ -1330,7 +1330,7 @@ Agent description 的目录迁移到持久化 `agent_listing_delta` attachment�
 Runtime 在普通请求与 compact 恢复处共用增量收集器，按有效历史去重，通过无 I/O definitions
 读取入口预留未来增删。工具参数、执行、权限与桌面 continuous / 手机 replayable 交付不变。
 最终 role/顺序由现有通用 attachment 重排、MCS 与位置校验裁决；不增加 source 特例或放宽通用 anchor。
-合同与分层覆盖见根目录 `docs/subagent-listing-attachment.md`；I21/SA 保留四类 profile，MCS 用一个代表场景验收，增量/恢复/失败路径由 focused tests 直接断言。
+合同与分层覆盖见根目录 `docs/上游文档/subagent-listing-attachment.md`；I21/SA 保留四类 profile，MCS 用一个代表场景验收，增量/恢复/失败路径由 focused tests 直接断言。
 description 使用精简基线文案：补齐按 agent ID 的 SendMessage 续跑及
 模型/reasoning/tools 定义来源说明（`.zcode/agents/*.md` frontmatter），去掉与首次 listing 重复的并发提示；执行、后台默认和 isolation 不变。
 用户／项目自定义 agent 的 Host、Settings 与独立 CLI 扫描均限 agents 根目录直接文件，
@@ -1350,7 +1350,7 @@ description 使用精简基线文案：补齐按 agent ID 的 SendMessage 续跑
 
 后台 Bash 详情：新增只读 `v4/conversation/backgroundBashOutput`，通过 runtime 授权和
 execution port 固定尾读 8 KiB；不调用 TaskOutput，不改变模型工具、执行或通知合同。
-详情按需轮询、暂停跟随与终态保留合同见根目录 `docs/background-bash-output-details.md`。
+详情按需轮询、暂停跟随与终态保留合同见根目录 `docs/上游文档/background-bash-output-details.md`。
 子会话冷恢复后，输出查询按 workId 沿现存会话/祖先 adapter 定位执行记录，仅 unavailable 继续查找；
 始终用原始 sessionId 校验归属，读取错误与 unsupported 原样返回，不创建 runtime 或迁移任务。
 详情查询仅返回状态、输出与文件入口所需字段，任务记录只保留 Bash 类型标记；必需 facade
@@ -1360,15 +1360,15 @@ execution port 固定尾读 8 KiB；不调用 TaskOutput，不改变模型工具
 
 2026-09-08 Bash shutdown：直写后主动停止仍先结算；adapter close 引用已登记的清理句柄，
 等待 SIGKILL 升级及实际杀树完成。用无额外保活的独立 Node 验证后代清理；正常根退出、
-事件/协议、Desktop continuous 与手机 replayable 均保持既有语义，详见 `docs/bash-background-parity.md`。
+事件/协议、Desktop continuous 与手机 replayable 均保持既有语义，详见 `docs/上游文档/bash-background-parity.md`。
 
 2026-09-08 Bash 进度调度：按 Node 进程/内部轮询周期共用 interval，任务独立订阅与尾读；最后一个订阅退出时释放。保留逐任务 5 GiB watchdog，协议/展示不变；测试覆盖共享、移交、并发读与迟到结果，Desktop BG14 复验。
 
-2026-09-08 Desktop：Bash 终态通过严格 `bash_output` display 传递有界头部、截断标志与保留文件路径；界面显示部分输出提示和文件入口，运行态隐藏行数/字节数。Provider 内容和 TUI 不变，验收见 `docs/bash-background-parity.md`。
+2026-09-08 Desktop：Bash 终态通过严格 `bash_output` display 传递有界头部、截断标志与保留文件路径；界面显示部分输出提示和文件入口，运行态隐藏行数/字节数。Provider 内容和 TUI 不变，验收见 `docs/上游文档/bash-background-parity.md`。
 
 ## Bash 完整文件与实时预览（2026-09-07）
 
-当前执行合同见根目录 `docs/bash-background-parity.md`：普通 Bash 大输出保留完整文件，返回
+当前执行合同见根目录 `docs/上游文档/bash-background-parity.md`：普通 Bash 大输出保留完整文件，返回
 头部摘要和路径；每秒从 4 KiB 尾窗产生 5/100 行预览及行数估计。
 `ExecutionEvent -> ToolCallProgress -> legacy schema / V4 ToolCallRow.outputPreview`
 必须完整传递有界预览。终态/后台清理预览，拒绝迟到事件，不物化父会话的 subagent 镜像工具。
@@ -1383,7 +1383,7 @@ desktop continuous 与 web replayable 保持现有交付边界；2026-09-08 按�
 2026-09-22 SaveWorkflow 溯源字段：入参增加可选 `run_id`（本定义是从哪次 run 提炼出来的）。
 它**不是第三条正文来源**——正文仍只能来自 `script` 或 `script_path`，落盘、权限、确认窗、结果与
 预算逐字不变；handler 不读它。唯一作用是让 GUI 把「这次 run 已被保存」联接回完成卡
-（`docs/dynamic-workflow/transcript-and-notifications.md`「Which workflow a run is saved as」）。
+（`docs/上游文档/dynamic-workflow/transcript-and-notifications.md`「Which workflow a run is saved as」）。
 provider 可见 JSON Schema 随之多一个可选字符串字段；旧客户端与旧 CLI 不发它即缺席，行为不变。
 同批次新增的两个 GUI 协议方法（`workflows/save` / `workflows/forRun`）不经模型工具面，
 不改任何 tool 声明。
@@ -1393,7 +1393,7 @@ provider 可见 JSON Schema 随之多一个可选字符串字段；旧客户端�
 `alongside` 的那些（channel 串起来的 future 阶段）求得，与 `phases` / `phaseEdges` / `exits`
 同进同退。只改展示投影：工具入参、provider 可见 schema、模型可见结果、权限、执行与预算逐字不变。
 三份 strict schema（contracts、协议 v3、v4 display）同步；早于 2026-09-21 的 GUI 读到新键仍整帧
-失败，此后的只丢这张卡的图。合同见根目录 `docs/dynamic-workflow/presentation.md`「Streams」。
+失败，此后的只丢这张卡的图。合同见根目录 `docs/上游文档/dynamic-workflow/presentation.md`「Streams」。
 
 ## 飞书话题自动中断归属
 
@@ -1446,7 +1446,7 @@ resolved skill metadata 只能作为 telemetry-only 字段沿 session event、V4
 以及记录主轮实际消费的结果组成。不改变 Agent 的参数、权限、调度、取消或输出，
 不建立第二份任务状态；显式模型继续使用 Todo99 的公共有效选择解析，隐式子任务继承父执行。
 模型身份仍取当前请求的扁平 providerId/modelId，不恢复旧 ModelRef。
-执行规范和测试边界见根目录 `docs/monitoring/agent-step-model-token-attribution.md`；
+执行规范和测试边界见根目录 `docs/上游文档/monitoring/agent-step-model-token-attribution.md`；
 desktop continuous 的 live 统计不能通过手机 replayable 恢复补发。
 
 ## 总原则
@@ -1472,11 +1472,11 @@ canonical 载荷、工具输入/输出、权限审批与主子 Agent 身份不�
 
 ### 动态工作流子代理的 Browser Use
 
-2026-09-30：dwf 子代理的 `mcp__node_repl__js` 可以驱动内置浏览器。工具定义、schema、权限与 node_repl MCP 进程不变；变的是宿主侧浏览器端口的装配：actor runtime 拿到父会话端口经 `BrowserControlPort.forChildSession` 派生的子端口，协议 broker 按登记把子会话的 workspace / clientMode 解析到父会话，下发的 `sessionId` 仍是子会话自己的（桌面 tab 归属）；run dispose 时 `closeSession({ closeTabs: true })` 关掉子代理全部 tab 并撤销登记。协议 broker 的连接记忆与子会话登记按 server context 共享（进程级 node_repl 实例与每个 app 的实例原先各存一份，生命周期因此从不到达桌面）。子代理的 skill 端口补上插件技能根（`control-browser`），不含捆绑的 `dynamic-workflows`。core `Agent` subagent 当时仍被 node_repl broker 以 `runtimeScope: "subagent"` 挡下（2026-10-09 已放开，见下节），legacy `Workflow` child 不给端口。合同见 `packages/dynamic-workflow/docs/execution-engine.md`「Subagent sessions」与根目录 `docs/zcode-protocol-model-backed-control-requests.md` 契约 4。
+2026-09-30：dwf 子代理的 `mcp__node_repl__js` 可以驱动内置浏览器。工具定义、schema、权限与 node_repl MCP 进程不变；变的是宿主侧浏览器端口的装配：actor runtime 拿到父会话端口经 `BrowserControlPort.forChildSession` 派生的子端口，协议 broker 按登记把子会话的 workspace / clientMode 解析到父会话，下发的 `sessionId` 仍是子会话自己的（桌面 tab 归属）；run dispose 时 `closeSession({ closeTabs: true })` 关掉子代理全部 tab 并撤销登记。协议 broker 的连接记忆与子会话登记按 server context 共享（进程级 node_repl 实例与每个 app 的实例原先各存一份，生命周期因此从不到达桌面）。子代理的 skill 端口补上插件技能根（`control-browser`），不含捆绑的 `dynamic-workflows`。core `Agent` subagent 当时仍被 node_repl broker 以 `runtimeScope: "subagent"` 挡下（2026-10-09 已放开，见下节），legacy `Workflow` child 不给端口。合同见 `packages/dynamic-workflow/docs/execution-engine.md`「Subagent sessions」与根目录 `docs/上游文档/zcode-protocol-model-backed-control-requests.md` 契约 4。
 
 ### Agent 子代理的 Browser Use
 
-2026-10-09：移除「subagent 不能用 Browser Use」的限制。工具定义、schema、权限与 node_repl MCP 进程不变；node-repl-host 的 browser bridge 与 bootstrap node_repl broker 不再按 `runtime_scope: "subagent"` 拒绝（错误 `Browser is not available in subagent` 删除），node-repl-host 随之升到 0.6.1（package、manifest、官方 seed 定义、SEA 清单、serverInfo 版本同步）。core `Agent` 子代理由父 runtime 以 `forChildSession({ childSessionId, parentSessionId, tabOwner: "parent" })` 派生子端口：协议 broker 把子会话请求的 `sessionId` 换成父会话下发（桌面按它判定 tab 归属与面板展开），子代理与当前对话共用 tab，子端口 turnEnded / closeSession 不发往桌面，子代理结束只撤销登记、不关 tab；dwf 子代理保持默认 `tabOwner: "child"`。Computer Use 的 subagent 限制不变。合同见根目录 `docs/browser-use/2026-07-16-subagent-browser-unavailable-spec.md`。
+2026-10-09：移除「subagent 不能用 Browser Use」的限制。工具定义、schema、权限与 node_repl MCP 进程不变；node-repl-host 的 browser bridge 与 bootstrap node_repl broker 不再按 `runtime_scope: "subagent"` 拒绝（错误 `Browser is not available in subagent` 删除），node-repl-host 随之升到 0.6.1（package、manifest、官方 seed 定义、SEA 清单、serverInfo 版本同步）。core `Agent` 子代理由父 runtime 以 `forChildSession({ childSessionId, parentSessionId, tabOwner: "parent" })` 派生子端口：协议 broker 把子会话请求的 `sessionId` 换成父会话下发（桌面按它判定 tab 归属与面板展开），子代理与当前对话共用 tab，子端口 turnEnded / closeSession 不发往桌面，子代理结束只撤销登记、不关 tab；dwf 子代理保持默认 `tabOwner: "child"`。Computer Use 的 subagent 限制不变。合同见根目录 `docs/上游文档/browser-use/2026-07-16-subagent-browser-unavailable-spec.md`。
 
 ### Guarded 危险命令单次确认
 
@@ -1488,13 +1488,13 @@ canonical 载荷、工具输入/输出、权限审批与主子 Agent 身份不�
 
 2026-10-19：`EvalWorkflowSnippet` 的 `resolveInput` 对内联与 `path` 两条来源都回填 `script`（恒等于归一化后的 `code`），PreToolUse hook、项目权限规则与另外三个工作流工具读同一个字段名。运行时 schema 加 `script`，模型面 JSON schema 不列它（与 `CreateWorkflow.script_line_offset` 同姿态）；`code` 保留给 UI 与已有 hook。回归：`eval-workflow-snippet-tool.test.ts` 的归一化与 executor 级 hook 用例。
 
-2026-10-21：子 runtime 的工具面减掉 run 内省两件套 `ListWorkflowRuns` / `GetWorkflowRun`，范围是 workflow child、nested workflow child 和主代理 `Agent` 工具的 subagent（`resolveRuntimeDisallowedTools` 按 taskType 生效）。根因：这两个工具经 dwf run 端口读取，端口只在 app 顶层 runtime，子 runtime 按不变式不得持有（`bootstrap/src/app/dynamic-workflow-run-progress-sink.ts`），所以在子 runtime 里只会报 `workflow_introspection_unavailable`（线上 10-20：workflow child 调用 155 次，全部失败）。主会话的工具面、两个工具的 schema、权限与协议都不变；ListSavedWorkflows 仍保留。合同见 `docs/dynamic-workflow/launch.md` 的「workflow child sessions」行。回归：`runtime-tool-allowlist.test.ts`。
+2026-10-21：子 runtime 的工具面减掉 run 内省两件套 `ListWorkflowRuns` / `GetWorkflowRun`，范围是 workflow child、nested workflow child 和主代理 `Agent` 工具的 subagent（`resolveRuntimeDisallowedTools` 按 taskType 生效）。根因：这两个工具经 dwf run 端口读取，端口只在 app 顶层 runtime，子 runtime 按不变式不得持有（`bootstrap/src/app/dynamic-workflow-run-progress-sink.ts`），所以在子 runtime 里只会报 `workflow_introspection_unavailable`（线上 10-20：workflow child 调用 155 次，全部失败）。主会话的工具面、两个工具的 schema、权限与协议都不变；ListSavedWorkflows 仍保留。合同见 `docs/上游文档/dynamic-workflow/launch.md` 的「workflow child sessions」行。回归：`runtime-tool-allowlist.test.ts`。
 
 2026-10-19：动态工作流子代理的工具面再次减掉 `AskUserQuestion`，与 actor 系统提示「没有向人提问的工具」一致；子代理要人判断时只经 `escalate` 交主代理。权限模式继承、权限请求经父会话送达不变；不改 schema、协议与 UI。回归：`workflow-driver.test.ts` 工具面、`script-workflow-child-runtime.test.ts` 调用不产生 PermissionRequested。
 
-2026-09-23（续）：动态工作流子代理改为继承发起会话的完整权限模式（build/edit/yolo/guarded/auto；plan 不带入，旧值 `plan` 记为 build），`run-launched.subagentPermissionMode` 记任意模式，缺席或未知值仍按 YOLO；并把 `AskUserQuestion` 还给子代理——它本就走 PermissionRequested，已由同一条父会话镜像送达确认窗。EnterPlanMode/ExitPlanMode 仍移除。见 `docs/dynamic-workflow/launch.md`「Permissions inside a run」。
+2026-09-23（续）：动态工作流子代理改为继承发起会话的完整权限模式（build/edit/yolo/guarded/auto；plan 不带入，旧值 `plan` 记为 build），`run-launched.subagentPermissionMode` 记任意模式，缺席或未知值仍按 YOLO；并把 `AskUserQuestion` 还给子代理——它本就走 PermissionRequested，已由同一条父会话镜像送达确认窗。EnterPlanMode/ExitPlanMode 仍移除。见 `docs/上游文档/dynamic-workflow/launch.md`「Permissions inside a run」。
 
-2026-09-23：动态工作流子代理继承 Guarded。建 run 时发起会话为 guarded，则 `run-launched` 记 `subagentPermissionMode: "guarded"`，actor runtime 以 guarded 运行（resume 从事件读回，不看会话此刻模式）；危险命中沿既有 executor → 父 runtime 派生 broker（`createChildClientPorts`）→ user-once，origin 为 subagent、`description` 为 `<persona 名> (<siteId>@<ordinal>)`，权限窗徽标据此点名。确认窗只从父会话投影生成，所以 actor 的 PermissionRequested/Resolved/Denied 经 `notifyExternalChildSessionEvent({ interactionOrigin })` 镜像到父会话（只通知不 append，只镜像交互不镜像工具活动）。不改 matcher、审批核心、协议 schema；legacy `/workflow` 子代理仍 YOLO。见 `docs/dynamic-workflow/launch.md`「Permissions inside a run」。
+2026-09-23：动态工作流子代理继承 Guarded。建 run 时发起会话为 guarded，则 `run-launched` 记 `subagentPermissionMode: "guarded"`，actor runtime 以 guarded 运行（resume 从事件读回，不看会话此刻模式）；危险命中沿既有 executor → 父 runtime 派生 broker（`createChildClientPorts`）→ user-once，origin 为 subagent、`description` 为 `<persona 名> (<siteId>@<ordinal>)`，权限窗徽标据此点名。确认窗只从父会话投影生成，所以 actor 的 PermissionRequested/Resolved/Denied 经 `notifyExternalChildSessionEvent({ interactionOrigin })` 镜像到父会话（只通知不 append，只镜像交互不镜像工具活动）。不改 matcher、审批核心、协议 schema；legacy `/workflow` 子代理仍 YOLO。见 `docs/上游文档/dynamic-workflow/launch.md`「Permissions inside a run」。
 
 2026-09-18：git push 的 refspec 含 glob 时仍按已知 `+` 前缀识别强推，不因整词 dynamic 丢失该证据；保留 dry-run、选项值与仓库操作数边界，不改解析器、审批、协议或 UI。回归覆盖 POSIX/Git Bash/CMD 识别与受控 executor 的 Guarded 批准/拒绝、YOLO 对照。
 
@@ -1506,7 +1506,7 @@ CMD 重定向目标不参与 REM 注释识别，避免 `>rem git reset --hard` �
 
 2026-09-15 matcher review 修复：Shell AST 不承担程序 argv 语义；选项扫描显式声明停止策略，rm recursive + force 不再被 help/version 豁免。core 的隔离原生命令 oracle 与 Desktop 的拒绝闭环分别验收；沿既有 ToolEntry → PermissionService → executor/broker → provider result，不改协议、状态所有权及 desktop continuous / mobile replayable 路由。九项规则的豁免合同见根目录 Guarded spec。
 
-guarded 是独立权限模式，仅此模式对明确危险 Bash 命令增加用户单次确认，原模式不变。显式 approvalMode=user-once 贯穿 broker/event/投影；Hook 输入修改重判后仍需确认时使用新 requestId，审批和执行复用 mode/input/cwd 快照。Shell 选择由既有 session shell owner 固定，matcher 与 handler 复用同一 selection，不增加 per-call clone/freeze，也不假设运行中可切换 Git Bash/CMD。普通/Explore subagent 继承保护；workflow/script child 保持 YOLO，但不得降低 guarded 父任务模式。目录、失败语义及测试见根目录 docs/dangerous-command-approval-v1-plan.md。
+guarded 是独立权限模式，仅此模式对明确危险 Bash 命令增加用户单次确认，原模式不变。显式 approvalMode=user-once 贯穿 broker/event/投影；Hook 输入修改重判后仍需确认时使用新 requestId，审批和执行复用 mode/input/cwd 快照。Shell 选择由既有 session shell owner 固定，matcher 与 handler 复用同一 selection，不增加 per-call clone/freeze，也不假设运行中可切换 Git Bash/CMD。普通/Explore subagent 继承保护；workflow/script child 保持 YOLO，但不得降低 guarded 父任务模式。目录、失败语义及测试见根目录 docs/上游文档/dangerous-command-approval-v1-plan.md。
 
 broker 对 `userInteraction` 请求返回的答案虽然通过 `modifiedInput` 传递，但只完成本次问答，不重新判权；用途来自原权限决定，应答来源来自 responder race。Hook 改写仍走重判，答案仍走原 schema/handler 校验，不新增 UI 或传输层状态。
 
@@ -1756,7 +1756,7 @@ Browser use 虽由 `js` REPL 驱动，但其 capability manifest、模型文档�
 - 模型代码的 import 因此只支持 `node:*` 内置模块与基于 skill root 的绝对 `file://` URL，裸包名
   不解析。两个官方 SDK 的 bootstrap 本来就是这个形态。
   （2026-11-09 更正：此句只对动态 `import()` 成立。`require` 由 `createRequire(cwd)` 创建，裸包名从工作区
-  `node_modules` 解析；现行规则见根目录 `docs/mcp-stateless-node-repl.md` 的 `### js`。）
+  `node_modules` 解析；现行规则见根目录 `docs/上游文档/mcp-stateless-node-repl.md` 的 `### js`。）
 - 删除只作用于可执行路径。历史回放渲染仍依赖 `packages/shared/src/tool-identity.ts` 与
   `packages/ui/src/lib/nodeReplToolDisplay.ts` 里的名称映射：那两处只读取历史 transcript 里的
   toolName，与当前 `tools/list` 无关，删掉会让旧会话的调用块退化成 unknown fallback renderer。
@@ -1764,7 +1764,7 @@ Browser use 虽由 `js` REPL 驱动，但其 capability manifest、模型文档�
 - Node REPL MCP server 通过 `@zcode/core/repl` 复用执行引擎，browser client 通过
   `@zcode/core/browser-client` 接入；禁止从 core 总入口打入 Agent、Bash 注册表和工作流编译器。
   App、普通 CLI、SEA 保留现有 plugin-host 适配与工具合同，构建依赖图和真实 bundle 握手/执行
-  共同验证该边界，详见根目录 `docs/browser-use/browser-use-plugin-runtime-boundary.md`。
+  共同验证该边界，详见根目录 `docs/上游文档/browser-use/browser-use-plugin-runtime-boundary.md`。
 - plugin-host 在 CLI main 中先于通用 Agent runner 和 Provider 模块导入分流；保留环境清理、
   SEA 工具准备、broker 鉴权、argv 与退出合同，禁止把插件参数当作 Agent 配置参数。
 - MCP server 的 JS schema、结果元数据和 browser broker 协议经各自公共子入口导入，
@@ -1941,7 +1941,7 @@ Browser use 虽由 `js` REPL 驱动，但其 capability manifest、模型文档�
   ZCode 的适配差异，不能让模型看到一个代码无法兑现的工具承诺。
 - Bash embedded search 使用的原生 `bfs` / `ugrep` / `rg` 属于 tool runtime contract。调整其版本、
   构建参数、静态依赖或分发路径时，必须同步更新
-  [`embedded-search-native-build.md`](../../../../../../docs/runtime-tools/embedded-search-native-build.md)，
+  [`embedded-search-native-build.md`](../../../../../../docs/上游文档/runtime-tools/embedded-search-native-build.md)，
   并从真实 Bash tool entry 的 handler 进入 execution adapter，用真实产物 E2E 覆盖固定前置参数、stdin、退出码、提前关闭管道、matcher 覆盖、特殊参数绕行和压缩/archive 搜索；
   默认 Bash prelude 必须直接执行原生程序，`bfs` / `ugrep` 缺失时回退系统 `find` / `grep`，
   `rg` 只在 shell 缺少可执行命令时补随包实现；不能只用 mock 或退回 Node / WASM 到系统命令
@@ -2363,7 +2363,7 @@ history。重点检查：
 
 官方 CUA 的子 Agent 限制不是 prompt 约束，而是 provider-visible surface 与 producer
 execution backstop 的双层 tool 边界。实现细节和稳定错误见
-[`docs/cua/2026-08-18-subagent-computer-use-unavailable-spec.md`](../../../../../docs/cua/2026-08-18-subagent-computer-use-unavailable-spec.md)。
+[`docs/上游文档/cua/2026-08-18-subagent-computer-use-unavailable-spec.md`](../../../../../docs/cua/2026-08-18-subagent-computer-use-unavailable-spec.md)。
 
 - Core 必须使用 `computeOfficialCuaServerNames` 的 authority 结果，不得按 server/tool 字符串匹配。
 - wildcard child 过滤 borrowed MCP snapshot；explicit CUA server/tool/selector/Skill 在模型请求前失败。
@@ -2402,7 +2402,7 @@ execution backstop 的双层 tool 边界。实现细节和稳定错误见
 Host 当前 View/灰度经 policy 或创建参数控制 OffPeakPort 注入，工具默认选择由 Host 生成
 完整 ModelSelection。CLI 保留闲时 turn 的防递归标记/denylist，完成、拒绝、排队、抛错均恢复
 先前 activeOffPeakTaskId；继续传递 sharedContextRefs 与现行 modelExecution，不恢复旧
-turnRuntimeModel/overlay/模型还原接口。完整链路见仓库根 `docs/off-peak-task/tech-design.md` §4.7。
+turnRuntimeModel/overlay/模型还原接口。完整链路见仓库根 `docs/上游文档/off-peak-task/tech-design.md` §4.7。
 
 ## Todo104：模型媒体能力字段统一
 
@@ -2438,7 +2438,7 @@ SendMessage / RespondToCoordinator 的来源呈现遵循 `../loop/turn-steering.
 ```
 
 只改权限判定与两处播种、一处撤销；工具 schema、输出、事件、UI 投影、服务端修订门零改动。
-ResumeWorkflowRun / resume 重臂不播种。决策记录见仓库根 `docs/dynamic-workflow/launch.md` 追记 2026-09-13。
+ResumeWorkflowRun / resume 重臂不播种。决策记录见仓库根 `docs/上游文档/dynamic-workflow/launch.md` 追记 2026-09-13。
 
 ## GetWorkflowRun 的情势截面（2026-09-17）
 
@@ -2448,7 +2448,7 @@ dwf_event / dwf_node / dwf_actor
   -> DynamicWorkflowRunDetail{phases?, subagents, health, logTail[].at?}
   -> core handler：Date.now() 一次 -> generatedAt；逐字段搬 -> summary（确定性拼装）
   -> runtimeOutputSchema（strict，phases ≤ 32 / subagents ≤ 64 + subagentsTruncated）
-  -> formatModelContent（纯函数 (output) => text，块序见 docs/dynamic-workflow/launch.md）
+  -> formatModelContent（纯函数 (output) => text，块序见 docs/上游文档/dynamic-workflow/launch.md）
   -> createToolResultDisplay -> get_workflow_run 卡（contracts + packages/shared 两侧 strict）
 ```
 
@@ -2459,10 +2459,10 @@ dwf_event / dwf_node / dwf_actor
 两侧 display schema 的成员与枚举必须同步。**同步失败的代价曾被本文件写轻过**：2026-09-21 之前，
 渲染端把整帧拒掉、恢复阶梯在同一份内容上重试、会话停在 `fault.subscription.recoveryFailed` 且永不
 自愈——不是「工具卡退化成文本」。自 2026-09-21 起 v4 信封用 `.optional().catch(undefined)` 承载
-display，读不懂的载荷被丢掉、帧照常交付，「退化成文本」才真正成立（`docs/v4-refactor/10-protocol-spec.md`
+display，读不懂的载荷被丢掉、帧照常交付，「退化成文本」才真正成立（`docs/上游文档/v4-refactor/10-protocol-spec.md`
 §4.4.5）。但兜底只保护带该修复的客户端：对更早发布的客户端仍是整帧被拒，所以**加字段前先看镜像**
 这条规矩不变。
-决策与块序见仓库根 `docs/dynamic-workflow/launch.md` 的「`GetWorkflowRun`」与「Their cards」。
+决策与块序见仓库根 `docs/上游文档/dynamic-workflow/launch.md` 的「`GetWorkflowRun`」与「Their cards」。
 
 ## workflow 草稿目录的写入免确认（2026-09-18）
 
@@ -2480,7 +2480,7 @@ ruleId `tool.workflowDraft.preapproved`；判定在 `permission/workflow-draft-p
 位次与 WebFetch 预批同处：压不过项目 deny/ask，也压不过 plan（plan 仍拦下一切写入）；
 上下文没有 `workingDirectory` 时不生效。工具 schema、输出、事件、UI 投影零改动。
 合并 Guarded 后，首次判权和 Hook 改写重判均使用既有执行上下文中的 cwd，保留草稿预批及 Guarded 快照语义。
-决策记录见仓库根 `docs/dynamic-workflow/launch.md`「Script files」→「Editing a draft needs no approval」。
+决策记录见仓库根 `docs/上游文档/dynamic-workflow/launch.md`「Script files」→「Editing a draft needs no approval」。
 
 ### 草稿写入的执行点符号链接防护（ZP-20261110-04，2026-11-16）
 
@@ -2526,7 +2526,7 @@ contracts/tools/{create,amend,save}-workflow.ts、eval-workflow-snippet.ts
 display 载荷仍按正文行——转录面画的是正文。`AmendWorkflow` 的 `path` 提交在任何窗口之前经
 端口可选成员 `getScript` 比字节（与下一节沿用脚本读的是同一个成员），未改动且未同时改
 `max_concurrency` / `subagent_model` 即 `workflow_script_unchanged`（错误码 24）。UI/V4 投影、事件与输出形状零改动。
-决策记录见仓库根 `docs/dynamic-workflow/launch.md`「Script files」。
+决策记录见仓库根 `docs/上游文档/dynamic-workflow/launch.md`「Script files」。
 
 **内联草稿记作模型写过的文件**：`CreateWorkflow` / `AmendWorkflow` 的 handler 写完内联草稿后，经
 `handlers/workflow-draft-read-state.ts` 用 `fileSystemPort.stat` 取 mtime / size，往
@@ -2561,7 +2561,7 @@ UI 投影零改动。
 （prepareApproval 放行后由 handler 回诊断）。GUI「配置」（runtime 的 amendWorkflowRunSettings）
 对新 run 的脚本文件走同一条规则、同一段代码（`resolveKeptScriptFile`）。输出形状、display kind、权限判定（owner 规则不变）、事件与 v4 协议
 零改动；UI 只在 lineage 行多一句「脚本不变」（聊天卡读模型原始入参里 `script` 与 `path` **同时**缺席——`path`
-修订也不带 `script`，却是改过的脚本；确认窗读回填的 flag）。决策见仓库根 `docs/dynamic-workflow/launch.md`「Keeping the predecessor's script」。
+修订也不带 `script`，却是改过的脚本；确认窗读回填的 flag）。决策见仓库根 `docs/上游文档/dynamic-workflow/launch.md`「Keeping the predecessor's script」。
 
 ## AmendWorkflow 只改并发即就地生效（2026-09-19）
 
@@ -2636,8 +2636,8 @@ UI/V4 投影：事件日志多一行「并发上限 8 → 2」；并发 chip 不
 `dynamic-workflow-run-settings.test.ts`（GUI 侧同一条路由）、
 `packages/shared/test/zcodeProtocol.test.ts` 与 reducer 用例的 `run-caps-changed`、
 `packages/ui/test/createWorkflowToolCallBlock.test.ts`、`workflowTurnDigests.test.ts`、
-`workflowRunSidePane.test.ts`、`workflowRunSettingsPopover.test.ts`（工具行、无卡、弹层措辞）。决策见仓库根 `docs/dynamic-workflow/concurrency.md`「Retuning a live run」与
-`docs/dynamic-workflow/launch.md`「Changing only the parallelism of a live run」。
+`workflowRunSidePane.test.ts`、`workflowRunSettingsPopover.test.ts`（工具行、无卡、弹层措辞）。决策见仓库根 `docs/上游文档/dynamic-workflow/concurrency.md`「Retuning a live run」与
+`docs/上游文档/dynamic-workflow/launch.md`「Changing only the parallelism of a live run」。
 
 ## 审批框完全访问（Todo158，实施契约）
 
@@ -2646,7 +2646,7 @@ V4 普通主任务审批可声明 fullAccess：同一 resolveInteraction 先取�
 队列各自保留 Plan；项目 ruleset/default、其他任务、用户问答与独立 workflow 确认不变。
 新投影声明自主模式选项；授权目标随同一事务写入当前会话、队列与回执。自主或完全访问实际提交成功时返回既有 `resolveInteraction.resolvedBy` 结果；未命中仍幂等成功但无授权证明。App 据此更新发起端项目的新会话权限偏好。项目归属读取失败不阻断审批。若同一 interaction 已保存另一模式，失败回执的结构化原因码标明已提交模式，UI 只允许按该模式显式重试；失败回执本身不更新 Recent。
 完整提交、失败恢复、兼容与 PA158 回归清单见根目录
-`docs/working-memory/provider-refactor/steps/todo-158-permission-dialog-full-access-and-queued-mode.md`。
+`docs/上游文档/working-memory/provider-refactor/steps/todo-158-permission-dialog-full-access-and-queued-mode.md`。
 子代理请求通过父任务展示不意味着父 Runtime 拥有子 Runtime；未实现完整能力不得投放此选项。
 
 ### Todo158 失败收口与恢复修复（CR-01 / CR-02）
@@ -2677,7 +2677,7 @@ dwf_event（run-started + 每一世最后一条事件）
 `activeDurationMs` 的端口（引擎内存 journal、测试替身）按本世时长原样工作。口径变更的理由是
 resume 与修订各自重开一次进程内时钟，而同卡的 tokens 是整条 lineage 的——四小时的 run 修订一次
 之后报 12 秒。判据与「本世时长」的地板见根目录
-`docs/dynamic-workflow/transcript-and-notifications.md` 的「How long it took」。
+`docs/上游文档/dynamic-workflow/transcript-and-notifications.md` 的「How long it took」。
 
 `listRunLifeSpans` 不进引擎的 `JournalStorePort`（引擎不读时长），与 `listRuns` 一族同规地
 按能力探测接入，且**独立探测**、不并入 `supportsRunIntrospection` 的四条——缺它只让时长退回
@@ -2716,8 +2716,8 @@ readFileState 只留补回给模型的文件）；resume / rewind 重建历史�
 `core/tests/loaded-skills.test.ts`（成功 / 未完成 / 出错 / 别的技能 / 旧 `{name}` 形 / compaction 后）、
 `core/tests/workflow-routing-hints.test.ts`（路由信号 + 每家字符预算 + 无 facade）、
 `core/tests/create-workflow-tool.test.ts` 与 `amend-workflow-permission.test.ts`、`saved-workflow-tools.test.ts`
-的描述钉子改指技能。决策见仓库根 `docs/dynamic-workflow/authoring.md`「The authoring surface」→「The skill
-gate」与 `docs/dynamic-workflow/launch.md`「When the model may call it」「What the model is told」。
+的描述钉子改指技能。决策见仓库根 `docs/上游文档/dynamic-workflow/authoring.md`「The authoring surface」→「The skill
+gate」与 `docs/上游文档/dynamic-workflow/launch.md`「When the model may call it」「What the model is told」。
 
 ## 工作流 facade 的流水线原语 channel / future（2026-09-22）
 
@@ -2736,7 +2736,7 @@ gate」与 `docs/dynamic-workflow/launch.md`「When the model may call it」「W
 ```
 
 工具的 schema、权限、事件、v4 协议与 UI 零改动；变的是四个创作工具接受的脚本语言（facade）与沙箱
-的失败形态。决策见仓库根 `docs/dynamic-workflow/authoring.md`「Streams: `channel` and `future`」，分析器
+的失败形态。决策见仓库根 `docs/上游文档/dynamic-workflow/authoring.md`「Streams: `channel` and `future`」，分析器
 侧见 `packages/dynamic-workflow/docs/analysis.md`「Phases」与「Heap writes」。测试：
 `dynamic-workflow/tests/streams.test.ts`（编译 / 9001 / 数据边 / strand / 站点阶段表）、
 `tests/engine/site-phases.test.ts`、`dynamic-workflow-runtime/tests/streams.test.ts`（真沙箱：投递、
@@ -2761,13 +2761,13 @@ Computer Use 收进 `node_repl` 后，`mcp__node_repl__js` 的 display 需要额
 - 三处 strict schema 必须同集：contracts 的 `toolResultDisplayPayloadSchema`、shared 的
   `toolCallDisplaySchema`，以及 `toProtocolToolCallDisplay` 的放行名单（`node_repl_images`
   已在名单内，扩字段不需要改它）。
-- 完整展示合同见 `docs/cua/cua-tool-app-identity-summary.md`「node_repl 时代的身份来源」。
+- 完整展示合同见 `docs/上游文档/cua/cua-tool-app-identity-summary.md`「node_repl 时代的身份来源」。
 
 ## 动态工作流工具面的按需注册（onDemand）
 
 灰度 mode `onDemand` 不再折叠成 `alwaysOn`：十个工作流工具（与 Agent / Task 描述里那行
 CreateWorkflow）推迟到会话第一次真的要用到它们时才注册；`/workflow` 目录项、技能、自动化页 tab 与
-Resume 入口在两种模式下都在。决策与验收见仓库根 `docs/dynamic-workflow/launch.md`「On demand:
+Resume 入口在两种模式下都在。决策与验收见仓库根 `docs/上游文档/dynamic-workflow/launch.md`「On demand:
 activation」（DWG-09 ～ DWG-13）。链路：
 
 - **协议**：`dynamicWorkflowMode` 与 `dynamicWorkflowEnabled` 同行——shared 的
@@ -2825,14 +2825,14 @@ core：`ToolEntry.applyInputAdjustments?`、`ToolExecutionContext.inputAdjustmen
 `tool/executor/permission-input-adjustments.ts`，两个工具共用 `handlers/workflow-settings-adjustment.ts`。
 Deny、Refine、PermissionRequest hook 胜出、legacy v3、TUI / headless 自动放行都不带调整。工具输出形状、
 display kind、事件、journal、v4 协议 schema 零改动（`answer.content` 早已是 `record<string, unknown>`）。
-决策与文案见仓库根 `docs/dynamic-workflow/launch.md`「Adjusting the settings in the window」与
-`docs/dynamic-workflow/presentation.md`「The confirmation window」。
+决策与文案见仓库根 `docs/上游文档/dynamic-workflow/launch.md`「Adjusting the settings in the window」与
+`docs/上游文档/dynamic-workflow/presentation.md`「The confirmation window」。
 
 ## 独立 CLI 的 `--workflow-mode`（2026-09-23）
 
 TUI 与 headless（`--prompt`、`--target`）没有 Host 下发灰度 mode，改由进程参数
 `--workflow-mode disabled|onDemand|alwaysOn` 决定十个工作流工具的注册面，**缺省 `disabled`**。决策与验收见
-仓库根 `docs/dynamic-workflow/launch.md`「The standalone CLI: `--workflow-mode`」（DWG-14 ～ DWG-17），参数
+仓库根 `docs/上游文档/dynamic-workflow/launch.md`「The standalone CLI: `--workflow-mode`」（DWG-14 ～ DWG-17），参数
 契约见 `commands.md`。链路：
 
 - **CLI 入口**（`cli/src/workflow-mode.ts`）：`run.ts` 解析并校验取值与作用域（`app-server`/`agent-server`
@@ -2879,13 +2879,13 @@ botGroupSource 仅表达单条输入来源，不是调用前提；Host 唯一绑
 
 ## Agent 官方插件发现与确认安装
 
-`SearchPlugins` / `SuggestPluginInstall` 经 contracts -> Core handler -> 注入的 PluginDiscoveryPort -> Bootstrap 官方目录/安装适配器；V4 pluginInstall 专用交互由 CLI 发出，桌面/手机通过 resolveInteraction 回应。UI 仅提交选择，安装继续复用 storage lock、内置恢复和 User/Workspace 启用原语。运行时是否向模型开放这两个工具取决于本次输入的可信 attachment；不从 SessionEntry 或其他订阅继承。旧订阅收到可解析的快照和增量；确认命令还要校验本连接能力。工具内部显式确认合同绕过重复通用弹窗，但 project deny/ask 和 plan 限制保留；yolo 也必须点击卡片，绝不套用 AskUserQuestion 自动结束。SearchPlugins 对官方候选使用 BM25，ToolSearch 保持原有排序。两个工具均为 deferred（`shouldDefer`），经 ToolSearch 按需加载；Session-specific guidance 暂不注入插件推荐提示。卡片实际写入后请求同一 session 安全重载：先落盘结果、排空已接纳工作，再通过现有生命周期控制器换代；旧工具结果不能把新实例标为插件 ready。连接能力逐轮校验，旧连接不会收到 pluginInstall 帧。详见 docs/plugins/agent-plugin-discovery.md。
+`SearchPlugins` / `SuggestPluginInstall` 经 contracts -> Core handler -> 注入的 PluginDiscoveryPort -> Bootstrap 官方目录/安装适配器；V4 pluginInstall 专用交互由 CLI 发出，桌面/手机通过 resolveInteraction 回应。UI 仅提交选择，安装继续复用 storage lock、内置恢复和 User/Workspace 启用原语。运行时是否向模型开放这两个工具取决于本次输入的可信 attachment；不从 SessionEntry 或其他订阅继承。旧订阅收到可解析的快照和增量；确认命令还要校验本连接能力。工具内部显式确认合同绕过重复通用弹窗，但 project deny/ask 和 plan 限制保留；yolo 也必须点击卡片，绝不套用 AskUserQuestion 自动结束。SearchPlugins 对官方候选使用 BM25，ToolSearch 保持原有排序。两个工具均为 deferred（`shouldDefer`），经 ToolSearch 按需加载；Session-specific guidance 暂不注入插件推荐提示。卡片实际写入后请求同一 session 安全重载：先落盘结果、排空已接纳工作，再通过现有生命周期控制器换代；旧工具结果不能把新实例标为插件 ready。连接能力逐轮校验，旧连接不会收到 pluginInstall 帧。详见 docs/上游文档/plugins/agent-plugin-discovery.md。
 
 ## 脚本为每个子代理点名模型（2026-09-26）
 
 persona 可以点名子代理跑在哪个模型上：`agent(name, { model: "GLM-5.3-Flash" })`，或先用 facade 的
 `model("…")` 声明成 `ModelRef` 再在运行期挑一个（路由）。决策与文案见仓库根
-`docs/dynamic-workflow/authoring.md`「Choosing a model per subagent」、`docs/dynamic-workflow/launch.md`
+`docs/上游文档/dynamic-workflow/authoring.md`「Choosing a model per subagent」、`docs/上游文档/dynamic-workflow/launch.md`
 「Models the script names」，优先级见 `apps/zcode-cli/packages/dynamic-workflow/docs/execution-engine.md`
 「Subagent sessions」。链路：
 
@@ -2922,9 +2922,9 @@ persona 可以点名子代理跑在哪个模型上：`agent(name, { model: "GLM-
 
 脚本可以留一个**类型化的空洞**：`await hole<Plan>("决定分组", `…${survey.slowest}…`)`。运行到这里，这一支停驻，
 主代理在会话里写出一段代码补上（同一调用加上 `async () => {…}` 作第三实参），那段代码在留白**所在的词法作用域**里
-编译、运行。决策与文案见仓库根 `docs/dynamic-workflow/authoring.md`「Holes: `hole<T>()`」、
-`docs/dynamic-workflow/launch.md`「The `FillWorkflowHole` tool」、`docs/dynamic-workflow/transcript-and-notifications.md`
-（`hole` 通知）、`docs/dynamic-workflow/presentation.md`「Holes on the timeline」；分析规则见
+编译、运行。决策与文案见仓库根 `docs/上游文档/dynamic-workflow/authoring.md`「Holes: `hole<T>()`」、
+`docs/上游文档/dynamic-workflow/launch.md`「The `FillWorkflowHole` tool」、`docs/上游文档/dynamic-workflow/transcript-and-notifications.md`
+（`hole` 通知）、`docs/上游文档/dynamic-workflow/presentation.md`「Holes on the timeline」；分析规则见
 `packages/dynamic-workflow/docs/analysis.md`「Sites」（Hole sites）；引擎侧见
 `packages/dynamic-workflow/docs/execution-engine.md`「Holes」。链路：
 
@@ -2986,7 +2986,7 @@ persona 可以点名子代理跑在哪个模型上：`agent(name, { model: "GLM-
 
 `Skill` 加载 `dynamic-workflows` 时上限是 200 000 字节（`WORKFLOW_SKILL_MAX_BYTES`），其余技能仍是 100 000
 （`MAX_SKILL_BYTES`），都在 `core/src/tool/handlers/skill.ts`。起因：这份技能从 2026-09-22 起一直贴在 100 000
-上，每加一个功能都得先删掉已有的指导。决策与代价见仓库根 `docs/dynamic-workflow/authoring.md`「The skill」。
+上，每加一个功能都得先删掉已有的指导。决策与代价见仓库根 `docs/上游文档/dynamic-workflow/authoring.md`「The skill」。
 
 - 判据是请求里的技能名，与技能门（`workflow-skill-gate.ts` / `agent/loaded-skills.ts`）认的是同一个名字；
   同名的用户或项目技能会遮住内置那份，也拿到这个上限。
@@ -3031,7 +3031,7 @@ interrupted result。修复不改变工具 schema、权限、执行时机、协�
 2026-10-09 子代理模型的 provider 边界：`subagent_model` 与脚本 `model` 名字的解析（core `model-reference.ts`）
 不再让裸 `modelId` 落到会话 provider 以外的条目上——裸名只在当前 provider 下找，只在别处有即
 `other_provider` 业务失败并列出全称；跨 provider 只有全称一种写法，而技能、两个工具的字段描述与
-`docs/dynamic-workflow/launch.md`「`subagent_model`」都改为：绝不自行把子代理换到用户没点名的另一个
+`docs/上游文档/dynamic-workflow/launch.md`「`subagent_model`」都改为：绝不自行把子代理换到用户没点名的另一个
 provider 的模型上。起因是主代理照技能示例自选「轻量」模型，把子代理送去了另一张账单。目录无
 `current` 条目时保持旧的「唯一就取、多个即 ambiguous」。全称仍能跨 provider，所以权限补上一道：
 `AmendWorkflow` 的 resolveInput 最后一步（绑定表落定之后）算出 `predecessor.introduces_providers`——
@@ -3052,7 +3052,7 @@ ToolEntry 的 MCP pluginId 在执行准入时捕获，沿工具成功/失败事�
 不依赖 conversation 订阅或工具卡片挂载。复用已校验的 display.ui 和投影输入；失败、取消、
 MCP isError 和历史 hydration 不触发创建。工具执行、权限、原始结果和持久化不变；
 手机 replayable 不消费创建副作用。测试覆盖无订阅实时结果、重复事件、历史恢复、后台建页与返回复用。
-宿主执行/保留规则见根目录 `docs/plugin-ui-background-execution.md`。
+宿主执行/保留规则见根目录 `docs/上游文档/plugin-ui-background-execution.md`。
 
 ### 文档插件多窗口视图修复（2026-10-16）
 
@@ -3088,7 +3088,7 @@ Browser js → BrowserControlPort → protocol broker 登记已校验路由 → 
 
 node_repl browser-client → protocol broker → 已有 browserExecute 反向协议 → Host → Main owner。
 声明 controlScopes 能力的后端首次使用前建立实例级作用域，内部 openScope/releaseScope 不暴露为模型工具。
-业务命令与模型结果格式不变；作用域的准入、关闭屏障和重试契约见根 docs/session-task-restart.md。
+业务命令与模型结果格式不变；作用域的准入、关闭屏障和重试契约见根 docs/上游文档/session-task-restart.md。
 
 Browser control scope 的 admission 失败可由下一次业务请求用原 ID 重试；未知结果保留释放责任，
 只清除失败 flight。关闭优先于新 admission，不自动重放业务命令。Host ambient 无实例 ID 的
@@ -3096,15 +3096,15 @@ Browser control scope 的 admission 失败可由下一次业务请求用原 ID �
 
 ### 默认安装并在当前工作区启用
 
-推荐候选 → `install/workspace` 确认卡片 → 同一插件存储锁内安装并写当前工作区启用 → 校验有效启用态 → 现有安全重载。已安装时仅启用，不改用户级显式禁用及其他工作区覆盖。旧 `install/user` 确认不能被升级授权；失败不冒充已就绪。规格见根 docs/plugins/agent-plugin-discovery.md。
+推荐候选 → `install/workspace` 确认卡片 → 同一插件存储锁内安装并写当前工作区启用 → 校验有效启用态 → 现有安全重载。已安装时仅启用，不改用户级显式禁用及其他工作区覆盖。旧 `install/user` 确认不能被升级授权；失败不冒充已就绪。规格见根 docs/上游文档/plugins/agent-plugin-discovery.md。
 
 ### 插件推荐业务埋点事实
 
-工具 schema、权限、结果与 V4 投影不变。v4-gateway 对每个 live 事件额外调用 `PluginDiscoveryFactNormalizer`（conversation-telemetry-facts.ts）：`SearchPlugins` 终态、`PluginInstallRequested`、`PluginInstallResolved`、用户确认后的 `SuggestPluginInstall` 终态各归一为一条 `plugin.discovery` 事实，只带 phase、plugin_id、动作、结果、结果数、决策与耗时，不带查询词、理由或输出正文。桌面 Host 单点上报，见根 docs/monitoring/plugin-lifecycle-telemetry.md「Agent 推荐链路」。
+工具 schema、权限、结果与 V4 投影不变。v4-gateway 对每个 live 事件额外调用 `PluginDiscoveryFactNormalizer`（conversation-telemetry-facts.ts）：`SearchPlugins` 终态、`PluginInstallRequested`、`PluginInstallResolved`、用户确认后的 `SuggestPluginInstall` 终态各归一为一条 `plugin.discovery` 事实，只带 phase、plugin_id、动作、结果、结果数、决策与耗时，不带查询词、理由或输出正文。桌面 Host 单点上报，见根 docs/上游文档/monitoring/plugin-lifecycle-telemetry.md「Agent 推荐链路」。
 
 ### 插件推荐多语言载荷边界
 
-官方目录 → 共享翻译表裁剪器 → 推荐候选 → 安装交互 → 共享 schema 校验 → 持久化与 V4 投影。名称和描述分别限制语言数量、键/文本长度及 JSON UTF-8 字节数；优先保留全部支持的界面语言与默认文本。协议采用同一组上限，超限原始字段不得进入交互事件；确认、启用和自动 reload 不变。见根 docs/plugins/agent-plugin-discovery.md「多语言载荷边界」。
+官方目录 → 共享翻译表裁剪器 → 推荐候选 → 安装交互 → 共享 schema 校验 → 持久化与 V4 投影。名称和描述分别限制语言数量、键/文本长度及 JSON UTF-8 字节数；优先保留全部支持的界面语言与默认文本。协议采用同一组上限，超限原始字段不得进入交互事件；确认、启用和自动 reload 不变。见根 docs/上游文档/plugins/agent-plugin-discovery.md「多语言载荷边界」。
 
 ### 草稿 MCP UI 会话清理
 
@@ -3119,7 +3119,7 @@ Bash 返回 resolvedCwd → 父 runtime 更新执行 cwd → Agent 创建 child 
 stdio stderr → adapter 有界缓冲与脱敏 → 已有 `McpServerStatus.error` → `mcp/list` → 设置详情。
 连接失败在传输错误后附带最近 stderr，去除 ANSI；HTTP/SSE 不附带 stdio 信息。
 界面处理建议只按已有 `failureKind` 国际化，不按错误文本分流；`tools/call`、工具结果、
-权限、重试和错误分类不变。展示契约见根 `docs/settings-mcp-list.md`，CLI 回归在
+权限、重试和错误分类不变。展示契约见根 `docs/上游文档/settings-mcp-list.md`，CLI 回归在
 `packages/adapters/tests/mcp.test.ts`，App 使用候选 E2E，不恢复业务单测。
 
 ## MCP App 授权失败的错误类型（2026-11-05）
@@ -3143,7 +3143,7 @@ stdio stderr → adapter 有界缓冲与脱敏 → 已有 `McpServerStatus.error
 
 ## Bash 摘要描述（2026-11-04）
 
-已有可选 input.description 经 V4 input 原样进入 UI；执行摘要优先显示非空描述，缺失时显示命令。独立行、组内子项与活动组头共用 Execute renderer；展开后摘要继续显示非空 description，详情保留命令和输出；权限详情保持实际命令。只修改 UI 展示，不改 schema、执行、权限、事件或持久化。验收见根 docs/ui/tool-display-rendering.md 的 Bash 调用描述与浏览器分组候选。
+已有可选 input.description 经 V4 input 原样进入 UI；执行摘要优先显示非空描述，缺失时显示命令。独立行、组内子项与活动组头共用 Execute renderer；展开后摘要继续显示非空 description，详情保留命令和输出；权限详情保持实际命令。只修改 UI 展示，不改 schema、执行、权限、事件或持久化。验收见根 docs/上游文档/ui/tool-display-rendering.md 的 Bash 调用描述与浏览器分组候选。
 
 ## Bash 硬超时结果（2026-11-12）
 
@@ -3195,7 +3195,7 @@ Plan 放行、Build 免审批、Memory Agent 可执行、前缀授权可省略�
 - workflow 子会话（`taskType: "workflow_child"`，例如 `/expert` 的节点）固定按关闭运行：节点只读一次回合的回复，
   后台子代理之后的完成通知没有读取方。
 - `zcode -p`、`--target` 与 `-p "/goal …"`、`-p "/expert …"` 都在后台工作结束前不退出，不论开关取值，规则见根目录
-  `docs/dynamic-workflow/launch.md`「Headless runs」。
+  `docs/上游文档/dynamic-workflow/launch.md`「Headless runs」。
 - 缓存：开启时 tools 段字节变化，升级后每个主会话第一次请求缓存失效一次；子代理没有 Agent 工具，tools 段不变。
   已发送的历史（前台 hand-back）按 `metadata.modelContent` 原样重放，不改写。
 - 规则见 [07-subagent.md](07-subagent.md)「ZCode 当前实现」。
@@ -3235,7 +3235,7 @@ Goal、Todo 仍按 session 常驻。Activity 使用 activitySummaryDismissed 作
 Workflow actor 不重复计入独立 Subagent。预览裁剪不影响总数；冷恢复从完整 child 种子
 及 journal 事件重建，索引与投影原子提交，重复／旧 run sequence 不累加。
 消费侧不缓存计数；桌面 continuous、手机 replayable 使用同一字段。细则见
-根 `docs/ui/chat-summary-panel.md`。
+根 `docs/上游文档/ui/chat-summary-panel.md`。
 
 Activity 冷恢复补充：合成结算显式标识来源，不预占真实 journal sequence；真实事件去重只由真实事件推进。摘要查询失败由 V4 bridge 隔离并记 warn，完整数设为 null，保留可用历史及 live buffer；完整种子恢复前不将部分投影伪装成完整计数。工具执行、权限与数据库结构不变。
 
@@ -3260,7 +3260,7 @@ Bash / 任意外部工具的完整写入归因不在本次范围。子 Agent 在
 
 ## Activity 当前批次计数（2026-11-19）
 
-工具输入输出、权限和事件不变；V4 completedActivityCount 改为当前批次独立 child/Workflow 成功数，复用 activityAvatarDismissed 排除历史；空轮保留，首次新活动开始才切换。UI 合并本批 Bash 成功和失败显示已结束数；停止只在详情。完整索引及冷恢复保证预览裁剪不改变成功数；边界与计数同事务发布，详见 docs/ui/chat-summary-panel.md。
+工具输入输出、权限和事件不变；V4 completedActivityCount 改为当前批次独立 child/Workflow 成功数，复用 activityAvatarDismissed 排除历史；空轮保留，首次新活动开始才切换。UI 合并本批 Bash 成功和失败显示已结束数；停止只在详情。完整索引及冷恢复保证预览裁剪不改变成功数；边界与计数同事务发布，详见 docs/上游文档/ui/chat-summary-panel.md。
 
 SendMessage 恢复活动的冷路径读取持久化的成功 resumed_background 回执（固定工具输出契约）；排队、steered、失败和仅开始调用均不推进批次。原因：SubagentSpawned 是仅内存事件，重启或编辑重建不能依赖它。
 

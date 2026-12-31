@@ -43,19 +43,19 @@ These screenshots show a differential-equation learning example in the English U
 
 Ask, "Draw a differential equation for me. I am learning and want to understand it quickly." The Agent draws the concepts, solution steps, and slope field on an Excalidraw canvas. The explanation and canvas appear side by side; shapes and text remain editable, and the document can be saved and exported.
 
-![Conversation beside an Excalidraw canvas explaining differential equations with concept comparisons, a slope field, and solution steps](docs/images/ui-plugins/excalidraw-canvas-en.png)
+![Conversation beside an Excalidraw canvas explaining differential equations with concept comparisons, a slope field, and solution steps](docs/上游文档/images/ui-plugins/excalidraw-canvas-en.png)
 
 **2. Reference a selection to focus the conversation**
 
 Select the slope-field elements, open the context menu, and choose **Reference selection in chat**. The plugin adds information about those elements to the conversation context so the user can discuss a specific part of the diagram.
 
-<img src="docs/images/ui-plugins/excalidraw-reference-selection-en.png" alt="Excalidraw context menu offering to reference the 101 selected slope-field elements in the conversation" width="520" />
+<img src="docs/上游文档/images/ui-plugins/excalidraw-reference-selection-en.png" alt="Excalidraw context menu offering to reference the 101 selected slope-field elements in the conversation" width="520" />
 
 **3. Ask a follow-up with the selected context**
 
 Once **Plugin context** appears in the composer, type "What does the direction of the arrows mean?" and send the message. Referencing a selection first adds pending context; when the user sends the question, the Agent receives both the question and the selection information to identify the relevant part of the canvas.
 
-<img src="docs/images/ui-plugins/excalidraw-context-question-en.png" alt="Message composer with plugin context and the pending question: What does the direction of the arrows mean?" width="720" />
+<img src="docs/上游文档/images/ui-plugins/excalidraw-context-question-en.png" alt="Message composer with plugin context and the pending question: What does the direction of the arrows mean?" width="720" />
 
 ### Five-Minute Demo
 
@@ -112,17 +112,17 @@ These screenshots show a generated capability demo in Chinese. Its tabs and cont
 
 | Components and content                                                                                                                                                                                   | Controls and calculations                                                                                                                                                                                |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a href="docs/images/gen-ui/components.png"><img src="docs/images/gen-ui/components.png" alt="Summary cards, badges, progress, an API table, and icons in a generated component demo" width="420" /></a> | <a href="docs/images/gen-ui/controls.png"><img src="docs/images/gen-ui/controls.png" alt="Growth-rate slider, compound-growth toggle, baseline option, and a corresponding bar chart" width="420" /></a> |
+| <a href="docs/上游文档/images/gen-ui/components.png"><img src="docs/上游文档/images/gen-ui/components.png" alt="Summary cards, badges, progress, an API table, and icons in a generated component demo" width="420" /></a> | <a href="docs/上游文档/images/gen-ui/controls.png"><img src="docs/上游文档/images/gen-ui/controls.png" alt="Growth-rate slider, compound-growth toggle, baseline option, and a corresponding bar chart" width="420" /></a> |
 | Organize an answer into a browsable panel with summary cards, progress, tables, and icons.                                                                                                               | Compare calculated results by changing the growth rate, compound-growth toggle, and baseline option.                                                                                                     |
 
 | Charts and comparisons                                                                                                                                                           | Calendar and schedule                                                                                                                                                                             |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a href="docs/images/gen-ui/charts.png"><img src="docs/images/gen-ui/charts.png" alt="P50 and P95 response-time lines and percentile bars using example data" width="420" /></a> | <a href="docs/images/gen-ui/calendar.png"><img src="docs/images/gen-ui/calendar.png" alt="Calendar component showing example events through the day and a current-time marker" width="420" /></a> |
+| <a href="docs/上游文档/images/gen-ui/charts.png"><img src="docs/上游文档/images/gen-ui/charts.png" alt="P50 and P95 response-time lines and percentile bars using example data" width="420" /></a> | <a href="docs/上游文档/images/gen-ui/calendar.png"><img src="docs/上游文档/images/gen-ui/calendar.png" alt="Calendar component showing example events through the day and a current-time marker" width="420" /></a> |
 | Compare P50 / P95 trends with lines and percentiles with bars. The charts use example data.                                                                                      | `viz-calendar` lays out events by time and supports viewing their details. This is a schedule demo within the page.                                                                               |
 
 | State and follow-ups                                                                                                                                                                                        | Design previews and adjustments                                                                                                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a href="docs/images/gen-ui/state.png"><img src="docs/images/gen-ui/state.png" alt="Preference, parameter, and restore controls with a pending modelContent and privateContent snapshot" width="420" /></a> | <a href="docs/images/gen-ui/design.png"><img src="docs/images/gen-ui/design.png" alt="A music-player design in a carousel, showing the minimal option among three variants" width="420" /></a> |
+| <a href="docs/上游文档/images/gen-ui/state.png"><img src="docs/上游文档/images/gen-ui/state.png" alt="Preference, parameter, and restore controls with a pending modelContent and privateContent snapshot" width="420" /></a> | <a href="docs/上游文档/images/gen-ui/design.png"><img src="docs/上游文档/images/gen-ui/design.png" alt="A music-player design in a carousel, showing the minimal option among three variants" width="420" /></a> |
 | Organize preferences and parameters into a `modelContent` / `privateContent` snapshot. The view shows unsaved state; the page can save it and provide a button to ask a follow-up.                          | Use `viz-carousel` to compare player designs and Tweak to adjust styles. This is a UI prototype.                                                                                               |
 
 In a ZCode Desktop session that supports Gen UI, try requests like these. The Agent generates the controls and interactions for the task:
@@ -427,7 +427,7 @@ async function saveViewState(state: unknown) {
 
 The page HTML must provide the `<pre>` element used in the example. Real components should consume any `latestResult` already received when they mount. This code only handles communication; document saving still goes through the plugin server.
 
-The desktop app serves the page with `data-theme` already set on `<html>` (the current app theme, `light` or `dark`). Write theme styles against `data-theme` so the first frame before the handshake uses the right theme and a dark-themed app does not flash a light frame; after the handshake, `hostContext.theme` remains the source of truth. See [first-frame theme for plugin UI](docs/plugins/plugin-ui-initial-theme.md).
+The desktop app serves the page with `data-theme` already set on `<html>` (the current app theme, `light` or `dark`). Write theme styles against `data-theme` so the first frame before the handshake uses the right theme and a dark-themed app does not flash a light frame; after the handshake, `hostContext.theme` remains the source of truth. See [first-frame theme for plugin UI](docs/上游文档/plugins/plugin-ui-initial-theme.md).
 
 ## Platform, Data, and Capability Boundaries
 

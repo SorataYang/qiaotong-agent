@@ -4,7 +4,7 @@
 
 `Workflow` is a client-side built-in tool that starts a script workflow from the main model loop.
 It is now the **only** entry point for script workflows — the `/workflow run` and `/workflows`
-commands were removed on 2026-08-22 (`docs/dynamic-workflow/launch.md`). The tool accepts a
+commands were removed on 2026-08-22 (`docs/上游文档/dynamic-workflow/launch.md`). The tool accepts a
 self-contained workflow script, a named workflow, a script path, or a prior run id to resume.
 
 The model-visible description is derived from `workflow.md`. It must make explicit that the model

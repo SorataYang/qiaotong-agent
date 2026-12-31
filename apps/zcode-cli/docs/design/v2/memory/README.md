@@ -117,7 +117,7 @@ Settings 写入 memoryEnabled
   selection side chat 与 subagent 继承父 Runtime 已冻结的值，不再读 Settings。
 - 本地 workspace 与 R3 远端 workspace 分别由所在 Host 读取自己的 SettingService；
   Desktop 记忆页可选择设备，经 source-settings 修改远端开关，不同步本机值。
-  relay/main 不保存副本。见 `docs/remote/memory-settings.md`。
+  relay/main 不保存副本。见 `docs/上游文档/remote/memory-settings.md`。
 - `memoryEnabled=false` 时，该 Runtime 不创建 project/custom Memory root，不注入
   Main/custom Memory prompt，不运行 Recall、Extraction 或 Dream，也不产生任何
   Memory 专用模型请求。
@@ -494,7 +494,7 @@ Main-equivalent turn 后 fire-and-forget。默认前台答复不等待它。
 SSH/WSL/Docker 等 remote workspace 同样提取。remote CLI 运行在远端机器上，是执行 agent loop
 的一侧，不是只做展示和转发的瘦客户端；Extraction 与 Main turn 共用该 Runtime 的 model、
 fileSystemPort 与 sessionStore，结果写入远端的 Project Memory root。是否运行只由该设备的
-`memoryEnabled` 与上面的条件决定，见 `docs/remote/memory-settings.md`。
+`memoryEnabled` 与上面的条件决定，见 `docs/上游文档/remote/memory-settings.md`。
 
 默认 headless gate 必须早于 enabled-root 解析与 snapshot acquisition：
 

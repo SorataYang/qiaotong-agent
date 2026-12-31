@@ -161,7 +161,7 @@ test("current coverage audit stays consistent after App unit evidence retirement
   assert.deepEqual(report.errors, []);
 
   const matrix = await readFile(
-    join(REPO_ROOT, "docs/testing/conversation-session-e2e-coverage-matrix.md"),
+    join(REPO_ROOT, "docs/上游文档/testing/conversation-session-e2e-coverage-matrix.md"),
     "utf8",
   );
   // 修复原因：顶部退役说明不影响机器索引；按主路径审计的两字母缩写检查路径，避免已删业务单测仍被计数。
@@ -182,7 +182,7 @@ test("current coverage audit stays consistent after App unit evidence retirement
 
 test("VI03 keeps its retained CLI unit evidence with unambiguous full paths", async () => {
   const matrix = await readFile(
-    join(REPO_ROOT, "docs/testing/conversation-session-e2e-coverage-matrix.md"),
+    join(REPO_ROOT, "docs/上游文档/testing/conversation-session-e2e-coverage-matrix.md"),
     "utf8",
   );
   const row = matrix.split("\n").find((line) => /^\|\s*VI03\s*\|/.test(line));

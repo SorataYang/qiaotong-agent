@@ -11,4 +11,4 @@ admit 只登记首次出现或首次系统类型标记；独立加法表记录�
 防止重复刷新覆盖手动移出或迟到创建回包覆盖后续整理。登记状态不复制会话事实。
 所有写入提交后广播 state:task-groups；失败不广播，客户端沿用已接受结构并刷新。
 
-规格：docs/ui/task-grouped-view.md。桌面 continuous 与手机 replayable 复用同一组织 owner。
+规格：docs/上游文档/ui/task-grouped-view.md。桌面 continuous 与手机 replayable 复用同一组织 owner。

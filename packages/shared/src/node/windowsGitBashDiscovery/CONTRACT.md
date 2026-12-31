@@ -10,4 +10,4 @@
 - 安装线索读取失败可由下一个来源恢复；不存在有效候选时返回 undefined，不代替调用方决定 CMD 或用户选择的语义。
 - 测试注入文件检查及安装记录读取，避免宿主真实安装影响结果。非 Windows 返回 undefined，不执行这些 IO。
 
-完整发现顺序与覆盖边界见 [Shell spec](../../../../../docs/runtime-tools/bash-effective-shell-snapshot.md#解析规则)。
+完整发现顺序与覆盖边界见 [Shell spec](../../../../../docs/上游文档/runtime-tools/bash-effective-shell-snapshot.md#解析规则)。

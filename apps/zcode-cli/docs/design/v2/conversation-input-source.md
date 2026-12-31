@@ -15,7 +15,7 @@ CLI 内部形状在 `packages/contracts/src/interfaces/session.port.ts`（`TurnI
 | `pluginUi`  | `pluginId`、`toolCallId`                    | 插件 UI 经 `ui/message` 代用户发送                                                                                 |
 | `genUi`     | `path`、`title?`                            | 交互视图代用户发送                                                                                                 |
 | `session`   | `sessionId`、`title?`（`title` 只读旧数据） | App Host：模型跨会话发送时由 app-control 注入调用方会话                                                            |
-| `extension` | `pluginId`                                  | App Host：扩展网关代插件发送（[扩展宿主 §17.8](../../../../../docs/plugins/extension-host.md#178-可见标识与审计)） |
+| `extension` | `pluginId`                                  | App Host：扩展网关代插件发送（[扩展宿主 §17.8](../../../../../docs/上游文档/plugins/extension-host.md#178-可见标识与审计)） |
 
 - 每种都是 strict 对象：多一个字段或缺一个必填字段，整条命令按 `proto.invalidPayload` 拒绝。
 - `extension.pluginId` 是非空字符串，与 `pluginUi.pluginId` 同一取值规则。它来自扩展进程自报，只用于展示与归因，不是授权依据（扩展宿主 §7.3）。
@@ -97,8 +97,8 @@ App 发送带 `extension` 来源的命令之前，必须先确认能力位（`ZC
           没有逐行降级 → 整个 snapshot 被拒 → fault.subscription.contentRejected，会话打不开
 ```
 
-- 默认没有运行中的版本偏斜：本地 CLI 随 App 打包；远端 Source Server 默认只承诺同版本（`minCompatibleVersion` 缺省等于产品版本，见 [R3 远程架构](../../../../../docs/architecture/r3-source-server-remote-architecture.md)）；手机页面按 `app_version` 分目录发布（[Remote v4 静态部署](../../../../../docs/web-remote-control/remote-v4-static-deployment.md)）。
-- 逐行降级见 [04-sync 规则 13](../../../../../docs/v4-refactor/04-sync-and-recovery.md)。
+- 默认没有运行中的版本偏斜：本地 CLI 随 App 打包；远端 Source Server 默认只承诺同版本（`minCompatibleVersion` 缺省等于产品版本，见 [R3 远程架构](../../../../../docs/上游文档/architecture/r3-source-server-remote-architecture.md)）；手机页面按 `app_version` 分目录发布（[Remote v4 静态部署](../../../../../docs/web-remote-control/remote-v4-static-deployment.md)）。
+- 逐行降级见 [04-sync 规则 13](../../../../../docs/上游文档/v4-refactor/04-sync-and-recovery.md)。
 - 偏斜只在回退时出现：用户装回旧 App，旧 App 自带的旧 CLI 读新 CLI 写的历史。
 - 各位置的结果：
 

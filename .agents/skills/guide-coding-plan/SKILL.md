@@ -12,4 +12,4 @@ description: 修改 Coding Plan 的套餐、加油包购买入口、收银台或
 
 - 个人套餐低额度按剩余 10% 提醒，提醒不拦截发送；购买和支付结果的生命周期独立于对话横幅（2026-12-01）。为什么：用户确认沿用现有阈值，额度刷新导致横幅消失时不能一并关闭购买窗口。
 
-具体规则与验收范围见 [加油包规格](../../../docs/coding-plan/overseas-credits-pack-prototype.md)。
+具体规则与验收范围见 [加油包规格](../../../docs/上游文档/coding-plan/overseas-credits-pack-prototype.md)。

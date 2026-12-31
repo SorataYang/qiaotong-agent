@@ -14,7 +14,7 @@ Host 项目组织态的持久化升级。调用者持有 app SQLite 连接，CLI
 - settings 的 remote 条目只首次导入本机入口缓存，不能变成本机权威 project；普通启动不再导入。
 - 迁移依赖 sqlite-migrations 公共端口；内部文件不被 UI/其他服务直接导入。目录/备份位置与 logger 均由启动入口注入。
 
-App 控制创建与普通创建共用 `reserveCreatedTask` 的创建回执：会话 ID 由 Host 预留时按 `(workspace_key, client_id, command_id)` 分配并持久化。App 控制的 commandId 由调用者与 requestId 派生，重试复用同一回执。`findCreationReceipts` 只读按 `(client_id, command_id)` 查回执，不带 workspace，返回回执对应任务的 sessionId 与目录：App 控制在解析项目主目录之前先查它，命中则沿用首次的目录，ACK 丢失时也用它查回；不预留、不分配新 ID。回执指向的任务已不存在时报 `project.creation-task-missing`。`releaseReservedTask` 撤销尚无 CLI 事实的预留时一并删除该会话的创建回执（worktree 创建失败后的"放弃"/"不使用 worktree"，`docs/git/worktree.md` §3.5）；行已有 CLI 事实时不删除行也不删除回执，已清除任务的回执仍然保留。
+App 控制创建与普通创建共用 `reserveCreatedTask` 的创建回执：会话 ID 由 Host 预留时按 `(workspace_key, client_id, command_id)` 分配并持久化。App 控制的 commandId 由调用者与 requestId 派生，重试复用同一回执。`findCreationReceipts` 只读按 `(client_id, command_id)` 查回执，不带 workspace，返回回执对应任务的 sessionId 与目录：App 控制在解析项目主目录之前先查它，命中则沿用首次的目录，ACK 丢失时也用它查回；不预留、不分配新 ID。回执指向的任务已不存在时报 `project.creation-task-missing`。`releaseReservedTask` 撤销尚无 CLI 事实的预留时一并删除该会话的创建回执（worktree 创建失败后的"放弃"/"不使用 worktree"，`docs/上游文档/git/worktree.md` §3.5）；行已有 CLI 事实时不删除行也不删除回执，已清除任务的回执仍然保留。
 
 项目仓库的事务面：save/delete/move/reorder/reserveCreatedTask 不写 cli\_\* 列。列表与目录解析在同步 SQLite 读事务中完成，不跨 await。缺 root 移动需要 addMissingRoot=true；恢复必须同 host 且 roots 集合完全相同。项目唯一名称在写事务中分配。新建 task 归属只在未决定时提交，后续由 moveTask 显式变更。
 

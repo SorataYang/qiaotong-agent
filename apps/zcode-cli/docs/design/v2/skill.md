@@ -58,7 +58,7 @@
 
 ZCode skill 采用“两层加载”：
 
-1. **metadata discovery**：进程级实时 skill 目录扫描 skill roots，只把 name、description、source、scope、path、policy 等轻量信息进入 context。文件监听更新内存快照，每次普通输入准备只读快照，listing 只追加新增或变化的行；规则见根目录 `docs/skills-live-catalog.md`。
+1. **metadata discovery**：进程级实时 skill 目录扫描 skill roots，只把 name、description、source、scope、path、policy 等轻量信息进入 context。文件监听更新内存快照，每次普通输入准备只读快照，listing 只追加新增或变化的行；规则见根目录 `docs/上游文档/skills-live-catalog.md`。
 2. **content load**：模型显式调用 `Skill` tool 后，按会话快照解析名称，才读取对应 `SKILL.md` 正文并注入当前会话。
 
 这能同时满足 token 控制、权限可见、trace 可追踪和跨平台 I/O 收口。
@@ -84,12 +84,12 @@ ZCode skill 采用“两层加载”：
 - 读取正文。
 - 处理 symlink、权限错误、路径规范化、大小写差异和 max bytes。
 - 返回结构化 diagnostics。
-- 扫描失败分级：非插件来源的根下，单个直接子条目读不出来只跳过该条目，并记一条以该条目路径为 `path` 的 `skill_scan_failed`，同一根的其他 skill 照常加载。条目不是目录而报 ENOTDIR 的（例如指向普通文件的链接）属于常态缺失，跳过且不报诊断。根目录自身读不出来、或插件来源的根，仍是整根失败、一条根级诊断。实时目录采纳快照时，只对上次采纳的结果里没有的诊断记 warn。细则见根目录 `docs/skills-live-catalog.md`「唯一事实与时序」。
+- 扫描失败分级：非插件来源的根下，单个直接子条目读不出来只跳过该条目，并记一条以该条目路径为 `path` 的 `skill_scan_failed`，同一根的其他 skill 照常加载。条目不是目录而报 ENOTDIR 的（例如指向普通文件的链接）属于常态缺失，跳过且不报诊断。根目录自身读不出来、或插件来源的根，仍是整根失败、一条根级诊断。实时目录采纳快照时，只对上次采纳的结果里没有的诊断记 warn。细则见根目录 `docs/上游文档/skills-live-catalog.md`「唯一事实与时序」。
 
 `core` 增加 skill registry / manager：
 
 - 保存当前 session 的 skill metadata snapshot。
-- 供 `skills_listing` 收集器渲染可用 skill 列表（ContextBuilder 不再渲染，见根目录 `docs/skills-live-catalog.md`）。
+- 供 `skills_listing` 收集器渲染可用 skill 列表（ContextBuilder 不再渲染，见根目录 `docs/上游文档/skills-live-catalog.md`）。
 - 注册 `Skill` tool contract。
 - `Skill` tool 只通过 `SkillPort` 加载正文，不直接读文件。
 
@@ -169,7 +169,7 @@ Project discovery 使用 nearest-first 语义：先检查当前 working director
   候选目录在入口旁原地读取（Server 发行包 stage 在 `runtime/packages/bundled-skills`）；SEA
   按内容 hash 一次性解压到 `~/.zcode/cli/bundled-skills/<hash>/`。包内每个
   文件都是必需资产，缺一拒绝整包并告警。首个成员是 `dynamic-workflows`
-  （`docs/dynamic-workflow/authoring.md`）。
+  （`docs/上游文档/dynamic-workflow/authoring.md`）。
 - plugin-provided skill roots。
 
 Plugin-provided skill roots are defined by
@@ -198,7 +198,7 @@ P2 增加：
 
 ## Context 注入
 
-当前实现：列表作为 `skills_listing` 附件进入会话（不在 system prompt），首发为完整列表，之后只追加新增或内容变化的行，删除不通知；格式、指纹与持久化见根目录 `docs/skills-live-catalog.md`。下文为最初的规划格式。
+当前实现：列表作为 `skills_listing` 附件进入会话（不在 system prompt），首发为完整列表，之后只追加新增或内容变化的行，删除不通知；格式、指纹与持久化见根目录 `docs/上游文档/skills-live-catalog.md`。下文为最初的规划格式。
 
 ContextBuilder 增加 `Skills` section，位于 user/project context 之后。工具说明不再作为
 ContextBuilder section 注入 system prompt，而是随 model request 的 `tools` 数组提供。

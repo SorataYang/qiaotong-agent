@@ -11,7 +11,7 @@ or the composer's `$` skill picker. The runtime discovers its `skills/` director
 
 | Skill               | Feature                                           | Contract                             |
 | ------------------- | ------------------------------------------------- | ------------------------------------ |
-| `dynamic-workflows` | dynamic workflows (`/workflow`, `CreateWorkflow`) | `docs/dynamic-workflow/authoring.md` |
+| `dynamic-workflows` | dynamic workflows (`/workflow`, `CreateWorkflow`) | `docs/上游文档/dynamic-workflow/authoring.md` |
 
 ## How it reaches users
 

@@ -1,6 +1,6 @@
 # cli-session-data
 
-`v4/storage/sessionData/measure` / `purge` 的 CLI 执行面。通过 `SessionDataHost` 窄接口使用 session store、会话文件端口与本进程的会话驻留事实。规格见 `docs/superpowers/specs/2026-10-24-project-management.md`「彻底删除数据」，存储细节见 `apps/zcode-cli/docs/design/v2/session-persistence.md`「彻底删除」。
+`v4/storage/sessionData/measure` / `purge` 的 CLI 执行面。通过 `SessionDataHost` 窄接口使用 session store、会话文件端口与本进程的会话驻留事实。规格见 `docs/上游文档/superpowers/specs/2026-10-24-project-management.md`「彻底删除数据」，存储细节见 `apps/zcode-cli/docs/design/v2/session-persistence.md`「彻底删除」。
 
 不变量：
 

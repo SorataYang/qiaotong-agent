@@ -87,7 +87,7 @@ file names. It does not run Xcode or evaluate Swift package manifests. Its
 `ios_build_app` and `ios_build_and_run` resolve generated schemes with Xcode
 when no explicit `scheme` is supplied. These build tools execute project code,
 including package manifests and build scripts; do not use them just to complete
-a project summary. See the [discovery contract](../../../../docs/ios-simulator-project-discovery.md).
+a project summary. See the [discovery contract](../../../../docs/上游文档/ios-simulator-project-discovery.md).
 
 ## Requirements
 

@@ -12,7 +12,7 @@ const caseManifestDir = resolve(desktopDir, "test/e2e/fixtures/cases/conversatio
 const containerScriptPath = resolve(repoRoot, "scripts/test-desktop-e2e-container.sh");
 const dockerPlanPath = resolve(
   repoRoot,
-  "docs/testing/conversation-session-docker-automation-plan.md",
+  "docs/上游文档/testing/conversation-session-docker-automation-plan.md",
 );
 const suiteAssignmentPattern = /^(CONVERSATION_SESSION_VERIFIED_E2E_SPEC=")([^"]*)(")$/m;
 

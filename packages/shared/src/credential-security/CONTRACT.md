@@ -11,7 +11,7 @@ Linux 必须使用持久 Secret Service。显式环境密钥用于受管无桌�
 桌面由 Main 独占系统库；Host 和内置 CLI 通过已建立的私有通道委托单次加解密。
 请求不接受目录参数，绑定目录由 Main 决定；通道关闭拒绝等待项并忽略迟到响应。
 只返回受控错误分类，消息载荷不记录日志。Standalone CLI/独立服务器保留本机 owner。
-规格：docs/plans/2026-10-29-system-credential-storage.md。
+规格：docs/上游文档/plans/2026-10-29-system-credential-storage.md。
 
 Server 在开放服务前调用系统 cipher 的 initialize。无桌面可显式挂载
 ZCODE_CREDENTIAL_SECRET_FILE（32–4096 字节、原字节、不与直接环境密钥并用），

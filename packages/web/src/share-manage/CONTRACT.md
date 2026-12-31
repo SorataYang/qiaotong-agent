@@ -1,6 +1,6 @@
 # 分享管理页（web-share-manage）
 
-Web 分享站 `/share/manage`、`/cn/share/manage` 的管理页：列出当前登录用户的分享，支持撤销、恢复、删除、修改有效期与访问权限。规格见 `docs/conversation-share-v1.md`「分享有效期与分享管理」，服务端契约见 zcode-server 设计文档第 17 节。
+Web 分享站 `/share/manage`、`/cn/share/manage` 的管理页：列出当前登录用户的分享，支持撤销、恢复、删除、修改有效期与访问权限。规格见 `docs/上游文档/conversation-share-v1.md`「分享有效期与分享管理」，服务端契约见 zcode-server 设计文档第 17 节。
 
 不变量：
 

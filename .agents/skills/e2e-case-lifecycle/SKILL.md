@@ -8,17 +8,17 @@ disable-model-invocation: true
 
 Use this skill for the z-code E2E lifecycle: manual-review automation, capture/replay evidence, formal fixture promotion, Docker admission, and CI. It is intentionally domain-neutral: use it for conversation flows, SSH, provider settings, UI workflows, filesystem behavior, remote runtimes, auth/config, and similar product surfaces. Work from the z-code repo root.
 
-目录分类遵循 `docs/testing/e2e-business-scenarios.md`。转正保留业务场景目录，只移除 `manual-review/pending`；fixture 仍按 caseName 索引。
+目录分类遵循 `docs/上游文档/testing/e2e-business-scenarios.md`。转正保留业务场景目录，只移除 `manual-review/pending`；fixture 仍按 caseName 索引。
 
 ## Required Reading
 
 Before writing or moving an E2E spec, read the relevant sections of the domain's case catalog, coverage matrix, and workflow docs. For conversation-session work, the default sources are:
 
-- `docs/conversation-session-case-catalog.md`
-- `docs/testing/conversation-session-e2e-coverage-matrix.md`
-- `docs/testing/conversation-session-e2e-development-workflow.md`
+- `docs/上游文档/conversation-session-case-catalog.md`
+- `docs/上游文档/testing/conversation-session-e2e-coverage-matrix.md`
+- `docs/上游文档/testing/conversation-session-e2e-development-workflow.md`
 
-If the request involves SSH, provider settings, auth/config, fork, goal, fault, model switch, or remote/replayable semantics, also read the matching matrix/spec document under `docs/testing/` or the nearest feature docs.
+If the request involves SSH, provider settings, auth/config, fork, goal, fault, model switch, or remote/replayable semantics, also read the matching matrix/spec document under `docs/上游文档/testing/` or the nearest feature docs.
 
 ## Coverage Planning
 

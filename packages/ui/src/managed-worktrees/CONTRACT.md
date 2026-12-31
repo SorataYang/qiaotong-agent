@@ -1,6 +1,6 @@
 # managed-worktree-ui
 
-受管 worktree 的 renderer 组件与 hook，规格见 `docs/git/worktree.md` §3。本地项目与远程项目走同一条代码路径：创建相关界面固定从 base services 读取 worktree router，设置页按设备 Scope 读取所选设备的 inventory 服务。
+受管 worktree 的 renderer 组件与 hook，规格见 `docs/上游文档/git/worktree.md` §3。本地项目与远程项目走同一条代码路径：创建相关界面固定从 base services 读取 worktree router，设置页按设备 Scope 读取所选设备的 inventory 服务。
 
 - `WorktreeToggle` / `WorktreeBranchPicker`：新建任务 composer 头部的 worktree 复选框与分支选择。状态存放在 session store 的草稿字段（`draftWorktree`），每次新建草稿重置为关闭；分支选择只记录起点，不切换主目录。分支候选带 workspace identity 经 router 读所在设备。
 - `useManagedWorktreeCreations` / `useManagedWorktreeSettlements`：固定从 base services 镜像 router 推送的创建记录与结束事件（本机与各在线远端设备合并），不随远程 workspace 切换服务。记录只在所在设备的 Host 内存中，是创建阶段的唯一数据源；base 未提供 worktree 能力时不订阅。结束事件按记录自带的 workspace identity 找到所属 workspace。

@@ -21,4 +21,4 @@
 
 - 行组件（`TaskListItem`、`ProjectTaskSidebar` 的 grouped row）只负责把任务事实和行元素传进来；触发、定位和关闭都在本模块内完成。
 - `WorkspaceHeaderSections` 的头部卡片是另一处展示面，字段口径应保持一致；不要在行组件里复制字段推导。
-- 行为规格见 `docs/ui/task-row-hover-details.md`，worktree 命名规则见 `docs/git/worktree.md` §3.7。
+- 行为规格见 `docs/上游文档/ui/task-row-hover-details.md`，worktree 命名规则见 `docs/上游文档/git/worktree.md` §3.7。

@@ -43,7 +43,7 @@ Windows：
 - Git Bash 使用 `dialect=git-bash`、`shell=false`；CMD 使用 `dialect=cmd` 和 cmd shell；
 - 手选 CMD 与下面的回落，显示名都是 `cmd.exe`；
 - 没有可用选择时返回 `dialect=cmd`、`path=ComSpec ?? "cmd.exe"` 的 auto-detected selection。执行形态与原
-  ComSpec 回落相同；原因见 `docs/runtime-tools/bash-effective-shell-snapshot.md`。
+  ComSpec 回落相同；原因见 `docs/上游文档/runtime-tools/bash-effective-shell-snapshot.md`。
 
 provider 只注入上面列出的通用变量和 ZCode 自己命名的变量，不引入其他产品命名的环境变量。
 

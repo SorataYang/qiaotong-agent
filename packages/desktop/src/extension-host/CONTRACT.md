@@ -1,6 +1,6 @@
 # 扩展进程
 
-设计见 `docs/plugins/extension-host.md` §12。本模块是全 App 唯一的扩展进程，以及 Main 侧的监管器 `main/extensionHostSupervisor.ts`。
+设计见 `docs/上游文档/plugins/extension-host.md` §12。本模块是全 App 唯一的扩展进程，以及 Main 侧的监管器 `main/extensionHostSupervisor.ts`。
 
 - 扩展进程只经 parentPort 与 Main 交换生命周期消息（初始化、牵线、探测、日志、计划重启、dispose）；业务数据只走 Main 牵线给 Window Host 的 L1 端口。不连 CLI，不连 Renderer。
 - 本进程不读 `plugin.json`：静态声明（清单状态、插槽条目、命令、视图）归 Window Host（§16.1）。Window Host 经 `setDeclarations` 只给合法、兼容的扩展声明；本进程对比声明后激活、停用，已激活扩展的声明变了就请求计划重启。

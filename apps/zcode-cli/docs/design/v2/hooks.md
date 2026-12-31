@@ -3,7 +3,7 @@
 ## 文档定位
 
 本文是 hooks 能力的 v2 规划，成熟度为 `L3 Implementation Contract`。它定义事件、配置、运行时边界、权限交互、可观测性和测试要求，并与根目录
-`docs/hooks-runtime-contract.md` 共同作为现有 7 个事件的验收依据。
+`docs/上游文档/hooks-runtime-contract.md` 共同作为现有 7 个事件的验收依据。
 
 Hooks 的目标不是把业务逻辑散落到用户脚本里，而是在 agent loop 的关键安全边界提供可审计、可取消、可测试的扩展点。ZCode 的核心原则仍然成立：core 只表达意图，不直接触碰文件系统、网络、子进程或环境变量；所有外部 I/O 通过 adapter/port 收敛。
 
@@ -15,7 +15,7 @@ Hooks 的目标不是把业务逻辑散落到用户脚本里，而是在 agent l
 - 完整事件语义，包括 `PreToolUse`、`PostToolUse`、`PostToolUseFailure`、`PermissionRequest`、`UserPromptSubmit`、`SessionStart`、`Stop`、`PreCompact`、`PostCompact` 等。
 - matcher 是事件相关字段的正则。tool 类事件匹配 `tool_name`，session start 匹配 source，compact 匹配 trigger。
 - 执行层支持 per-hook timeout、abort、进度事件、stdout/stderr 捕获、JSON 输出、exit code 2 阻断。
-- 单条 Hook 的 `onError`（`allow` 缺省 / `deny`）：`PreToolUse` Hook 自身失败（其他非零退出、超时、已知字段类型错误）时，`deny` 按 exit code 2 拦截工具调用；契约见 `docs/hooks-runtime-contract.md`「stdout、退出码与事件效果」。
+- 单条 Hook 的 `onError`（`allow` 缺省 / `deny`）：`PreToolUse` Hook 自身失败（其他非零退出、超时、已知字段类型错误）时，`deny` 按 exit code 2 拦截工具调用；契约见 `docs/上游文档/hooks-runtime-contract.md`「stdout、退出码与事件效果」。
 - 决策有聚合优先级：deny/block 优先，其次 ask，再其次 allow；hook 可以修改 tool input、补充上下文、替换部分工具输出。
 - 独立 hook progress/response 事件、权限 request hook。
 - 类型安全的 hook 名称、input/output 分离、顺序稳定、插件级能力聚合。
@@ -178,7 +178,7 @@ P0 使用一个统一 JSON 输出：
   - `permissionDecision`: `allow | ask | deny`
   - `permissionDecisionReason`
   - `updatedInput`: 完整替代 input，必须重新经过 tool input schema 校验。模型原始输入要先通过 JSON Schema 与
-    runtime schema 才会运行 PreToolUse，所以 hook 不能修正不合格的原始输入（根目录 `docs/model-tool-call-validation.md`）。
+    runtime schema 才会运行 PreToolUse，所以 hook 不能修正不合格的原始输入（根目录 `docs/上游文档/model-tool-call-validation.md`）。
   - `additionalContext`
 - `PermissionRequest`
   - `decision.behavior`: `allow | deny`
@@ -369,7 +369,7 @@ Tool 执行路径：
 - hook 超时必须取消子进程，并记录 `hook_timeout`。
 - hook 被取消必须传播 abort signal，不留下 pending promise。
 - 用户/project hooks 后续应接入 workspace trust 或等价安全确认；P0 可以先在 TUI/CLI 中默认要求本地项目配置显式开启 `hooks.enabled`。
-- Workspace Hook Trust 的产品规格见 `docs/specs/workspace-hook-trust.md`。CLI 侧的 Trust identity（D23）只经 `@zcode/adapters/config` 的 `resolveWorkspaceHookTrustIdentityForWorkspace` 计算。它调用 `@zcode/shared/managed-worktree` 的共享 resolver，文件端口由 adapter 提供，数据根目录沿用 `ZCODE_DATA_BASE_DIR`（为空时用 homedir），不新增环境变量。使用位置：
+- Workspace Hook Trust 的产品规格见 `docs/上游文档/specs/workspace-hook-trust.md`。CLI 侧的 Trust identity（D23）只经 `@zcode/adapters/config` 的 `resolveWorkspaceHookTrustIdentityForWorkspace` 计算。它调用 `@zcode/shared/managed-worktree` 的共享 resolver，文件端口由 adapter 提供，数据根目录沿用 `ZCODE_DATA_BASE_DIR`（为空时用 homedir），不新增环境变量。使用位置：
   - Runtime snapshot：`createZCodeApp` 先算出 identity，再经 `createConfig({ workspaceHookTrustIdentity })` 写入 snapshot；
   - `zcode hooks trust` 命令与协议 `workspaceHookTrust/grant`：record 键与 policy 评估都用 Trust identity；
   - 审核控制器：`requestReview`、`respond`、`revokeCurrent` 的 target 带 workspaceKey，先解析成 Trust identity 再与 snapshot 比较；
@@ -471,7 +471,7 @@ Phase 5：
 - process hook stdin 收到结构化 JSON。
 - stdout 合法 JSON 被解析；非 JSON stdout 仅记录 diagnostic，不使 hook 失败。
 - stderr 只在 Hook 阻断（退出码 2）或 `onError: deny` 的失败拒绝工具时作为理由进入模型上下文，文字见根目录
-  `docs/hooks-runtime-contract.md`；其他情况只记诊断。
+  `docs/上游文档/hooks-runtime-contract.md`；其他情况只记诊断。
 - timeout 杀掉子进程并记录 `hook_timeout`。
 - Windows 路径、`.cmd`、空格路径至少通过 adapter 单元测试模拟。
 

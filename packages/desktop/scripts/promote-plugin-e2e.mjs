@@ -9,7 +9,7 @@ const repoRoot = resolve(desktopDir, "../..");
 const pluginDir = resolve(desktopDir, "test/e2e/plugins");
 const matrixPath = resolve(
   repoRoot,
-  "docs/testing/plugin-management-lifecycle-e2e-coverage-matrix.md",
+  "docs/上游文档/testing/plugin-management-lifecycle-e2e-coverage-matrix.md",
 );
 const fixtureDir = resolve(desktopDir, "test/e2e/fixtures/upstream/plugin-management");
 const manifestDir = resolve(desktopDir, "test/e2e/fixtures/cases/plugins");

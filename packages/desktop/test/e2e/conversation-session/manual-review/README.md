@@ -11,13 +11,13 @@
 
 > **v4 硬切降级标记（2026-07-05，删波次 1）**：原主目录的全部 41 个门禁 spec 已整体迁入 `pending/`。
 > 原因：v4 竖切后旧 UI（`ChatView` / `TID_CHAT_*` testid）已删除，这些 spec 的 DOM 断言全部失效；
-> 按 `docs/v4-refactor/11-deletion-plan.md` 的处置，case 的产品语义仍以
-> `docs/conversation-session-case-catalog.md` 为权威，M4 期间按 catalog 逐条以
+> 按 `docs/上游文档/v4-refactor/11-deletion-plan.md` 的处置，case 的产品语义仍以
+> `docs/上游文档/conversation-session-case-catalog.md` 为权威，M4 期间按 catalog 逐条以
 > v4 testid（`TID_V4_*`，见 `packages/shared/src/test-ids.ts`）重写后移回主目录，coverage matrix 证据同步重建。
 
 这些 spec 的职责是自动执行用户路径、留下 UI / network / log / session artifact，方便人工逐条 review。它们不属于默认 conversation 质量门禁；review 完成并补齐确定性断言后，再把对应 spec 移回 `packages/desktop/test/e2e/conversation-session/`。
 
-转正流程和 fixture 目录约定见 `docs/testing/conversation-session-e2e-development-workflow.md`。
+转正流程和 fixture 目录约定见 `docs/上游文档/testing/conversation-session-e2e-development-workflow.md`。
 
 人工 review 默认标准：除非 case 明确写着要验证 fault / negative / error recovery，否则运行过程中出现 `ChatViewErrorBanner` / `ChatErrorBanner` 就视为该正向 case 不通过。
 

@@ -132,22 +132,24 @@ async function findEvidence(repoRoot, event, field) {
       "--",
       "packages/*/src",
       "docs/monitoring",
+      "docs/上游文档/monitoring",
     )
   )
     .trim()
     .split("\n")
     .filter(Boolean);
   for (const commit of commits) {
-    const paths = (await git("diff-tree", "--root", "--no-commit-id", "--name-only", "-r", commit))
-      .trim()
-      .split("\n");
+    const paths = (await git("diff-tree", "--root", "--no-commit-id", "--name-only", "-z", "-r", commit))
+      .split("\0")
+      .filter(Boolean);
     let source;
     let document;
     for (const path of paths) {
       const production =
         /^packages\/[^/]+\/src\/.+\.[cm]?[jt]sx?$/u.test(path) &&
         !/(?:^|\/)(?:test|tests|__tests__)(?:\/)|\.(?:test|spec)\./u.test(path);
-      const spec = path.startsWith("docs/monitoring/") && path.endsWith(".md");
+      const legacy = path.startsWith("docs/monitoring/");
+      const spec = (legacy || path.startsWith("docs/上游文档/monitoring/")) && path.endsWith(".md");
       if (!production && !spec) continue;
       const diff = await git("show", "--format=", "--unified=0", commit, "--", path);
       const added = addedLines(diff);
@@ -155,8 +157,14 @@ async function findEvidence(repoRoot, event, field) {
       let current;
       try {
         current = await readFile(join(repoRoot, path), "utf8");
-      } catch {
-        continue;
+      } catch (error) {
+        // Git 证据必须保留提交当时的路径；只有当前文件可能已经归档。
+        if (!legacy || error.code !== "ENOENT") continue;
+        try {
+          current = await readFile(join(repoRoot, "docs/上游文档", path.slice(5)), "utf8");
+        } catch {
+          continue;
+        }
       }
       if (production && definitionLines(current, path, field).length) {
         const changedLines = addedLineNumbers(diff);

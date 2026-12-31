@@ -1,6 +1,6 @@
 # voice-input
 
-Composer 语音输入的 UI 模块（`docs/chat/composer-voice-input.md`）。
+Composer 语音输入的 UI 模块（`docs/上游文档/chat/composer-voice-input.md`）。
 
 - `useComposerVoiceInput({ inputApiRef, sessionId, enabled })`：状态机唯一 owner，返回 `available`、`state`、`toggle`、`settle(reason)`。
 - `VoiceInputButton`：纯展示组件；按下时不抢输入框焦点。tooltip 显示 `shortcut`（未分配时为空串）。

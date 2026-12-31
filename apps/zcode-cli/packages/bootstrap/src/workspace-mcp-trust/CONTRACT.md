@@ -6,7 +6,7 @@
 会话内请求、状态查询及底层自动重连复用本次 gate 的内存准入结果。
 撤销和配置变化在新建/重启会话或显式重新配置连接时生效；提示刷新不改变现有授权。
 显式断开、关闭与 gate 失效立即阻止使用；不回滚已提交副作用。UI 只接收摘要、来源与脱敏声明。
-完整 spec：`docs/runtime-tools/mcp-status-list-control-plane.md`。
+完整 spec：`docs/上游文档/runtime-tools/mcp-status-list-control-plane.md`。
 
 `guard` 的可选 AbortSignal 只使当前 gate 失效，不关闭共享 raw lease；设置 owner 串行清理后交给下一工作区。
 订阅按 subscriber 释放不受执行授权拦截。无效声明不提供审核摘要，正常用户来源不受项目读取错误影响。

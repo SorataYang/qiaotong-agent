@@ -3,7 +3,7 @@
 > **文档状态（2026-07-10）**：本文保留 background subagent 第一版的实施边界和演进背景，
 > 不再作为当前完整行为契约。当前实现以 [Subagent Tool](./07-subagent.md) 为总览；main 与 child
 > 的双向消息契约以
-> [Subagent RespondToCoordinator](../../../../../../docs/subagent-respond-to-coordinator.md) 为准。
+> [Subagent RespondToCoordinator](../../../../../../docs/上游文档/subagent-respond-to-coordinator.md) 为准。
 > 本文中“第一版不支持 `SendMessage`”等表述只描述原始阶段，不应覆盖后续已落地能力。
 
 ## 目标

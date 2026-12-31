@@ -2,7 +2,7 @@
 
 ## 当前执行合同（2026-09-07）
 
-本次直写重构按根目录 `docs/bash-background-parity.md` 执行：POSIX append/no-follow、Windows w，
+本次直写重构按根目录 `docs/上游文档/bash-background-parity.md` 执行：POSIX append/no-follow、Windows w，
 stdout/stderr 共用一次 open 的 fd；5 GiB / 5 秒软阈值；根 exit 结算，不等待 pipe EOF。
 前台大输出保留完整文件，默认读头部 30,000 bytes（最大 150,000）并返回完整文件路径，不再有
 64 MiB artifact 截断。前台小输出和超限文件沿用 best-effort 清理，后台保留文件。
@@ -164,7 +164,7 @@ Blocked: standalone sleep 25. To wait for a condition, run an until-loop with ru
   00-tool-change-chain.md「工具错误的包装与文字」）。PreToolUse hook 改写输入后，executor 只按 schema 再校验，
   不再跑 `validateInput`，所以 hook 改写出来的长 sleep 不拦截。
 - 不影响：短于 25 秒的前台 sleep、超时转后台（首个原始 token 为 `sleep` 的命令仍不进入超时转后台，见根目录
-  `docs/bash-background-parity.md`）、硬超时、后台命令。
+  `docs/上游文档/bash-background-parity.md`）、硬超时、后台命令。
 
 ## Prompt 约束
 
@@ -396,7 +396,7 @@ Windows 执行 adapter 的最低兼容规则：
 - ZCode 在 Windows 上不得要求用户安装 Git Bash、MSYS2、Cygwin 或 WSL 才能运行内置 Bash tool。
 - `ExecutionPort` 的内部 `argv` mode 在 Windows 上必须解析 `PATHEXT`，支持 `pnpm` / `npm` / `npx` 这类只在 PATH 上暴露为 `.cmd` 的 shim。
 - Windows `PATH` 按 `;` 拆分，去掉条目首尾的双引号（例如 `"C:\Program Files\Git\cmd"`），跳过空条目；Git Bash 发现与自动 git 共用该拆分契约。引号里含 `;` 的条目仍在 `;` 处拆开，这种写法不支持。
-- Git Bash 发现复用 Node-only 共享实现：保留固定目录/PATH 顺序，遍历全部 Git 候选；前一个没有配套 Bash 时继续后面的安装。未找到时补充系统目录、Git 安装根变量、官方安装记录（含 WinGet/Chocolatey 安装版）、Scoop 根/配置/shims 线索和 Chocolatey PortableGit 工具根。文件与安装记录异步读取；新增根校验 Git for Windows 布局，不执行代理脚本或 Bash，不泛搜其他发行版 `bash.exe`。发现范围和错误规则见 [Bash Effective Shell Snapshot](../../../../../../docs/runtime-tools/bash-effective-shell-snapshot.md#解析规则)。
+- Git Bash 发现复用 Node-only 共享实现：保留固定目录/PATH 顺序，遍历全部 Git 候选；前一个没有配套 Bash 时继续后面的安装。未找到时补充系统目录、Git 安装根变量、官方安装记录（含 WinGet/Chocolatey 安装版）、Scoop 根/配置/shims 线索和 Chocolatey PortableGit 工具根。文件与安装记录异步读取；新增根校验 Git for Windows 布局，不执行代理脚本或 Bash，不泛搜其他发行版 `bash.exe`。发现范围和错误规则见 [Bash Effective Shell Snapshot](../../../../../../docs/上游文档/runtime-tools/bash-effective-shell-snapshot.md#解析规则)。
 - 解析到 `.exe` / `.com` 等原生可执行文件时继续使用 `spawn(file, args, { shell: false })`。
 - 解析到 `.cmd` / `.bat` 时不得直接 spawn；必须显式通过 `ComSpec` 或 `cmd.exe` 执行，并保留 timeout、cancel、stdout/stderr、trace 和 output budget 行为。参数必须按 `cmd.exe` 规则转义，覆盖空格、双引号、管道、重定向、括号、`&`、`^` 和 `%` 等特殊字符。
 - `shell` mode 在 Windows 上默认使用环境里的 `ComSpec` / `COMSPEC`，缺失时退回 `cmd.exe`；在非 Windows 上保持 Node 默认 shell。
@@ -414,7 +414,7 @@ Windows 执行 adapter 的最低兼容规则：
 产品装配入口向 adapter 注入可选 `bashOutputTempDir`，先在系统临时目录的私有
 `zcode-bash-<随机标识>/<session>/<tool>-stdout.log` 创建并打开具名文件。
 目录不可用时复用原 `outputRootDir`，包括自定义 storageRoot；未注入该选项的 adapter 保持原行为。
-具体降级错误集合和保留规则见根目录 `docs/tmpdir-storage-paths-spec.md`。
+具体降级错误集合和保留规则见根目录 `docs/上游文档/tmpdir-storage-paths-spec.md`。
 
 ```mermaid
 flowchart LR

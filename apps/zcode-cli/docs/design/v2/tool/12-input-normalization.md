@@ -41,7 +41,7 @@ hook updated input 以及 broker modified input。
   直接当作 `{}`（没给参数），不算解析失败。
 - 若解析成功，则把解析后的值作为 tool call input 继续向下游传递。
 - 若解析失败，则返回带解析失败标记的 `{}`：标记是 symbol 键，值为原始字符串前 200 个码元的 preview 与原始长度
-  （根目录 `docs/model-tool-call-validation.md`「Malformed tool input JSON」），并记录最小化诊断信息，例如 tool name、
+  （根目录 `docs/上游文档/model-tool-call-validation.md`「Malformed tool input JSON」），并记录最小化诊断信息，例如 tool name、
   来源阶段、字符串长度。
 - 诊断中不得写入完整原始 input，避免日志泄露用户内容。
 
@@ -84,7 +84,7 @@ hook updated input 以及 broker modified input。
 - `safeParse` 失败不能抛出。
 - 失败必须降级为正常的 schema validation / permission error 路径。
 - 模型原始输入（initial）：JSON Schema 通过、但 runtime schema 失败且有可读 issues 时，executor 在 `validateInput`
-  之前返回 `InputValidationError`（规则见根目录 `docs/model-tool-call-validation.md`）。需要友好文字的语义检查写在
+  之前返回 `InputValidationError`（规则见根目录 `docs/上游文档/model-tool-call-validation.md`）。需要友好文字的语义检查写在
   `validateInput`，不写进 runtime schema。
 - hook 或 permission broker 返回 `modifiedInput` 后，必须重新执行第二层归一化。
 

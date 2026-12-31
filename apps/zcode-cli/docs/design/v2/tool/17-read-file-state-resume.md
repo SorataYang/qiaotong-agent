@@ -40,7 +40,7 @@ metadata 里持久化的结构化 read-state，其中时间戳使用 `mtimeMs`�
   冷恢复跳过这类结果（包括旧数据里已经存了快照的），由之前那次真实读取恢复同一个视图和时间。之前那次
   读取不在 active history 里时（例如已被 compact 摘要），这个文件不恢复。模型可见历史按 `blockIndex`
   （旧数据按 `declarationIndex`），不受影响（见
-  [工具历史顺序修复](../../../../../../docs/design/v2/tool/tool-history-order-repair-proposal.md)、
+  [工具历史顺序修复](../../../../../../docs/上游文档/design/v2/tool/tool-history-order-repair-proposal.md)、
   [Assistant 内容块顺序](../model/assistant-block-order.md)）。
   同一条消息里的快照都带 `snapshotIndex` 时按它排序，否则（旧数据）保持 part 原顺序。被 token cap
   截断的 `Read` 恢复为 `isPartialView: true`。

@@ -4,9 +4,9 @@ Self-contained library for the dynamic workflow feature: the TypeScript facade t
 main agent writes scripts against, and the compiler that recovers rigor from those
 scripts (typecheck, schema synthesis, dependency inference, site identity).
 
-**Spec / decision record:** `docs/dynamic-workflow.md` in the z-code app repo is the
+**Spec / decision record:** `docs/上游文档/dynamic-workflow.md` in the z-code app repo is the
 entry point. The facade, compiler options and authoring rules are decided in
-`docs/dynamic-workflow/authoring.md`; the analysis and the engine in this package's
+`docs/上游文档/dynamic-workflow/authoring.md`; the analysis and the engine in this package's
 `docs/`. This package implements the spec; amend the spec first when behaviour changes.
 
 ## Boundaries
@@ -183,5 +183,5 @@ diagnostics/schemas/graph output, implement until green.
    "The driver (Boundary B)")
 9. ~~Storage + app surfaces (outside this package): `dwf_*` SQLite journal passing
    the contract suite, `CreateWorkflow` submit path, notification/status wiring~~
-   (done; `docs/execution-engine.md` "The journal", `docs/dynamic-workflow/launch.md`,
-   `docs/dynamic-workflow/transcript-and-notifications.md`)
+   (done; `docs/execution-engine.md` "The journal", `docs/上游文档/dynamic-workflow/launch.md`,
+   `docs/上游文档/dynamic-workflow/transcript-and-notifications.md`)

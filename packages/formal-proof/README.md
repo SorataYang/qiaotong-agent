@@ -14,4 +14,4 @@ pnpm --filter @zcode/formal-proof dev
 http://127.0.0.1:4176/
 ```
 
-核心 spec 见 `docs/conversation-product-state-space.md`。
+核心 spec 见 `docs/上游文档/conversation-product-state-space.md`。
